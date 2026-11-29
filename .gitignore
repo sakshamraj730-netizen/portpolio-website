@@ -1,0 +1,13 @@
+# Video masters stay local — the live site streams them from Google Drive.
+videos/
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Local tooling / OS files
+.vercel
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

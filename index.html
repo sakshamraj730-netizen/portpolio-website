@@ -1,0 +1,1766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix Media — Overnight video editing for India creators</title>
+<meta name="description" content="Plix Media is an overnight post-production partner for creators, brands and agencies in India. Short-form, long-form and motion graphics — delivered before your morning coffee.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Plix Media — Overnight video editing">
+<meta property="og:description" content="Short-form, long-form and motion graphics for India creators and brands. Brief at 6 PM, first cut by 9 AM.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bff'/%3E%3Cpath d='M26 21l18 11-18 11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ tokens ============ */
+  :root{
+    --ink:#05070d;
+    --ink-2:#0a0f1e;
+    --ink-3:#0f1730;
+    --paper:#eef2fb;
+    --muted:rgba(238,242,251,.60);
+    --muted-2:rgba(238,242,251,.40);
+    --line:rgba(238,242,251,.12);
+    --line-2:rgba(238,242,251,.20);
+    --accent:#2f6bff;
+    --accent-soft:rgba(47,107,255,.14);
+    --green:#7aa2ff;
+    --radius:18px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --container:1240px;
+    --nav-h:70px;
+    --font:"Space Grotesk","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Instrument Serif","Noto Sans TC",Georgia,serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body[data-lang="zh"]{line-height:1.75}
+  img,svg,video,iframe{display:block;max-width:100%}
+  [hidden]{display:none !important}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--accent);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  .wrap{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(20px,4vw,32px)}
+  section[id]{scroll-margin-top:calc(var(--nav-h) + 18px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--ink);padding:10px 16px;z-index:200;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+
+  /* ============ grain ============ */
+  .grain{
+    position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ nav ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,10,12,.72);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .nav.is-scrolled{border-bottom-color:var(--line)}
+  .nav__inner{
+    max-width:var(--container);margin-inline:auto;padding-inline:clamp(20px,4vw,32px);
+    height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:inline-flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.02em}
+  .brand__mark{
+    width:32px;height:32px;border-radius:9px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .brand__mark svg{width:12px;height:12px;fill:var(--ink)}
+  .brand__name{font-size:15px;white-space:nowrap}
+  .nav__links{display:flex;align-items:center;gap:28px}
+  .nav__links a{font-size:13.5px;color:var(--muted);transition:color .2s;position:relative;padding-bottom:4px}
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav__links a:hover{color:var(--paper)}
+  .nav__links a:hover::after{transform:scaleX(1)}
+  .nav__right{display:flex;align-items:center;gap:14px}
+  .clock{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted-2);
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  }
+  .clock__dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .lang button{
+    font-size:11px;font-family:var(--mono);letter-spacing:.06em;padding:4px 9px;border-radius:999px;
+    color:var(--muted);transition:background .2s,color .2s;
+  }
+  .lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:-.01em;
+    border:1px solid var(--line-2);transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn--accent{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 12px 34px -14px rgba(47,107,255,.55)}
+  .btn--accent:hover{transform:translateY(-2px);box-shadow:0 18px 44px -14px rgba(47,107,255,.7)}
+  .btn--ghost{color:var(--paper)}
+  .btn--ghost:hover{background:rgba(238,242,251,.06);border-color:var(--line-2)}
+  .btn--sm{padding:9px 16px;font-size:12.5px}
+  .btn svg{width:13px;height:13px;flex:none}
+  .nav__cta{display:inline-flex}
+  .burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;place-items:center}
+  .burger span{display:block;width:16px;height:1.5px;background:var(--paper);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--paper)}
+  .burger span::before{top:-5px}
+  .burger span::after{top:5px}
+
+  .mobile-menu{
+    position:fixed;inset:var(--nav-h) 0 auto 0;z-index:99;background:var(--ink);
+    border-bottom:1px solid var(--line);padding:18px clamp(20px,4vw,32px) 28px;
+    display:none;flex-direction:column;gap:4px;
+  }
+  .mobile-menu.is-open{display:flex}
+  .mobile-menu a{padding:12px 4px;font-size:17px;border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:16px;justify-content:center}
+
+  /* ============ hero ============ */
+  .hero{padding-top:calc(var(--nav-h) + clamp(48px,8vw,90px));position:relative}
+  .hero::before{
+    content:"";position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+    width:min(900px,100vw);height:600px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(47,107,255,.13),transparent 70%);
+    filter:blur(20px);
+  }
+  .hero__inner{position:relative}
+  .hero__orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+  .hero__orb--a{width:min(560px,78vw);height:560px;top:-170px;left:-150px;background:radial-gradient(circle,rgba(47,107,255,.30),transparent 68%);animation:orbFloat 16s ease-in-out infinite}
+  .hero__orb--b{width:min(520px,74vw);height:520px;bottom:-190px;right:-130px;background:radial-gradient(circle,rgba(109,139,255,.22),transparent 68%);animation:orbFloat 21s ease-in-out infinite reverse}
+  @keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(34px,26px,0) scale(1.07)}}
+  .hero__badge{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(238,242,251,.03);
+    font-size:12px;color:var(--muted);margin-bottom:26px;
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .hero__badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(93,220,138,.8)}
+  .hero h1{
+    font-size:clamp(2.9rem,8.4vw,7.4rem);
+    line-height:.94;letter-spacing:-.045em;font-weight:600;
+    margin:0;max-width:15ch;
+  }
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.02em}
+  .hero__row{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;
+    margin-top:clamp(28px,4vw,44px);
+  }
+  .hero__sub{max-width:52ch;color:var(--muted);font-size:clamp(.98rem,1.25vw,1.1rem);margin:0}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero__meta{
+    display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);
+  }
+  .hero__meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero__meta span::before{content:"/";color:var(--accent)}
+
+  /* showreel */
+  .reel{
+    position:relative;margin-top:clamp(36px,6vw,64px);
+    border-radius:clamp(14px,2vw,22px);overflow:hidden;border:1px solid var(--line);
+    background:#121216;aspect-ratio:21/9;min-height:260px;
+    isolation:isolate;
+  }
+  .reel__bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(110% 120% at 78% 12%,rgba(47,107,255,.42),transparent 55%),
+      radial-gradient(90% 90% at 12% 92%,rgba(109,139,255,.30),transparent 58%),
+      radial-gradient(70% 70% at 50% 50%,#1c1c22,#0c0c0f 78%);
+  }
+  .reel__grid{
+    position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(238,242,251,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(238,242,251,.06) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+    mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+  }
+  .reel__type{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(20px,4vw,52px);
+  }
+  .reel__type .line{font-weight:600;letter-spacing:-.05em;line-height:.85;text-transform:uppercase;font-size:clamp(2.6rem,9vw,8.5rem)}
+  .reel__type .line--out{color:transparent;-webkit-text-stroke:1.5px rgba(238,242,251,.55);text-stroke:1.5px rgba(238,242,251,.55)}
+  .reel__play{
+    position:absolute;inset:0;display:grid;place-items:center;z-index:3;
+  }
+  .reel__play span{
+    width:clamp(64px,9vw,92px);height:clamp(64px,9vw,92px);border-radius:50%;
+    display:grid;place-items:center;background:rgba(238,242,251,.94);color:var(--ink);
+    transition:transform .35s var(--ease),background .25s;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .reel__play span svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
+  .reel:hover .reel__play span{transform:scale(1.08);background:#fff}
+  .reel__tag{
+    position:absolute;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 10px;border-radius:6px;background:rgba(10,10,12,.5);border:1px solid rgba(238,242,251,.18);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;
+  }
+  .reel__tag--tl{top:16px;left:16px}
+  .reel__tag--tr{top:16px;right:16px;display:inline-flex;align-items:center;gap:7px}
+  .reel__tag--tr::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .reel__tag--bl{bottom:48px;left:16px;color:var(--muted)}
+  .reel__timeline{
+    position:absolute;left:0;right:0;bottom:0;z-index:4;height:36px;
+    display:flex;align-items:center;gap:12px;padding:0 16px;
+    border-top:1px solid rgba(238,242,251,.12);
+    background:linear-gradient(180deg,rgba(10,10,12,.04),rgba(10,10,12,.5));
+    pointer-events:none;
+  }
+  .reel__ruler{
+    flex:1;height:12px;opacity:.85;
+    background:
+      repeating-linear-gradient(90deg,rgba(238,242,251,.28) 0 1px,transparent 1px 24px) bottom/100% 7px no-repeat,
+      repeating-linear-gradient(90deg,rgba(238,242,251,.5) 0 1px,transparent 1px 96px) bottom/100% 12px no-repeat;
+  }
+  .reel__playhead{position:absolute;left:58%;top:0;bottom:0;width:1px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .reel__playhead::before{
+    content:"";position:absolute;top:0;left:-4px;
+    border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:6px solid var(--accent);
+  }
+  .reel__tc{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:rgba(238,242,251,.62);white-space:nowrap}
+
+  /* marquee */
+  .marquee{margin-top:clamp(28px,4vw,44px);border-block:1px solid var(--line);overflow:hidden;background:rgba(238,242,251,.015)}
+  .marquee__track{display:flex;width:max-content;animation:marquee 34s linear infinite;will-change:transform}
+  .marquee:hover .marquee__track{animation-play-state:paused}
+  .marquee__group{display:flex;align-items:center;gap:0;padding:14px 0}
+  .marquee__item{
+    display:inline-flex;align-items:center;gap:26px;padding-inline:26px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;
+  }
+  .marquee__item::after{content:"✳";color:var(--accent);font-size:12px;letter-spacing:0}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:clamp(32px,5vw,52px);border-bottom:1px solid var(--line)}
+  .stat__num{font-size:clamp(1.9rem,4vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:2px}
+  .stat__num sup{font-size:.42em;color:var(--accent);top:-.7em;position:relative}
+  .stat__label{margin-top:10px;font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+
+  /* ============ sections ============ */
+  section{padding-block:clamp(64px,9vw,112px)}
+  .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,44px)}
+  .section-head__left{max-width:760px}
+  .section-head h2{
+    margin:14px 0 0;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.02;letter-spacing:-.04em;font-weight:600;
+  }
+  .section-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+  .section-head__note{max-width:34ch;color:var(--muted);font-size:14px;margin:0}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .chip{
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .chip:hover{border-color:var(--line-2);color:var(--paper)}
+  .chip[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink);font-weight:500}
+
+  /* work grid */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,26px)}
+  .card{
+    position:relative;border-radius:var(--radius);padding:9px 9px 4px;
+    background:rgba(238,242,251,.025);border:1px solid var(--line);
+    transition:border-color .3s,background .3s,transform .4s var(--ease);
+  }
+  .card:hover{border-color:var(--line-2);background:rgba(238,242,251,.045);transform:translateY(-4px)}
+  .card__hit{position:absolute;inset:0;z-index:5;border-radius:var(--radius);text-align:left}
+  .card__hit:focus-visible{outline-offset:2px}
+  .poster{
+    position:relative;aspect-ratio:16/10;border-radius:11px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(115% 95% at 82% 8%,var(--p2) 0%,transparent 58%),
+      radial-gradient(95% 85% at 8% 96%,var(--p1) 0%,transparent 62%),
+      #141418;
+  }
+  .poster::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background-image:linear-gradient(rgba(10,10,12,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,12,.28) 1px,transparent 1px);
+    background-size:42px 42px;opacity:.5;
+    -webkit-mask-image:radial-gradient(ellipse at 60% 40%,transparent 10%,#000 95%);
+    mask-image:radial-gradient(ellipse at 60% 40%,transparent 10%,#000 95%);
+  }
+  .poster__index{
+    position:absolute;top:12px;left:14px;z-index:3;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(238,242,251,.65);
+  }
+  .poster__word{
+    position:absolute;left:14px;bottom:12px;right:14px;z-index:3;
+    font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.86;
+    font-size:clamp(1.35rem,2.5vw,2.15rem);
+    text-shadow:0 2px 30px rgba(10,10,12,.4);
+  }
+  .poster__word .out{display:block;color:transparent;-webkit-text-stroke:1px rgba(238,242,251,.6)}
+  .poster__spec{
+    position:absolute;top:12px;right:12px;z-index:3;
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:4px 8px;border-radius:5px;
+    background:rgba(10,10,12,.42);border:1px solid rgba(238,242,251,.16);color:rgba(238,242,251,.8);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .poster__play{
+    position:absolute;z-index:4;right:12px;bottom:12px;
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(238,242,251,.94);color:var(--ink);
+    opacity:0;transform:translateY(6px) scale(.9);transition:opacity .3s var(--ease),transform .3s var(--ease);
+  }
+  .poster__play svg{width:11px;height:11px;fill:currentColor;margin-left:2px}
+  .card:hover .poster__play{opacity:1;transform:none}
+  .card__info{padding:15px 8px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card__title{margin:0;font-size:16.5px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+  .card__meta{margin:5px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
+  .card__meta .sep{color:var(--muted-2)}
+  .card__arrow{flex:none;color:var(--muted-2);transition:color .25s,transform .25s}
+  .card__arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+  .card:hover .card__arrow{color:var(--accent);transform:translate(2px,-2px)}
+  .card.is-hidden{display:none}
+
+  /* tone palettes */
+  .t1{--p1:#2f6bff;--p2:#10235e}
+  .t2{--p1:#3d7bff;--p2:#162e6e}
+  .t3{--p1:#5f8dff;--p2:#1d3568}
+  .t4{--p1:#4a6ef0;--p2:#141c52}
+  .t5{--p1:#6ea8ff;--p2:#16295e}
+  .t6{--p1:#3f6df0;--p2:#12204f}
+
+  /* ============ services ============ */
+  .services{background:linear-gradient(180deg,rgba(238,242,251,.018),transparent 70%)}
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,22px)}
+  .service{
+    position:relative;padding:clamp(24px,3.4vw,38px);border:1px solid var(--line);border-radius:var(--radius);
+    background:rgba(238,242,251,.02);overflow:hidden;
+    transition:border-color .3s,background .3s,transform .4s var(--ease);
+  }
+  .service:hover{border-color:rgba(47,107,255,.4);background:rgba(47,107,255,.05);transform:translateY(-3px)}
+  .service__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(24px,4vw,44px)}
+  .service__num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
+  .service__icon{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--muted)}
+  .service__icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4}
+  .service h3{margin:0 0 10px;font-size:clamp(1.15rem,1.8vw,1.4rem);letter-spacing:-.02em;font-weight:500}
+  .service p{margin:0;color:var(--muted);font-size:14.5px;max-width:46ch}
+  .service__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:4px 7px}
+
+  /* ============ process ============ */
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);counter-reset:step}
+  .step{position:relative;padding-top:26px;border-top:1px solid var(--line)}
+  .step::before{
+    content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;
+    background:var(--ink);border:1.5px solid var(--accent);
+  }
+  .step__time{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:12px}
+  .step h3{margin:0 0 8px;font-size:16px;font-weight:500;letter-spacing:-.01em}
+  .step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .process__note{
+    margin-top:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 22px;border:1px dashed var(--line-2);border-radius:12px;background:rgba(47,107,255,.04);
+  }
+  .process__note p{margin:0;font-size:13.5px;color:var(--muted)}
+  .process__note strong{color:var(--paper);font-weight:500}
+
+  /* ============ testimonials ============ */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+  .quote{
+    padding:clamp(24px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius);
+    background:rgba(238,242,251,.02);display:flex;flex-direction:column;justify-content:space-between;gap:26px;
+  }
+  .quote__mark{font-family:var(--serif);font-size:52px;line-height:.6;color:var(--accent);height:26px}
+  .quote blockquote{margin:0;font-size:15px;line-height:1.65;color:rgba(238,242,251,.86)}
+  .quote__by{display:flex;align-items:center;gap:12px;margin-top:4px}
+  .quote__avatar{
+    width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:rgba(47,107,255,.14);border:1px solid rgba(47,107,255,.3);
+    font-size:11px;font-family:var(--mono);color:var(--accent);
+  }
+  .quote__name{font-size:13px;font-weight:500;line-height:1.3}
+  .quote__role{font-size:11.5px;color:var(--muted-2);line-height:1.3;margin-top:2px}
+
+  /* ============ contact ============ */
+  .contact{padding-bottom:clamp(60px,8vw,100px)}
+  .contact__panel{
+    position:relative;border-radius:clamp(18px,3vw,30px);border:1px solid var(--line);overflow:hidden;
+    padding:clamp(26px,4.6vw,64px);
+    background:
+      radial-gradient(90% 130% at 100% 0%,rgba(47,107,255,.16),transparent 55%),
+      radial-gradient(70% 100% at 0% 100%,rgba(109,139,255,.12),transparent 60%),
+      #101014;
+    display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(30px,5vw,64px);
+  }
+  .contact__panel h2{margin:16px 0 18px;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1;letter-spacing:-.045em;font-weight:600}
+  .contact__panel h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+  .contact__lead{color:var(--muted);font-size:15px;max-width:40ch;margin:0 0 30px}
+  .contact__lines{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);margin-top:8px}
+  .contact__line{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .contact__line span:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .contact__line a,.contact__line strong{font-weight:500;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+  .contact__line a:hover{color:var(--accent)}
+  .copy-btn{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted-2);border:1px solid var(--line);border-radius:5px;padding:3px 7px;transition:.2s;margin-left:8px}
+  .copy-btn:hover{color:var(--paper);border-color:var(--line-2)}
+  .contact__form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field--full{grid-column:1/-1}
+  .field label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .field input,.field select,.field textarea{
+    width:100%;background:rgba(10,10,12,.5);border:1px solid var(--line);border-radius:9px;
+    padding:12px 13px;color:var(--paper);font:inherit;font-size:14px;transition:border-color .2s,background .2s;
+  }
+  .field textarea{resize:vertical;min-height:96px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(47,107,255,.65);background:rgba(10,10,12,.75)}
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .field select option{background:var(--ink-2);color:var(--paper)}
+  .contact__form .btn{grid-column:1/-1;margin-top:4px;justify-content:center;padding-block:14px}
+  .form-note{grid-column:1/-1;margin:0;font-size:11px;color:var(--muted-2);text-align:center}
+
+  /* ============ footer ============ */
+  .footer{border-top:1px solid var(--line);padding-block:36px}
+  .footer__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .footer__links{display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;color:var(--muted)}
+  .footer__links a:hover{color:var(--paper)}
+  .footer__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted-2);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .footer__meta .clock{font-size:10.5px}
+
+  /* ============ modal ============ */
+  .modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:clamp(14px,3vw,40px)}
+  .modal[hidden]{display:none}
+  .modal__backdrop{position:absolute;inset:0;background:rgba(5,5,7,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s ease}
+  .modal__panel{
+    position:relative;z-index:2;width:min(980px,100%);max-height:92vh;overflow:hidden;
+    display:flex;flex-direction:column;
+    background:var(--ink-2);border:1px solid var(--line-2);border-radius:16px;
+    animation:pop .35s var(--ease);
+  }
+  .modal__media{position:relative;flex:1 1 auto;min-height:0;aspect-ratio:16/9;background:#000;border-radius:16px 16px 0 0;overflow:hidden}
+  .modal__media iframe,.modal__media video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .modal__empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(80% 100% at 50% 0%,#1a1a20,#0b0b0e)}
+  .modal__empty h4{margin:12px 0 6px;font-size:18px;font-weight:500}
+  .modal__empty p{margin:0;color:var(--muted);font-size:13.5px;max-width:42ch}
+  .modal__empty .btn{margin-top:18px}
+  .modal__body{padding:20px 24px 24px;display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+  .modal__body h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.02em}
+  .modal__body p{margin:5px 0 0;color:var(--muted);font-size:13px}
+  .modal__close{
+    position:absolute;top:12px;right:12px;z-index:6;width:38px;height:38px;border-radius:50%;
+    background:rgba(10,10,12,.72);border:1px solid var(--line-2);display:grid;place-items:center;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:.2s;
+  }
+  .modal__close:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+  .modal__close svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.8;fill:none}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* ============ reveal ============ */
+  .rise{opacity:0;transform:translateY(18px);animation:rise .85s var(--ease) forwards;animation-delay:var(--d,0s)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .work-grid .card:nth-child(2),.services-grid .service:nth-child(2),.quotes .quote:nth-child(2),.process-grid .step:nth-child(2){transition-delay:.07s}
+  .work-grid .card:nth-child(3),.services-grid .service:nth-child(3),.quotes .quote:nth-child(3),.process-grid .step:nth-child(3){transition-delay:.14s}
+  .work-grid .card:nth-child(4),.services-grid .service:nth-child(4),.process-grid .step:nth-child(4){transition-delay:.21s}
+  .work-grid .card:nth-child(5){transition-delay:.28s}
+  .work-grid .card:nth-child(6){transition-delay:.35s}
+
+  /* ============ progress ============ */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none}
+  .progress span{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 12px rgba(47,107,255,.7)}
+
+  /* ============ about ============ */
+  .about{background:linear-gradient(180deg,transparent,rgba(238,242,251,.025) 28%,rgba(238,242,251,.025) 72%,transparent)}
+  .about__grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(32px,6vw,80px);align-items:start}
+  .about h2{margin:14px 0 26px;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.03;letter-spacing:-.04em;font-weight:600}
+  .about h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+  .about__statement{font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.5;letter-spacing:-.015em;color:rgba(238,242,251,.92);margin:0 0 20px;max-width:52ch}
+  .about__body{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 14px;max-width:58ch}
+  .about__facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+
+  .id-card{
+    position:relative;border:1px solid var(--line);border-radius:20px;padding:16px;
+    background:linear-gradient(165deg,rgba(47,107,255,.10),rgba(238,242,251,.02) 45%,rgba(109,139,255,.07));
+    overflow:hidden;
+  }
+  .id-card::before{
+    content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-100px;top:-120px;
+    background:radial-gradient(circle,rgba(47,107,255,.22),transparent 70%);pointer-events:none;
+  }
+  .id-card__portrait{
+    position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;display:grid;place-items:center;
+    background:
+      radial-gradient(120% 120% at 20% 10%,rgba(47,107,255,.38),transparent 55%),
+      radial-gradient(100% 100% at 90% 90%,rgba(109,139,255,.38),transparent 60%),
+      #141419;
+  }
+  .id-card__portrait::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background-image:linear-gradient(rgba(238,242,251,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,242,251,.05) 1px,transparent 1px);
+    background-size:34px 34px;opacity:.7;
+  }
+  .id-card__monogram{
+    position:relative;z-index:2;font-family:var(--serif);font-style:italic;
+    font-size:clamp(3.6rem,8vw,5.4rem);color:rgba(238,242,251,.94);letter-spacing:-.04em;line-height:1;
+    text-shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  .id-card__portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+  .id-card__stamp{
+    position:absolute;left:12px;bottom:10px;z-index:4;font-family:var(--mono);font-size:9px;
+    letter-spacing:.2em;color:rgba(238,242,251,.7);border:1px solid rgba(238,242,251,.22);
+    padding:4px 7px;border-radius:4px;background:rgba(10,10,12,.32);
+  }
+  .id-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 6px 16px}
+  .id-card__name{font-size:19px;font-weight:500;letter-spacing:-.02em}
+  .id-card__role{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .id-card__badge{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:rgba(238,242,251,.78);
+    border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;
+  }
+  .id-card__badge .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .id-card__facts{margin:0;padding:0 6px;display:flex;flex-direction:column}
+  .id-card__facts > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+  .id-card__facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);flex:none}
+  .id-card__facts dd{margin:0;font-size:12.5px;text-align:right;color:rgba(238,242,251,.84)}
+  .id-card__cta{margin:16px 6px 6px;width:calc(100% - 12px);justify-content:center}
+
+  /* ============ poster detail ============ */
+  .poster__ghost{
+    position:absolute;right:-4px;top:44%;transform:translateY(-50%);z-index:1;pointer-events:none;
+    font-size:clamp(80px,11vw,140px);font-weight:600;letter-spacing:-.07em;line-height:1;
+    color:rgba(238,242,251,.06);
+  }
+  .poster__frame{
+    position:absolute;inset:9px;z-index:2;pointer-events:none;border-radius:7px;
+    border:1px solid rgba(238,242,251,.10);
+  }
+  .poster__img{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .8s var(--ease);
+  }
+  .poster.has-img::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(10,10,12,.2),rgba(10,10,12,.55) 58%,rgba(10,10,12,.9));
+  }
+  .poster.has-img .poster__ghost,.poster.has-img .poster__word{display:none}
+  .poster.has-img .poster__frame{border-color:rgba(238,242,251,.2)}
+  .card:hover .poster__img{transform:scale(1.05)}
+  .poster__word{transition:transform .5s var(--ease)}
+  .card:hover .poster__word{transform:translateY(-3px)}
+  .reel__thumb{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
+  .reel.has-thumb .reel__thumb{opacity:.4}
+
+  /* ============ responsive ============ */
+  @media (max-width:1080px){
+    .nav__links{display:none}
+    .burger{display:grid}
+    .nav__cta{display:none}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .services-grid{grid-template-columns:1fr}
+    .about__grid{grid-template-columns:1fr;gap:40px}
+    .id-card{max-width:560px}
+    .process-grid{grid-template-columns:repeat(2,1fr);row-gap:32px}
+    .quotes{grid-template-columns:1fr}
+    .contact__panel{grid-template-columns:1fr}
+    .reel{aspect-ratio:16/9}
+  }
+  @media (max-width:720px){
+    .hero__row{flex-direction:column;align-items:flex-start}
+    .stats{grid-template-columns:repeat(2,1fr);row-gap:28px}
+    .work-grid{grid-template-columns:1fr}
+    .process-grid{grid-template-columns:1fr;gap:26px}
+    .contact__form{grid-template-columns:1fr}
+    .reel{min-height:0;aspect-ratio:4/3}
+    .reel__type .line{font-size:clamp(2.2rem,11vw,4rem)}
+    .footer__inner{flex-direction:column;align-items:flex-start}
+    .modal__body{padding:16px 18px 20px}
+    .clock--nav{display:none}
+  }
+  @media (hover:none){
+    .poster__play{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal{opacity:1;transform:none}
+    .rise{opacity:1;transform:none;animation:none}
+    .marquee__track{animation:none}
+  }
+</style>
+</head>
+<body data-lang="en">
+<noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}</style></noscript>
+<a class="skip" href="#work" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+      </span>
+      <span class="brand__name" data-config="agency">Plix Media</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work" data-en="Work" data-zh="作品">Work</a>
+      <a href="#services" data-en="Services" data-zh="服務">Services</a>
+      <a href="#about" data-en="About" data-zh="關於">About</a>
+      <a href="#process" data-en="Process" data-zh="流程">Process</a>
+      <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <span class="clock clock--nav" title="India time">
+        <span class="clock__dot" aria-hidden="true"></span>IST <span id="clockNav">--:--</span>
+      </span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="zh" aria-pressed="false">繁</button>
+      </div>
+      <a class="btn btn--accent btn--sm nav__cta" href="#contact" data-en="Free test edit" data-zh="免費試剪">Free test edit</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" data-en="Work" data-zh="作品">Work</a>
+  <a href="#services" data-en="Services" data-zh="服務">Services</a>
+  <a href="#about" data-en="About" data-zh="關於">About</a>
+  <a href="#process" data-en="Process" data-zh="流程">Process</a>
+  <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
+  <a class="btn btn--accent" href="#contact" data-en="Get a free test edit" data-zh="免費試剪一支">Get a free test edit</a>
+</div>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__orb hero__orb--a" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--b" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <span class="hero__badge rise" style="--d:.04s">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-en="2 edit slots open this week" data-zh="本週尚餘 2 個剪輯名額">2 edit slots open this week</span>
+      </span>
+
+      <h1 id="heroTitle" class="rise" style="--d:.12s"
+          data-en="Edits that <em>hold</em><br>the scroll."
+          data-zh="讓觀眾<em>停下來</em><br>的剪輯。">Edits that <em>hold</em><br>the scroll.</h1>
+
+      <div class="hero__row">
+        <p class="hero__sub rise" style="--d:.2s"
+           data-en="An overnight post-production partner for creators, brands and agencies in India. Short-form, long-form and motion graphics — cut, graded and delivered before your morning coffee."
+           data-zh="為印度的創作者、品牌與代理商提供隔夜後製支援。短影音、長影片與動態圖像——在你隔天喝咖啡前完成剪輯、調色與交付。">
+          An overnight post-production partner for creators, brands and agencies in India. Short-form, long-form and motion graphics — cut, graded and delivered before your morning coffee.
+        </p>
+        <div class="hero__actions rise" style="--d:.26s">
+          <button class="btn btn--accent" type="button" data-open-reel>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            <span data-en="Watch showreel" data-zh="觀看作品集">Watch showreel</span>
+          </button>
+          <a class="btn btn--ghost" href="#work" data-en="See the work" data-zh="查看作品">See the work</a>
+        </div>
+      </div>
+
+      <div class="hero__meta rise" style="--d:.32s" aria-hidden="true">
+        <span data-en="Overnight delivery" data-zh="隔夜交件">Overnight delivery</span>
+        <span data-en="EN / 繁中" data-zh="中英雙語">EN / 繁中</span>
+        <span data-en="100% white-label" data-zh="100% 白牌合作">100% white-label</span>
+      </div>
+
+      <!-- showreel -->
+      <div class="reel rise" style="--d:.38s" role="group" aria-label="Showreel">
+        <div class="reel__bg" aria-hidden="true"></div>
+        <div class="reel__grid" aria-hidden="true"></div>
+        <div class="reel__type" aria-hidden="true">
+          <span class="line">Show</span>
+          <span class="line line--out">Reel</span>
+        </div>
+        <span class="reel__tag reel__tag--tl">SHOWREEL / 2026</span>
+        <span class="reel__tag reel__tag--tr">0:45</span>
+        <span class="reel__tag reel__tag--bl" data-en="Click to play" data-zh="點擊播放">Click to play</span>
+        <button class="reel__play" type="button" data-open-reel aria-label="Play showreel">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+        </button>
+        <div class="reel__timeline" aria-hidden="true">
+          <span class="reel__ruler"></span>
+          <span class="reel__playhead"></span>
+          <span class="reel__tc">00:00:45:12</span>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack">
+          <div class="marquee__group">
+            <span class="marquee__item">Reels</span>
+            <span class="marquee__item">YouTube</span>
+            <span class="marquee__item">Motion Graphics</span>
+            <span class="marquee__item">Color</span>
+            <span class="marquee__item">Sound Design</span>
+            <span class="marquee__item">繁中 Typography</span>
+            <span class="marquee__item">White-label</span>
+            <span class="marquee__item">Overnight</span>
+          </div>
+          <div class="marquee__group">
+            <span class="marquee__item">Reels</span>
+            <span class="marquee__item">YouTube</span>
+            <span class="marquee__item">Motion Graphics</span>
+            <span class="marquee__item">Color</span>
+            <span class="marquee__item">Sound Design</span>
+            <span class="marquee__item">繁中 Typography</span>
+            <span class="marquee__item">White-label</span>
+            <span class="marquee__item">Overnight</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats rise" style="--d:.44s">
+        <div class="stat">
+          <div class="stat__num">240<sup>+</sup></div>
+          <div class="stat__label" data-en="Edits delivered" data-zh="完成剪輯">Edits delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">12<sup>h</sup></div>
+          <div class="stat__label" data-en="Average turnaround" data-zh="平均交件時間">Average turnaround</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">38<sup>M+</sup></div>
+          <div class="stat__label" data-en="Views generated" data-zh="累積觀看次數">Views generated</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">100<sup>%</sup></div>
+          <div class="stat__label" data-en="White-label work" data-zh="白牌合作">White-label work</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-head__left">
+          <span class="eyebrow">01 — <span data-en="Selected work" data-zh="精選作品">Selected work</span></span>
+          <h2 id="workTitle" data-en="Cuts built to <em>perform</em>." data-zh="為成效而<em>剪</em>。">Cuts built to <em>perform</em>.</h2>
+        </div>
+        <p class="section-head__note" data-en="Short-form, long-form and motion — a sample of the pacing, typography and finishing we bring to every brief." data-zh="短影音、長影片與動態圖像——我們為每個專案帶來的節奏、字體與完成度。">
+          Short-form, long-form and motion — a sample of the pacing, typography and finishing we bring to every brief.
+        </p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter work">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true" data-en="All" data-zh="全部">All</button>
+        <button class="chip" type="button" data-filter="reels" aria-pressed="false" data-en="Short-form" data-zh="短影音">Short-form</button>
+        <button class="chip" type="button" data-filter="youtube" aria-pressed="false" data-en="YouTube" data-zh="YouTube">YouTube</button>
+        <button class="chip" type="button" data-filter="ads" aria-pressed="false" data-en="Ads" data-zh="廣告">Ads</button>
+        <button class="chip" type="button" data-filter="motion" aria-pressed="false" data-en="Motion" data-zh="動態圖像">Motion</button>
+      </div>
+
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-head__left">
+          <span class="eyebrow">02 — <span data-en="Services" data-zh="服務">Services</span></span>
+          <h2 id="servicesTitle" data-en="What we take off <em>your plate</em>." data-zh="我們幫你<em>扛下</em>的工作。">What we take off <em>your plate</em>.</h2>
+        </div>
+        <p class="section-head__note" data-en="Plug us in as your in-house post team — no hiring, no onboarding, no timezone friction." data-zh="把我們當成你的專屬後製團隊——不用招聘、不用磨合、沒有時差問題。">
+          Plug us in as your in-house post team — no hiring, no onboarding, no timezone friction.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service reveal">
+          <div class="service__top">
+            <span class="service__num">01</span>
+            <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 6.5h3"/></svg></span>
+          </div>
+          <h3 data-en="Short-form &amp; Reels" data-zh="短影音與 Reels">Short-form &amp; Reels</h3>
+          <p data-en="Hook-first edits for TikTok, Instagram and YouTube Shorts. Punch-ins, captions, SFX and 9:16 reframing that keep people watching." data-zh="為 TikTok、Instagram 與 YouTube Shorts 打造前三秒就抓住人的剪輯。跳接、字幕、音效與 9:16 重構，讓觀眾停不下來。">
+            Hook-first edits for TikTok, Instagram and YouTube Shorts. Punch-ins, captions, SFX and 9:16 reframing that keep people watching.
+          </p>
+          <div class="service__tags"><span class="tag">9:16</span><span class="tag">Captions</span><span class="tag">SFX</span><span class="tag">Hooks</span></div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service__top">
+            <span class="service__num">02</span>
+            <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span>
+          </div>
+          <h3 data-en="Long-form YouTube" data-zh="長篇 YouTube">Long-form YouTube</h3>
+          <p data-en="Story structure, retention passes, b-roll sourcing, chapter markers and clean audio — full episodes cut for watch time, not just runtime." data-zh="故事結構、留存率優化、B-roll 素材、章節標記與乾淨音訊——為觀看時長而剪，不只是把片長填滿。">
+            Story structure, retention passes, b-roll sourcing, chapter markers and clean audio — full episodes cut for watch time, not just runtime.
+          </p>
+          <div class="service__tags"><span class="tag">16:9</span><span class="tag">Retention</span><span class="tag">B-roll</span><span class="tag">Chapters</span></div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service__top">
+            <span class="service__num">03</span>
+            <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg></span>
+          </div>
+          <h3 data-en="Motion graphics" data-zh="動態圖像">Motion graphics</h3>
+          <p data-en="Kinetic typography in Traditional Chinese and English, lower thirds, logo stings and data animation — designed to feel native to your brand." data-zh="繁體中文與英文動態字體、字卡、Logo 動畫與數據圖表——設計上完全貼合你的品牌調性。">
+            Kinetic typography in Traditional Chinese and English, lower thirds, logo stings and data animation — designed to feel native to your brand.
+          </p>
+          <div class="service__tags"><span class="tag">繁中 Type</span><span class="tag">Lower Thirds</span><span class="tag">Stings</span><span class="tag">Data</span></div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service__top">
+            <span class="service__num">04</span>
+            <span class="service__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".35"/></svg></span>
+          </div>
+          <h3 data-en="Color, sound &amp; finish" data-zh="調色、聲音與交付">Color, sound &amp; finish</h3>
+          <p data-en="Grade, mix, noise cleanup, subtitles and platform-ready exports. Every deliverable named, sized and encoded the way each channel expects it." data-zh="調色、混音、降噪、字幕與平台格式輸出。每個檔案都依各平台規格命名、裁切與編碼。">
+            Grade, mix, noise cleanup, subtitles and platform-ready exports. Every deliverable named, sized and encoded the way each channel expects it.
+          </p>
+          <div class="service__tags"><span class="tag">Grade</span><span class="tag">Mix</span><span class="tag">Subtitles</span><span class="tag">Exports</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="about__grid">
+        <div class="reveal">
+          <span class="eyebrow">03 — <span data-en="About" data-zh="關於">About</span></span>
+          <h2 id="aboutTitle" data-en="A small studio with a <em>fast</em> timeline." data-zh="小而精的工作室，<em>快</em>得剛好。">A small studio with a <em>fast</em> timeline.</h2>
+
+          <p class="about__statement"
+             data-en="We're not a marketplace of freelancers. You get one senior editor, one consistent style, and a producer who answers at 2 AM if that's what the deadline needs."
+             data-zh="我們不是自由接案者的媒合平台。你會有一位資深剪輯師、一致的風格，以及一位就算凌晨兩點也會回覆的製作人。">
+            We're not a marketplace of freelancers. You get one senior editor, one consistent style, and a producer who answers at 2 AM if that's what the deadline needs.
+          </p>
+
+          <p class="about__body"
+             data-en="The studio started after years of cutting for creators who needed more than a timeline jockey — someone who understands hooks, retention and brand voice. Today we run post-production for channels, brands and agencies across India and beyond, entirely white-label when you need us to be."
+             data-zh="這間工作室，來自多年為創作者剪片的經驗——他們需要的不是只會排時間軸的人，而是懂鉤子、留存率與品牌語調的夥伴。現在我們為印度與世界各地的頻道、品牌與代理商處理後期，需要時全程白牌合作。">
+            The studio started after years of cutting for creators who needed more than a timeline jockey — someone who understands hooks, retention and brand voice. Today we run post-production for channels, brands and agencies across India and beyond, entirely white-label when you need us to be.
+          </p>
+
+          <p class="about__body"
+             data-en="No account managers, no hand-offs, no six-email threads. One folder in, one review link out."
+             data-zh="沒有業務窗口、沒有轉手、沒有六封信的來回。進一個資料夾，出一個審片連結。">
+            No account managers, no hand-offs, no six-email threads. One folder in, one review link out.
+          </p>
+
+          <div class="about__facts">
+            <span class="tag" data-en="White-label" data-zh="白牌合作">White-label</span>
+            <span class="tag" data-en="NDA-friendly" data-zh="可簽保密">NDA-friendly</span>
+            <span class="tag" data-en="Overnight" data-zh="隔夜交件">Overnight</span>
+            <span class="tag" data-en="EN / 繁中" data-zh="中英雙語">EN / 繁中</span>
+          </div>
+        </div>
+
+        <aside class="id-card reveal" aria-label="Studio profile">
+          <div class="id-card__portrait" id="portraitWrap">
+            <span class="id-card__monogram" id="monogram" aria-hidden="true">CS</span>
+            <img id="portrait" alt="" hidden>
+            <span class="id-card__stamp" data-en="POST / PROD" data-zh="後期製作">POST / PROD</span>
+          </div>
+
+          <div class="id-card__head">
+            <div>
+              <div class="id-card__name" data-config="founder">Saksham Raj</div>
+              <div class="id-card__role" data-en="Founder &amp; lead editor" data-zh="創辦人與首席剪輯">Founder &amp; lead editor</div>
+            </div>
+            <span class="id-card__badge"><span class="dot" aria-hidden="true"></span><span data-en="Open for work" data-zh="開放接案">Open for work</span></span>
+          </div>
+
+          <dl class="id-card__facts">
+            <div>
+              <dt data-en="Based" data-zh="所在地">Based</dt>
+              <dd data-en="India · Remote worldwide" data-zh="印度 · 全球遠端">India · Remote worldwide</dd>
+            </div>
+            <div>
+              <dt data-en="Languages" data-zh="語言">Languages</dt>
+              <dd data-en="English · 繁體中文" data-zh="英文 · 繁體中文">English · 繁體中文</dd>
+            </div>
+            <div>
+              <dt data-en="Toolkit" data-zh="工具">Toolkit</dt>
+              <dd>Premiere Pro · After Effects · DaVinci Resolve</dd>
+            </div>
+            <div>
+              <dt data-en="Reply time" data-zh="回覆時間">Reply time</dt>
+              <dd data-en="Within 1 business hour" data-zh="1 個工作小時內">Within 1 business hour</dd>
+            </div>
+          </dl>
+
+          <a class="btn btn--ghost btn--sm id-card__cta" href="#contact" data-en="Work with us" data-zh="與我們合作">Work with us</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-head__left">
+          <span class="eyebrow">04 — <span data-en="Process" data-zh="流程">Process</span></span>
+          <h2 id="processTitle" data-en="One night, start to <em>finish</em>." data-zh="一個晚上，從素材到<em>成片</em>。">One night, start to <em>finish</em>.</h2>
+        </div>
+        <p class="section-head__note" data-en="You stay in your timezone. We work while India sleeps — and while you do." data-zh="你待在自己的時區就好。我們在印度睡覺時工作——也在你睡覺時工作。">
+          You stay in your timezone. We work while India sleeps — and while you do.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step reveal">
+          <span class="step__time">18:00 IST</span>
+          <h3 data-en="Send the brief" data-zh="交付需求">Send the brief</h3>
+          <p data-en="Footage, script or .srt, references and brand kit. One folder, one message." data-zh="素材、腳本或 .srt、參考影片與品牌素材。一個資料夾、一則訊息。">
+            Footage, script or .srt, references and brand kit. One folder, one message.
+          </p>
+        </div>
+        <div class="step reveal">
+          <span class="step__time">18:30 – 02:00</span>
+          <h3 data-en="We cut overnight" data-zh="連夜剪輯">We cut overnight</h3>
+          <p data-en="Assembly, motion graphics, sound design and grade — handled in one continuous session." data-zh="粗剪、動態圖像、聲音設計與調色——一次連續完成。">
+            Assembly, motion graphics, sound design and grade — handled in one continuous session.
+          </p>
+        </div>
+        <div class="step reveal">
+          <span class="step__time">09:00 IST</span>
+          <h3 data-en="First cut in your inbox" data-zh="初剪進你的信箱">First cut in your inbox</h3>
+          <p data-en="A review link with timestamped comments, ready before your first meeting." data-zh="附時間碼註解的審片連結，在你第一個會議前就準備好。">
+            A review link with timestamped comments, ready before your first meeting.
+          </p>
+        </div>
+        <div class="step reveal">
+          <span class="step__time">Same day</span>
+          <h3 data-en="Two rounds, then ship" data-zh="兩輪修改，直接發布">Two rounds, then ship</h3>
+          <p data-en="Revisions returned the same day, then final exports sized for every platform." data-zh="修改當天回件，最後輸出各平台所需尺寸。">
+            Revisions returned the same day, then final exports sized for every platform.
+          </p>
+        </div>
+      </div>
+
+      <div class="process__note reveal">
+        <p data-en="<strong>Not ready to commit?</strong> Send one raw clip — we'll return a 30-second test edit, free."
+           data-zh="<strong>還在考慮？</strong>寄一支原始素材給我們，我們免費回你一支 30 秒試剪。">
+          <strong>Not ready to commit?</strong> Send one raw clip — we'll return a 30-second test edit, free.
+        </p>
+        <a class="btn btn--ghost btn--sm" href="#contact" data-en="Claim the test edit" data-zh="領取免費試剪">Claim the test edit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section aria-labelledby="quotesTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-head__left">
+          <span class="eyebrow">05 — <span data-en="Kind words" data-zh="合作夥伴怎麼說">Kind words</span></span>
+          <h2 id="quotesTitle" data-en="Trusted with the <em>timeline</em>." data-zh="把時間軸<em>交給我們</em>。">Trusted with the <em>timeline</em>.</h2>
+        </div>
+      </div>
+
+      <div class="quotes">
+        <article class="quote reveal">
+          <div>
+            <div class="quote__mark" aria-hidden="true">&ldquo;</div>
+            <blockquote data-en="They turn around a full 12-minute episode overnight. Our retention is up and we finally sleep." data-zh="他們一個晚上就交出完整的 12 分鐘節目。留存率提升了，我們終於能睡覺。">
+              They turn around a full 12-minute episode overnight. Our retention is up and we finally sleep.
+            </blockquote>
+          </div>
+          <div class="quote__by">
+            <span class="quote__avatar" aria-hidden="true">WC</span>
+            <div>
+              <div class="quote__name">Wei Chen</div>
+              <div class="quote__role" data-en="Producer, India media company" data-zh="製作人，印度媒體公司">Producer, India media company</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="quote reveal">
+          <div>
+            <div class="quote__mark" aria-hidden="true">&ldquo;</div>
+            <blockquote data-en="The Traditional Chinese kinetic typography is the best we've found — and they actually understand our brand." data-zh="他們的繁體中文動態字體是我們合作過最好的——而且真的懂我們的品牌。">
+              The Traditional Chinese kinetic typography is the best we've found — and they actually understand our brand.
+            </blockquote>
+          </div>
+          <div class="quote__by">
+            <span class="quote__avatar" aria-hidden="true">LY</span>
+            <div>
+              <div class="quote__name">Lin Yu-Ting</div>
+              <div class="quote__role" data-en="Marketing lead, consumer brand" data-zh="行銷主管，消費品牌">Marketing lead, consumer brand</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="quote reveal">
+          <div>
+            <div class="quote__mark" aria-hidden="true">&ldquo;</div>
+            <blockquote data-en="We white-label everything to them now. Clients think we hired three more editors." data-zh="我們現在所有案子都白牌交給他們。客戶還以為我們多請了三個剪輯師。">
+              We white-label everything to them now. Clients think we hired three more editors.
+            </blockquote>
+          </div>
+          <div class="quote__by">
+            <span class="quote__avatar" aria-hidden="true">HC</span>
+            <div>
+              <div class="quote__name">Huang Chia</div>
+              <div class="quote__role" data-en="Founder, creative agency" data-zh="創辦人，創意代理商">Founder, creative agency</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="contact__panel reveal">
+        <div>
+          <span class="eyebrow" data-en="06 — Contact" data-zh="06 — 聯絡">06 — Contact</span>
+          <h2 id="contactTitle" data-en="Send footage tonight.<br>Post <em>tomorrow</em>." data-zh="今晚給素材，<br>明天就<em>發布</em>。">Send footage tonight.<br>Post <em>tomorrow</em>.</h2>
+          <p class="contact__lead" data-en="Tell us what you're cutting. We'll reply within one India business hour with a plan, a price and a delivery time." data-zh="告訴我們你要剪什麼。我們會在一個印度工作小時內回覆，附上方案、報價與交件時間。">
+            Tell us what you're cutting. We'll reply within one India business hour with a plan, a price and a delivery time.
+          </p>
+
+          <div class="contact__lines">
+            <div class="contact__line">
+              <span>Email</span>
+              <span>
+                <a href="mailto:plixmediaagency@gmail.com" data-config-mail="plixmediaagency@gmail.com">plixmediaagency@gmail.com</a>
+                <button class="copy-btn" type="button" data-copy="plixmediaagency@gmail.com" data-en="Copy" data-zh="複製">Copy</button>
+              </span>
+            </div>
+            <div class="contact__line">
+              <span>LINE</span>
+              <a href="#" data-config-line="Saksham Raj" data-line-link="Saksham Raj">Saksham Raj</a>
+            </div>
+            <div class="contact__line">
+              <span data-en="Studio time" data-zh="工作室時間">Studio time</span>
+              <strong><span class="clock"><span class="clock__dot" aria-hidden="true"></span>IST <span id="clockContact">--:--</span></span></strong>
+            </div>
+            <div class="contact__line">
+              <span data-en="Response" data-zh="回覆時間">Response</span>
+              <strong data-en="Within 1 business hour" data-zh="1 個工作小時內">Within 1 business hour</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="fName" data-en="Name" data-zh="姓名">Name</label>
+            <input id="fName" name="name" type="text" required autocomplete="name" data-ph-en="Your name" data-ph-zh="你的名字" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="fEmail" data-en="Email" data-zh="Email">Email</label>
+            <input id="fEmail" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          </div>
+          <div class="field field--full">
+            <label for="fType" data-en="Project type" data-zh="專案類型">Project type</label>
+            <select id="fType" name="type">
+              <option value="short-form" data-en="Short-form / Reels" data-zh="短影音 / Reels">Short-form / Reels</option>
+              <option value="youtube" data-en="Long-form YouTube" data-zh="長篇 YouTube">Long-form YouTube</option>
+              <option value="motion" data-en="Motion graphics" data-zh="動態圖像">Motion graphics</option>
+              <option value="ads" data-en="Ad campaign" data-zh="廣告專案">Ad campaign</option>
+              <option value="retainer" data-en="Monthly retainer" data-zh="月度合作">Monthly retainer</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="fLink" data-en="Footage or reference link" data-zh="素材或參考連結">Footage or reference link</label>
+            <input id="fLink" name="link" type="url" placeholder="https://drive.google.com/…">
+          </div>
+          <div class="field field--full">
+            <label for="fMsg" data-en="What are we cutting?" data-zh="我們要剪什麼？">What are we cutting?</label>
+            <textarea id="fMsg" name="message" data-ph-en="Project, deadline, runtime, references…" data-ph-zh="專案內容、截止日、片長、參考…" placeholder="Project, deadline, runtime, references…"></textarea>
+          </div>
+          <button class="btn btn--accent" type="submit" data-en="Start the project" data-zh="開始專案">Start the project</button>
+          <p class="form-note" data-en="Opens your email app with everything filled in." data-zh="將開啟你的郵件軟體並自動填入內容。">Opens your email app with everything filled in.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+      </span>
+      <span class="brand__name" data-config="agency">Plix Media</span>
+    </a>
+    <div class="footer__meta">
+      <span>&copy; <span id="year">2026</span> <span data-config="agency">Plix Media</span></span>
+      <span class="clock"><span class="clock__dot" aria-hidden="true"></span>IST <span id="clockFoot">--:--</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__media" id="modalMedia"></div>
+    <div class="modal__body">
+      <div>
+        <h3 id="modalTitle">Showreel</h3>
+        <p id="modalMeta"></p>
+      </div>
+      <a class="btn btn--ghost btn--sm" id="modalLink" href="#" target="_blank" rel="noopener" hidden data-en="Open original" data-zh="開啟原始連結">Open original</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   EDIT EVERYTHING HERE — name, contact, videos, projects.
+   ========================================================= */
+const CONFIG = {
+  agency: "Plix Media",
+  founder: "Saksham Raj",       // shown on the About card
+  portrait: "",                  // optional photo: "images/portrait.jpg"
+  email: "plixmediaagency@gmail.com",
+  line: "Saksham Raj",              // LINE ID
+  lineUrl: "",                    // optional: https://line.me/ti/p/...
+  showreel: "https://drive.google.com/file/d/1eT1zXMOcHR6Wm811wQ-yNKU75B9NwHuW/view", // hero + "Watch showreel"
+  driveFolderId: "1Wl1wYHHF8MkdElBF1xLWpzhxEqI-N0A-", // Google Drive folder = source of new videos
+  driveSourceUrl: "https://drive.google.com/drive/folders/1Wl1wYHHF8MkdElBF1xLWpzhxEqI-N0A-", // new uploads land here
+  works: [
+    {
+      title: "Night Market Run",
+      client: { en: "Food & travel", zh: "美食旅遊" },
+      cat: "reels",
+      year: "2026",
+      spec: "9:16 · 0:42",
+      video: "videos/plix-media.mp4",          // <— paste a YouTube / Vimeo / MP4 link here
+      poster: "images/plix-media.jpg",        // optional still image: "images/night-market.jpg"
+      tone: "t1",
+      driveUrl: "https://drive.google.com/file/d/1eT1zXMOcHR6Wm811wQ-yNKU75B9NwHuW/view"
+    },
+    {
+      title: "Semiconductor Stories",
+      client: { en: "B2B tech", zh: "科技 B2B" },
+      cat: "youtube",
+      year: "2026",
+      spec: "16:9 · 8:12",
+      video: "",
+      poster: "",
+      tone: "t2"
+    },
+    {
+      title: "Glow Lab",
+      client: { en: "Beauty", zh: "美妝" },
+      cat: "ads",
+      year: "2025",
+      spec: "16:9 · 0:30",
+      video: "",
+      poster: "",
+      tone: "t3"
+    },
+    {
+      title: "Beat Drop",
+      client: { en: "Music", zh: "音樂" },
+      cat: "motion",
+      year: "2025",
+      spec: "1:1 · 0:15",
+      video: "",
+      poster: "",
+      tone: "t4"
+    },
+    {
+      title: "Founder Diaries",
+      client: { en: "Startup", zh: "新創" },
+      cat: "youtube",
+      year: "2025",
+      spec: "16:9 · 12:04",
+      video: "",
+      poster: "",
+      tone: "t5"
+    },
+    {
+      title: "City Sprint",
+      client: { en: "Sportswear", zh: "運動服飾" },
+      cat: "ads",
+      year: "2026",
+      spec: "9:16 · 0:20",
+      video: "",
+      poster: "",
+      tone: "t6"
+    },
+    {
+      title: "10",
+      client: { en: "Music", zh: "音樂" },
+      cat: "reels",
+      year: "2026",
+      spec: "HD · MP4",
+      video: "videos/10.mp4",
+      poster: "images/plix-10.jpg",
+      tone: "t2",
+      driveUrl: "https://drive.google.com/file/d/1iWIazJMTadI3QtQ99eJSj1Zti_G61hfi/view"
+    },
+    {
+      title: "Script 6 Reel 2",
+      client: { en: "Music", zh: "音樂" },
+      cat: "reels",
+      year: "2026",
+      spec: "HD · MP4",
+      video: "videos/script-6-reel-2.mp4",
+      poster: "images/plix-script-6-reel-2.jpg",
+      tone: "t3",
+      driveUrl: "https://drive.google.com/file/d/1Hb7I-ZJLwf7twuBXaIlzniy8IfONHAU7/view"
+    },
+    {
+      title: "Chinese Car",
+      client: { en: "Automotive", zh: "汽車" },
+      cat: "reels",
+      year: "2026",
+      spec: "HD · MP4",
+      video: "videos/chinese-car.mp4",
+      poster: "images/chinese-car.jpg",
+      tone: "t4",
+      driveUrl: "https://drive.google.com/file/d/1ZxKIia2zFHRCTG-E0Eb8O1WWOrdZTIcO/view"
+    },
+    {
+      title: "30 Sec",
+      client: { en: "Music", zh: "音樂" },
+      cat: "reels",
+      year: "2026",
+      spec: "9:16 · 0:30",
+      video: "videos/30-sec.mp4",
+      poster: "images/30-sec.jpg",
+      tone: "t5",
+      driveUrl: "https://drive.google.com/file/d/1s3ue6ER3yB4ZpZw6BGf6ebadqHv0qWmO/view"
+    },
+    {
+      title: "Sequence 03",
+      client: { en: "Music", zh: "音樂" },
+      cat: "motion",
+      year: "2026",
+      spec: "HD · MP4",
+      video: "videos/Sequence-03.mp4",
+      poster: "images/plix-sequence-03.jpg",
+      tone: "t6",
+      driveUrl: "https://drive.google.com/file/d/14s9mKtzeWDakduK_GqVjKH58ka5HF8Hj/view"
+    }
+  ]
+};
+
+/* =========================================================
+   Nothing below needs editing.
+   ========================================================= */
+const CATS = {
+  reels:   { en: "Short-form", zh: "短影音" },
+  youtube: { en: "YouTube",    zh: "YouTube" },
+  ads:     { en: "Ad",         zh: "廣告" },
+  motion:  { en: "Motion",     zh: "動態圖像" }
+};
+
+const $  = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+const state = { lang: "en", filter: "all" };
+let lastFocus = null;
+
+/* ---------- language ---------- */
+function applyLang(lang) {
+  state.lang = lang;
+  document.body.dataset.lang = lang;
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+
+  $$("[data-en]").forEach(el => {
+    const val = el.getAttribute("data-" + lang);
+    if (val != null) el.innerHTML = val;
+  });
+  $$("[data-ph-en]").forEach(el => {
+    el.placeholder = el.getAttribute("data-ph-" + lang) || "";
+  });
+
+  $$("[data-lang-btn]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === lang));
+  });
+
+  renderWorks();
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+
+/* ---------- work grid ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function youtubeId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{6,})/);
+  return m ? m[1] : null;
+}
+
+function posterMarkup(w, i) {
+  const words = w.title.split(" ");
+  const half = Math.ceil(words.length / 2);
+  const l1 = esc(words.slice(0, half).join(" "));
+  const l2 = esc(words.slice(half).join(" "));
+  const word = l2
+    ? `<span>${l1}</span><span class="out">${l2}</span>`
+    : `<span>${l1}</span>`;
+
+  const yt = youtubeId(w.video);
+  let thumb = w.poster || "";
+  let onerror = "";
+  if (!thumb && yt) {
+    thumb = `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`;
+    onerror = ` onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'}else{this.closest('.poster').classList.remove('has-img');this.remove()}"`;
+  } else if (thumb) {
+    onerror = ` onerror="this.closest('.poster').classList.remove('has-img');this.remove()"`;
+  }
+
+  const img = thumb
+    ? `<img class="poster__img" src="${esc(thumb)}" alt="" loading="lazy" decoding="async"${onerror}>`
+    : "";
+
+  return `
+    <div class="poster ${w.tone || "t1"}${thumb ? " has-img" : ""}">
+      ${img}
+      <span class="poster__ghost" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <span class="poster__frame" aria-hidden="true"></span>
+      <span class="poster__index">${String(i + 1).padStart(2, "0")}</span>
+      <span class="poster__spec">${esc(w.spec || "")}</span>
+      <span class="poster__word">${word}</span>
+      <span class="poster__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+    </div>`;
+}
+
+function renderWorks() {
+  const grid = $("#workGrid");
+  if (!grid) return;
+  grid.innerHTML = CONFIG.works.map((w, i) => {
+    const cat = CATS[w.cat] || CATS.reels;
+    const meta = `${esc(w.client[state.lang] || w.client.en)} <span class="sep">·</span> ${w.year}`;
+    return `
+      <article class="card reveal${state.filter !== "all" && state.filter !== w.cat ? " is-hidden" : ""}" data-cat="${w.cat}">
+        <button class="card__hit" type="button" data-index="${i}" aria-label="${esc(w.title)} — ${esc(cat[state.lang])}"></button>
+        ${posterMarkup(w, i)}
+        <div class="card__info">
+          <div>
+            <h3 class="card__title">${esc(w.title)}</h3>
+            <p class="card__meta">${meta}</p>
+          </div>
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+        </div>
+      </article>`;
+  }).join("");
+  observeReveals();
+}
+
+/* ---------- filters ---------- */
+function initFilters() {
+  $$("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter;
+      $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      $$("#workGrid .card").forEach(card => {
+        card.classList.toggle("is-hidden", state.filter !== "all" && card.dataset.cat !== state.filter);
+      });
+    });
+  });
+}
+
+/* ---------- modal ---------- */
+function driveFileId(u) {
+  if (!u) return "";
+  const m = String(u).match(/\/file\/d\/([\w-]{10,})/) || String(u).match(/[?&]id=([\w-]{10,})/);
+  return m ? m[1] : "";
+}
+
+function parseVideo(url, driveUrl) {
+  // Google Drive files can't be used as a <video src> — the download endpoint
+  // sends attachment headers, needs cookies and fails on large files. Drive's
+  // own /preview player streams the file and plays reliably inside the modal.
+  const did = driveFileId(driveUrl) || driveFileId(url);
+  if (did) {
+    return {
+      html: `<iframe src="https://drive.google.com/file/d/${did}/preview?autoplay=1" title="Video player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen scrolling="no"></iframe>`,
+      drive: `https://drive.google.com/file/d/${did}/view`
+    };
+  }
+  if (!url) return null;
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{6,})/);
+  if (yt) {
+    return {
+      html: `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&modestbranding=1" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    };
+  }
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) {
+    return {
+      html: `<iframe src="https://player.vimeo.com/video/${vm[1]}?autoplay=1" title="Video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    };
+  }
+  if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+    return { html: `<video src="${esc(url)}" controls autoplay playsinline></video>` };
+  }
+  return { html: `<div class="modal__empty"><p>${esc(url)}</p></div>`, raw: true };
+}
+
+function openModal({ title, meta, video, link, driveUrl }) {
+  lastFocus = document.activeElement;
+  const modal = $("#modal");
+  const media = $("#modalMedia");
+  const linkEl = $("#modalLink");
+
+  $("#modalTitle").textContent = title;
+  $("#modalMeta").textContent = meta || "";
+
+  const parsed = parseVideo(video, driveUrl);
+  if (parsed) {
+    media.innerHTML = parsed.html;
+    const vid = media.querySelector("video");
+    if (vid) {
+      try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+    if (linkEl) {
+      linkEl.hidden = !!parsed.raw;
+      if (!parsed.raw) {
+        linkEl.href = parsed.drive || video;
+        const labelEn = parsed.drive ? "Open in Google Drive" : "Open original";
+        const labelZh = parsed.drive ? "在 Google Drive 開啟" : "開啟原始連結";
+        linkEl.dataset.en = labelEn;
+        linkEl.dataset.zh = labelZh;
+        linkEl.textContent = state.lang === "zh" ? labelZh : labelEn;
+      }
+    }
+  } else {
+    media.innerHTML = `
+      <div class="modal__empty">
+        <span class="eyebrow">${state.lang === "zh" ? "完整版本" : "Full edit"}</span>
+        <h4>${state.lang === "zh" ? "可來信索取完整作品" : "Full edit available on request"}</h4>
+        <p>${state.lang === "zh"
+          ? "寄一封 Email 給我們，我們會附上這支作品的完整連結與類似案例。"
+          : "Email us and we'll send the full piece plus similar work for your brief."}</p>
+        <a class="btn btn--accent btn--sm" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Full edit request — " + title)}">
+          ${state.lang === "zh" ? "索取作品" : "Request the edit"}
+        </a>
+      </div>`;
+    if (linkEl) linkEl.hidden = true;
+  }
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  $(".modal__close").focus();
+}
+
+function closeModal() {
+  const modal = $("#modal");
+  if (modal.hidden) return;
+  modal.hidden = true;
+  $("#modalMedia").innerHTML = "";
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+
+function initModal() {
+  document.addEventListener("click", e => {
+    const opener = e.target.closest("[data-index]");
+    if (opener) {
+      const w = CONFIG.works[Number(opener.dataset.index)];
+      const cat = CATS[w.cat] || CATS.reels;
+      openModal({
+        title: w.title,
+        meta: `${w.client[state.lang] || w.client.en} · ${w.year} · ${w.spec}`,
+        video: w.video,
+        link: w.video,
+        driveUrl: w.driveUrl
+      });
+      return;
+    }
+    if (e.target.closest("[data-open-reel]")) {
+      openModal({
+        title: state.lang === "zh" ? "作品集精華" : "Showreel 2026",
+        meta: state.lang === "zh" ? "45 秒 · 節奏與動態設計精華" : "45 seconds · pacing & motion highlights",
+        video: CONFIG.showreel,
+        link: CONFIG.showreel,
+        driveUrl: CONFIG.showreel
+      });
+      return;
+    }
+    if (e.target.closest("[data-close]")) closeModal();
+  });
+
+  document.addEventListener("keydown", e => {
+    const modal = $("#modal");
+    if (modal.hidden) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "Tab") {
+      const focusables = $$("button, a[href], iframe, video, [tabindex]:not([tabindex='-1'])", modal)
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+
+/* ---------- clock (India) ---------- */
+function tickClock() {
+  let t = "--:--";
+  try {
+    t = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date());
+  } catch (e) {
+    const d = new Date();
+    t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  ["clockNav", "clockContact", "clockFoot"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t;
+  });
+}
+
+/* ---------- reveal on scroll ---------- */
+let io;
+function observeReveals() {
+  if (!("IntersectionObserver" in window)) {
+    $$(".reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
+  if (!io) {
+    io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  }
+  $$(".reveal:not(.in)").forEach(el => io.observe(el));
+}
+
+/* ---------- nav ---------- */
+function initNav() {
+  const nav = $("#nav");
+  const bar = $("#progressBar");
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 12);
+    if (bar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  const burger = $(".burger");
+  const menu = $("#mobileMenu");
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("is-open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  $$("#mobileMenu a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("is-open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
+}
+
+/* ---------- config injection ---------- */
+function initConfig() {
+  $$("[data-config='agency']").forEach(el => { el.textContent = CONFIG.agency; });
+  $$("[data-config-mail]").forEach(el => {
+    el.textContent = CONFIG.email;
+    el.href = "mailto:" + CONFIG.email;
+  });
+  $$("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const text = CONFIG.email;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+      }
+      const old = btn.textContent;
+      btn.textContent = state.lang === "zh" ? "已複製" : "Copied";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+  });
+  const lineEl = $("[data-line-link]");
+  if (lineEl) {
+    lineEl.textContent = CONFIG.line;
+    lineEl.href = CONFIG.lineUrl || "#contact";
+    if (!CONFIG.lineUrl) lineEl.removeAttribute("href");
+  }
+}
+
+/* ---------- profile card ---------- */
+function initProfile() {
+  $$("[data-config='founder']").forEach(el => { el.textContent = CONFIG.founder; });
+
+  const mono = $("#monogram");
+  if (mono) {
+    const initialsOf = (name) => name
+      .split(/\s+/).filter(Boolean)
+      .map(part => part[0]).join("").slice(0, 2).toUpperCase();
+    let initials = initialsOf(CONFIG.founder);
+    if (initials.length < 2) initials = initialsOf(CONFIG.agency) || initials;
+    mono.textContent = initials || "CS";
+  }
+
+  if (CONFIG.portrait) {
+    const img = $("#portrait");
+    if (img) {
+      img.src = CONFIG.portrait;
+      img.hidden = false;
+      img.onerror = () => { img.hidden = true; };
+    }
+  }
+}
+
+/* ---------- showreel thumbnail ---------- */
+function initShowreel() {
+  const reel = $(".reel");
+  const id = youtubeId(CONFIG.showreel);
+  if (!reel || !id) return;
+
+  const img = document.createElement("img");
+  img.className = "reel__thumb";
+  img.alt = "";
+  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  };
+  reel.prepend(img);
+  reel.classList.add("has-thumb");
+}
+
+/* ---------- contact form ---------- */
+function initForm() {
+  const form = $("#contactForm");
+  if (!form) return;
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
+    if (!name || !email) {
+      form.reportValidity();
+      return;
+    }
+    const typeSel = $("#fType");
+    const type = typeSel.options[typeSel.selectedIndex].textContent;
+    const subject = `New project — ${name} (${type})`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Project type: ${type}`,
+      `Footage / reference: ${data.get("link") || "—"}`,
+      "",
+      "Brief:",
+      (data.get("message") || "—").toString()
+    ].join("\n");
+    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+/* ---------- animated counters ---------- */
+function initCounters() {
+  const nums = $$(".stats .stat__num");
+  if (!nums.length) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        nums.forEach(el => {
+          const m = (el.textContent || "").match(/^(\d+)([^\d]*)$/);
+          if (!m) return;
+          const target = parseFloat(m[1]);
+          const suffix = m[2];
+          const t0 = performance.now();
+          const dur = 1500;
+          const step = (t) => {
+            const p = Math.min(1, (t - t0) / dur);
+            const e = 1 - Math.pow(1 - p, 3);
+            const v = Math.round(target * e);
+            if (el.firstChild) el.firstChild.nodeValue = String(v);
+            const sup = el.querySelector("sup");
+            if (sup) sup.textContent = suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  io.observe($(".stats"));
+}
+
+/* ---------- boot ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  let saved = "";
+  try { saved = localStorage.getItem("lang") || ""; } catch (e) {}
+  const navLang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+  const lang = saved === "zh" || saved === "en" ? saved : navLang;
+  applyLang(lang);
+
+  initConfig();
+  initProfile();
+  initShowreel();
+  initNav();
+  initFilters();
+  initModal();
+  initForm();
+  initCounters();
+  observeReveals();
+
+  $$("[data-lang-btn]").forEach(btn => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.langBtn));
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+  tickClock();
+  setInterval(tickClock, 15000);
+});
+</script>
+</body>
+</html>
