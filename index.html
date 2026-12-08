@@ -190,9 +190,11 @@
   .reel__bg{
     position:absolute;inset:0;
     background:
-      radial-gradient(110% 120% at 78% 12%,rgba(47,107,255,.42),transparent 55%),
-      radial-gradient(90% 90% at 12% 92%,rgba(109,139,255,.30),transparent 58%),
+      linear-gradient(90deg,rgba(8,10,16,.94) 0%,rgba(8,10,16,.78) 42%,rgba(8,10,16,.52) 100%),
+      radial-gradient(110% 120% at 78% 12%,rgba(47,107,255,.34),transparent 55%),
+      url("images/showreel-poster.jpg") center/cover no-repeat,
       radial-gradient(70% 70% at 50% 50%,#1c1c22,#0c0c0f 78%);
+    filter:saturate(.9);
   }
   .reel__grid{
     position:absolute;inset:0;opacity:.35;
