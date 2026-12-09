@@ -9,7 +9,14 @@
 <meta property="og:title" content="Plix Media — Overnight video editing">
 <meta property="og:description" content="Short-form, long-form and motion graphics for India creators and brands. Brief at 6 PM, first cut by 9 AM.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bff'/%3E%3Cpath d='M26 21l18 11-18 11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:image" content="https://www.plixmedia.online/images/plix-logo-square.jpg">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.plixmedia.online/images/plix-logo-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -89,12 +96,12 @@
     height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px;
   }
   .brand{display:inline-flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.02em}
-  .brand__mark{
-    width:32px;height:32px;border-radius:9px;background:var(--accent);
-    display:grid;place-items:center;flex:none;
+  .brand__logo{display:block;height:46px;width:auto;flex:none}
+  .footer .brand__logo{height:52px}
+  @media (max-width:720px){
+    .brand__logo{height:40px}
+    .footer .brand__logo{height:46px}
   }
-  .brand__mark svg{width:12px;height:12px;fill:var(--ink)}
-  .brand__name{font-size:15px;white-space:nowrap}
   .nav__links{display:flex;align-items:center;gap:28px}
   .nav__links a{font-size:13.5px;color:var(--muted);transition:color .2s;position:relative;padding-bottom:4px}
   .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -664,11 +671,8 @@
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="nav__inner">
-    <a class="brand" href="#top" aria-label="Home">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
-      </span>
-      <span class="brand__name" data-config="agency">Plix Media</span>
+    <a class="brand" href="#top" aria-label="Plix Media — home">
+      <img class="brand__logo" src="images/plix-logo.png" alt="Plix Media" width="359" height="248">
     </a>
 
     <nav class="nav__links" aria-label="Primary">
@@ -1157,11 +1161,8 @@
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="wrap footer__inner reveal">
-    <a class="brand" href="#top">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
-      </span>
-      <span class="brand__name" data-config="agency">Plix Media</span>
+    <a class="brand" href="#top" aria-label="Plix Media — back to top">
+      <img class="brand__logo" src="images/plix-logo.png" alt="Plix Media" width="359" height="248">
     </a>
     <div class="footer__meta">
       <span>&copy; <span id="year">2026</span> <span data-config="agency">Plix Media</span></span>
