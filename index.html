@@ -485,13 +485,41 @@
   /* ============ reveal ============ */
   .rise{opacity:0;transform:translateY(18px);animation:rise .85s var(--ease) forwards;animation-delay:var(--d,0s)}
   @keyframes rise{to{opacity:1;transform:none}}
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .work-grid .card:nth-child(2),.services-grid .service:nth-child(2),.quotes .quote:nth-child(2),.process-grid .step:nth-child(2){transition-delay:.07s}
-  .work-grid .card:nth-child(3),.services-grid .service:nth-child(3),.quotes .quote:nth-child(3),.process-grid .step:nth-child(3){transition-delay:.14s}
-  .work-grid .card:nth-child(4),.services-grid .service:nth-child(4),.process-grid .step:nth-child(4){transition-delay:.21s}
-  .work-grid .card:nth-child(5){transition-delay:.28s}
-  .work-grid .card:nth-child(6){transition-delay:.35s}
+  .reveal{opacity:0;transform:translate3d(0,30px,0);transition:opacity .85s var(--ease),transform .85s var(--ease);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none;will-change:auto}
+  .reveal--left{transform:translate3d(-42px,10px,0)}
+  .reveal--right{transform:translate3d(42px,10px,0)}
+  .reveal--scale{transform:translate3d(0,28px,0) scale(.96)}
+  .reveal--left.in,.reveal--right.in,.reveal--scale.in{transform:none}
+  .work-grid .card:nth-child(2),.services-grid .service:nth-child(2),.quotes .quote:nth-child(2),.process-grid .step:nth-child(2){transition-delay:.06s}
+  .work-grid .card:nth-child(3),.services-grid .service:nth-child(3),.quotes .quote:nth-child(3),.process-grid .step:nth-child(3){transition-delay:.12s}
+  .work-grid .card:nth-child(4),.services-grid .service:nth-child(4),.process-grid .step:nth-child(4){transition-delay:.18s}
+  .work-grid .card:nth-child(5){transition-delay:.24s}
+  .work-grid .card:nth-child(6){transition-delay:.3s}
+  .work-grid .card:nth-child(7){transition-delay:.36s}
+  .work-grid .card:nth-child(8){transition-delay:.42s}
+  .work-grid .card:nth-child(9){transition-delay:.48s}
+
+  /* section titles: stagger the eyebrow, headline and note */
+  .section-head.reveal{transform:none;transition:opacity .6s var(--ease)}
+  .section-head.reveal .eyebrow,
+  .section-head.reveal h2,
+  .section-head.reveal .section-head__note{opacity:0;transform:translate3d(0,18px,0);filter:blur(7px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .section-head.reveal.in .eyebrow{opacity:1;transform:none;filter:none;transition-delay:.04s}
+  .section-head.reveal.in h2{opacity:1;transform:none;filter:none;transition-delay:.1s}
+  .section-head.reveal.in .section-head__note{opacity:1;transform:none;filter:none;transition-delay:.18s}
+
+  /* large headings outside .section-head */
+  .about__grid > .reveal h2,
+  .contact__panel.reveal h2{opacity:0;transform:translate3d(0,22px,0);filter:blur(7px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .about__grid > .reveal.in h2,
+  .contact__panel.reveal.in h2{opacity:1;transform:none;filter:none;transition-delay:.1s}
+
+  /* scroll-linked parallax layers */
+  .reel__bg,.reel__thumb,.reel__type{will-change:transform}
+  @media (prefers-reduced-motion:reduce){
+    .reel__bg,.reel__thumb,.reel__type,.hero__inner{transform:none !important}
+  }
 
   /* ============ progress ============ */
   .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none}
@@ -617,13 +645,18 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
     .reveal{opacity:1;transform:none}
+    .section-head.reveal .eyebrow,
+    .section-head.reveal h2,
+    .section-head.reveal .section-head__note,
+    .about__grid > .reveal h2,
+    .contact__panel.reveal h2{opacity:1;transform:none;filter:none}
     .rise{opacity:1;transform:none;animation:none}
     .marquee__track{animation:none}
   }
 </style>
 </head>
 <body data-lang="en">
-<noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}</style></noscript>
+<noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}.section-head.reveal .eyebrow,.section-head.reveal h2,.section-head.reveal .section-head__note,.about__grid > .reveal h2,.contact__panel.reveal h2{opacity:1;transform:none;filter:none}</style></noscript>
 <a class="skip" href="#work" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -753,7 +786,7 @@
         </div>
       </div>
 
-      <div class="stats rise" style="--d:.44s">
+      <div class="stats reveal">
         <div class="stat">
           <div class="stat__num">240<sup>+</sup></div>
           <div class="stat__label" data-en="Edits delivered" data-zh="完成剪輯">Edits delivered</div>
@@ -866,7 +899,7 @@
   <section id="about" class="about" aria-labelledby="aboutTitle">
     <div class="wrap">
       <div class="about__grid">
-        <div class="reveal">
+        <div class="reveal reveal--left">
           <span class="eyebrow">03 — <span data-en="About" data-zh="關於">About</span></span>
           <h2 id="aboutTitle" data-en="A small studio with a <em>fast</em> timeline." data-zh="小而精的工作室，<em>快</em>得剛好。">A small studio with a <em>fast</em> timeline.</h2>
 
@@ -896,7 +929,7 @@
           </div>
         </div>
 
-        <aside class="id-card reveal" aria-label="Studio profile">
+        <aside class="id-card reveal reveal--right" aria-label="Studio profile">
           <div class="id-card__portrait" id="portraitWrap">
             <span class="id-card__monogram" id="monogram" aria-hidden="true">CS</span>
             <img id="portrait" alt="" hidden>
@@ -1055,7 +1088,7 @@
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact" aria-labelledby="contactTitle">
     <div class="wrap">
-      <div class="contact__panel reveal">
+      <div class="contact__panel reveal reveal--scale">
         <div>
           <span class="eyebrow" data-en="06 — Contact" data-zh="06 — 聯絡">06 — Contact</span>
           <h2 id="contactTitle" data-en="Send footage tonight.<br>Post <em>tomorrow</em>." data-zh="今晚給素材，<br>明天就<em>發布</em>。">Send footage tonight.<br>Post <em>tomorrow</em>.</h2>
@@ -1123,7 +1156,7 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
-  <div class="wrap footer__inner">
+  <div class="wrap footer__inner reveal">
     <a class="brand" href="#top">
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
@@ -1649,7 +1682,7 @@ function observeReveals() {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
   }
   $$(".reveal:not(.in)").forEach(el => io.observe(el));
 }
@@ -1782,6 +1815,70 @@ function initForm() {
   });
 }
 
+/* ---------- scroll-linked motion ---------- */
+function initScrollFX() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  const desktop = window.matchMedia("(min-width: 721px)");
+  const hero = $(".hero");
+  const heroInner = $(".hero__inner");
+  const reel = $(".reel");
+  const reelBg = $(".reel__bg");
+  const reelThumb = $(".reel__thumb");
+  const reelType = $(".reel__type");
+  const reelLayer = reelBg || reelThumb;
+  if (!heroInner && !reelLayer) return;
+
+  let ticking = false;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  const frame = () => {
+    ticking = false;
+    if (!desktop.matches) return;
+    const vh = window.innerHeight || 1;
+
+    if (hero && heroInner) {
+      const y = window.scrollY;
+      heroInner.style.transform = y < hero.offsetHeight
+        ? `translate3d(0,${(y * 0.04).toFixed(2)}px,0)`
+        : "";
+    }
+
+    if (reel && reelLayer) {
+      const r = reel.getBoundingClientRect();
+      if (r.bottom > -120 && r.top < vh + 120) {
+        const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+        reelLayer.style.transform = `translate3d(0,${(p * -16).toFixed(2)}px,0) scale(1.1)`;
+        if (reelType) reelType.style.transform = `translate3d(0,${(p * 11).toFixed(2)}px,0)`;
+      } else if (reelLayer.style.transform) {
+        reelLayer.style.transform = "";
+        if (reelType) reelType.style.transform = "";
+      }
+    }
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(frame);
+    }
+  };
+
+  desktop.addEventListener("change", () => {
+    if (!desktop.matches) {
+      if (heroInner) heroInner.style.transform = "";
+      if (reelLayer) reelLayer.style.transform = "";
+      if (reelType) reelType.style.transform = "";
+    }
+    onScroll();
+  });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  frame();
+}
+
 /* ---------- animated counters ---------- */
 function initCounters() {
   const nums = $$(".stats .stat__num");
@@ -1830,6 +1927,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initModal();
   initForm();
   initCounters();
+  initScrollFX();
   observeReveals();
 
   $$("[data-lang-btn]").forEach(btn => {
