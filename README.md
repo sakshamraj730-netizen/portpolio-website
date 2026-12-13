@@ -127,24 +127,28 @@ button, and the pop-up player automatically.
 
 ## 3. Bilingual (EN / 繁中)
 
-Every piece of text is stored twice, in attributes:
+The site ships in two languages: **English** and **Traditional Chinese (Taiwan)**.
+Every string is stored once, in English, and translated from `i18n/*.json`.
 
 ```html
 <h2 data-en="Cuts built to <em>perform</em>." data-zh="為成效而<em>剪</em>。">
 ```
 
-Change both `data-en` and `data-zh` to keep the language toggle working. Project
-titles stay as-is; client names and categories are translated inside `CONFIG.works`.
+The `data-en` attribute is the lookup key, so it must match the English string in
+`i18n/keys.json` exactly. Project titles stay as-is; client names and categories are
+translated inside `CONFIG.works`.
 
-The visitor's language choice is remembered in their browser, and it is
-**auto-detected on first visit** from their browser language (`zh-*` → 繁中,
-everything else → English). The EN / 繁 toggle in the header overrides it.
+The visitor's choice is remembered in their browser and is **auto-detected on first
+visit**: any `zh-*` browser language gets Traditional Chinese, everything else gets
+English. The globe button in the header switches between the two.
 
-### Adding a third language
+### Adding another language
 
-Copy an existing `data-en` / `data-zh` pair and add a new pair, e.g.
-`data-en="…" data-zh="…" data-ja="…">`, plus a button in the header language group.
-Or just tell me the language you want and I'll add the translations.
+1. Add the locale to `LANGS` in the build script, and a `<code>.json` file in `i18n/`
+   with the same 121 keys.
+2. Rebuild `i18n.js`, then reload the site.
+
+The header menu is generated from that language list, so no HTML change is needed.
 
 ---
 
