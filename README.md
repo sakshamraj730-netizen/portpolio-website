@@ -17,7 +17,7 @@ const CONFIG = {
   agency: "Plix Media",
   founder: "Saksham Raj",
   portrait: "",
-  email: "plixmediaagency@gmail.com",
+  email: "sakshamraj@plixmedia.online",
   line: "Saksham Raj",
   lineUrl: "",
   showreel: "https://drive.google.com/file/d/1eT1zXMOcHR6Wm811wQ-yNKU75B9NwHuW/view",
