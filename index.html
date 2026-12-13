@@ -10,6 +10,10 @@
 <meta property="og:title" content="Plix Media — Overnight video editing">
 <meta property="og:description" content="Short-form, long-form and motion graphics for India creators and brands. Brief at 6 PM, first cut by 9 AM.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://plixmedia.online/">
+<meta name="twitter:title" content="Plix Media — Overnight video editing">
+<meta name="twitter:description" content="Short-form, long-form and motion graphics for India creators and brands. Brief at 6 PM, first cut by 9 AM.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -180,6 +184,7 @@
     opacity:.055;z-index:0;pointer-events:none;user-select:none;
   }
   .hero__logo img{display:block;width:100%;height:auto}
+  .hero__logo picture{display:block}
   .hero__orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
   .hero__orb--a{width:min(560px,78vw);height:560px;top:-170px;left:-150px;background:radial-gradient(circle,rgba(47,107,255,.30),transparent 68%);animation:orbFloat 16s ease-in-out infinite}
   .hero__orb--b{width:min(520px,74vw);height:520px;bottom:-190px;right:-130px;background:radial-gradient(circle,rgba(109,139,255,.22),transparent 68%);animation:orbFloat 21s ease-in-out infinite reverse}
@@ -239,7 +244,7 @@
     padding:clamp(20px,4vw,52px);
   }
   .reel__type .line{font-weight:600;letter-spacing:-.05em;line-height:.85;text-transform:uppercase;font-size:clamp(2.6rem,9vw,8.5rem)}
-  .reel__type .line--out{color:transparent;-webkit-text-stroke:1.5px rgba(238,242,251,.55);text-stroke:1.5px rgba(238,242,251,.55)}
+  .reel__type .line--out{color:transparent;-webkit-text-stroke:1.5px rgba(238,242,251,.55)}
   .reel__play{
     position:absolute;inset:0;display:grid;place-items:center;z-index:3;
   }
@@ -804,9 +809,9 @@
     .marquee__track{animation:none}
   }
 </style>
+<noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}.section-head.reveal .eyebrow,.section-head.reveal h2,.section-head.reveal .section-head__note,.about__grid > .reveal h2,.contact__panel.reveal h2{opacity:1;transform:none;filter:none}</style></noscript>
 </head>
 <body data-lang="en">
-<noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}.section-head.reveal .eyebrow,.section-head.reveal h2,.section-head.reveal .section-head__note,.about__grid > .reveal h2,.contact__panel.reveal h2{opacity:1;transform:none;filter:none}</style></noscript>
 <a class="skip" href="#work" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -832,7 +837,7 @@
         <span class="clock__dot" aria-hidden="true"></span>IST <span id="clockNav">--:--</span>
       </span>
       <div class="lang" id="langMenu">
-        <button class="lang__toggle" type="button" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel" aria-label="Language">
+        <button class="lang__toggle" type="button" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel" aria-label="Language: EN">
           <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.4 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.4-3.6-8.5S9.6 5.9 12 3.5z"/></svg>
           <span id="langChip">EN</span>
           <svg class="lang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -862,7 +867,10 @@
     <div class="hero__orb hero__orb--a" aria-hidden="true"></div>
     <div class="hero__orb hero__orb--b" aria-hidden="true"></div>
     <div class="hero__logo" aria-hidden="true">
-      <img src="images/plix-logo.png" alt="" width="359" height="248">
+      <picture>
+        <source srcset="images/plix-logo-hero.webp" type="image/webp">
+        <img src="images/plix-logo-hero.png" alt="" width="1024" height="707">
+      </picture>
     </div>
     <div class="wrap hero__inner">
       <span class="hero__badge rise" style="--d:.04s">
@@ -1087,7 +1095,7 @@
         <aside class="id-card reveal reveal--right" aria-label="Studio profile">
           <div class="id-card__portrait" id="portraitWrap">
             <span class="id-card__monogram" id="monogram" aria-hidden="true">CS</span>
-            <img id="portrait" alt="" hidden>
+            <img id="portrait" alt="" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
             <span class="id-card__stamp" data-en="POST / PROD" data-zh="後期製作">POST / PROD</span>
           </div>
 
@@ -1584,6 +1592,8 @@ function langMeta(code) {
 function syncLangMenu() {
   const chip = $("#langChip");
   if (chip) chip.textContent = langMeta(state.lang).short;
+  const toggle = $("#langToggle");
+  if (toggle) toggle.setAttribute("aria-label", "Language: " + langMeta(state.lang).short);
   $$("#langPanel [data-set-lang]").forEach(item => {
     item.setAttribute("aria-checked", String(item.dataset.setLang === state.lang));
   });
