@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Page not found — Plix Media</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--ink:#05070d;--paper:#eef2fb;--muted:rgba(238,242,251,.62);--line:rgba(238,242,251,.14);--accent:#2f6bff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#0b1226 0%,var(--ink) 60%);color:var(--paper);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+  .card{max-width:560px;text-align:center}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin:28px 0 14px}
+  h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;color:var(--accent)}
+  p{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 30px}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  a.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14px;text-decoration:none;transition:transform .2s}
+  a.primary{background:var(--accent);color:#fff}
+  a.ghost{border:1px solid var(--line);color:var(--paper)}
+  a.btn:hover{transform:translateY(-2px)}
+  .foot{margin-top:34px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;letter-spacing:.08em;color:rgba(238,242,251,.35)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag"><span class="dot"></span>404 — page not found</span>
+    <h1>This page <em>moved</em><br>or never existed.</h1>
+    <p>The address you followed isn't part of the Plix Media site. It may have been renamed, or the link was mistyped. You'll be taken to the homepage in a moment.</p>
+    <div class="actions">
+      <a class="btn primary" href="/">Back to plixmedia.online</a>
+      <a class="btn ghost" href="/#work">See the work</a>
+    </div>
+    <div class="foot">PLIX MEDIA — OVERNIGHT POST-PRODUCTION</div>
+  </main>
+  <script>setTimeout(function(){ if(location.pathname !== "/") location.replace("/"); }, 6000);</script>
+</body>
+</html>
