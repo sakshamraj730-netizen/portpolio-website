@@ -1192,7 +1192,7 @@
             </div>
             <div class="contact__line">
               <span>LINE</span>
-              <a href="#" data-config-line="Saksham Raj" data-line-link="Saksham Raj">Saksham Raj</a>
+              <a href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-config-line="Saksham Raj" data-line-link="Saksham Raj" aria-label="Message Saksham Raj on LINE">Saksham Raj</a>
             </div>
             <div class="contact__line">
               <span data-en="Studio time" data-zh="工作室時間">Studio time</span>
@@ -1281,7 +1281,7 @@ const CONFIG = {
   portrait: "",                  // optional photo: "images/portrait.jpg"
   email: "sakshamraj@plixmedia.online",
   line: "Saksham Raj",              // LINE ID
-  lineUrl: "",                    // optional: https://line.me/ti/p/...
+  lineUrl: "https://line.me/ti/p/qbdxYzNVYS", // LINE chat link
   showreel: "https://drive.google.com/file/d/1eT1zXMOcHR6Wm811wQ-yNKU75B9NwHuW/view", // hero + "Watch showreel"
   driveFolderId: "1Wl1wYHHF8MkdElBF1xLWpzhxEqI-N0A-", // Google Drive folder = source of new videos
   driveSourceUrl: "https://drive.google.com/drive/folders/1Wl1wYHHF8MkdElBF1xLWpzhxEqI-N0A-", // new uploads land here
@@ -1888,8 +1888,14 @@ function initConfig() {
   const lineEl = $("[data-line-link]");
   if (lineEl) {
     lineEl.textContent = CONFIG.line;
-    lineEl.href = CONFIG.lineUrl || "#contact";
-    if (!CONFIG.lineUrl) lineEl.removeAttribute("href");
+    if (CONFIG.lineUrl) {
+      lineEl.href = CONFIG.lineUrl;
+      lineEl.target = "_blank";
+      lineEl.rel = "noopener";
+      lineEl.setAttribute("aria-label", "Message " + CONFIG.line + " on LINE");
+    } else {
+      lineEl.removeAttribute("href");
+    }
   }
 }
 

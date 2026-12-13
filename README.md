@@ -19,7 +19,7 @@ const CONFIG = {
   portrait: "",
   email: "sakshamraj@plixmedia.online",
   line: "Saksham Raj",
-  lineUrl: "",
+  lineUrl: "https://line.me/ti/p/qbdxYzNVYS",
   showreel: "https://drive.google.com/file/d/1eT1zXMOcHR6Wm811wQ-yNKU75B9NwHuW/view",
   works: [ ... ]
 };
