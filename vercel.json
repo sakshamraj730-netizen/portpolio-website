@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    { "source": "/work", "destination": "/#work", "permanent": true },
+    { "source": "/works", "destination": "/#work", "permanent": true },
+    { "source": "/portfolio", "destination": "/#work", "permanent": true },
+    { "source": "/gallery", "destination": "/#work", "permanent": true },
+    { "source": "/services", "destination": "/#services", "permanent": true },
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/process", "destination": "/#process", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/videos/web/(.*)",
