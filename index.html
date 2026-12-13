@@ -1340,7 +1340,6 @@
             <h3 id="modalTitle">Showreel</h3>
             <p id="modalMeta"></p>
           </div>
-          <a class="btn btn--ghost btn--sm" id="modalLink" href="#" target="_blank" rel="noopener" hidden>Open original</a>
         </div>
       </div>
       <aside class="modal__side" aria-labelledby="modalSideTitle">
@@ -1838,7 +1837,6 @@ function reelSuggestMarkup() {
 function renderModal(item) {
   const media = $("#modalMedia");
   if (!media) return;
-  const linkEl = $("#modalLink");
   media.classList.toggle("modal__media--portrait", /9\s*:\s*16/.test(item.spec || item.meta || ""));
 
   $("#modalTitle").textContent = item.title;
@@ -1851,13 +1849,6 @@ function renderModal(item) {
     if (vid) {
       try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
     }
-    if (linkEl) {
-      linkEl.hidden = !!parsed.raw;
-      if (!parsed.raw) {
-        linkEl.href = parsed.drive || item.video;
-        linkEl.textContent = tr(parsed.drive ? "Open in Google Drive" : "Open original");
-      }
-    }
   } else {
     media.innerHTML = `
       <div class="modal__empty">
@@ -1868,7 +1859,6 @@ function renderModal(item) {
           ${esc(tr("Request the edit"))}
         </a>
       </div>`;
-    if (linkEl) linkEl.hidden = true;
   }
 
   const side = $("#modalSuggest");
