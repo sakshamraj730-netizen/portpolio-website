@@ -89,7 +89,7 @@ poster: "images/my-project.jpg"
 
 ### Self-hosted web copies (used by this site)
 
-Each project plays a compressed 540p copy from `videos/web/` with the browser's own
+Each project plays a compressed 720p copy from `videos/web/` with the browser's own
 player — small controls, autoplay, fullscreen and picture-in-picture all work, and no
 third-party branding appears over the video.
 
@@ -105,13 +105,17 @@ driveUrl: "https://drive.google.com/file/d/FILE_ID/view" // fallback + original
 - Masters stay in `videos/` locally and are **not** uploaded (see `.gitignore`); only
   `videos/web/*.mp4` is committed.
 
-Encoding recipe used for the web copies:
+Encoding recipe used for the web copies (720p, two-pass, ~750 kbps):
 
 ```
-ffmpeg -i master.mp4 -vf "scale=540:960:force_original_aspect_ratio=decrease" \
-  -c:v libx264 -preset veryfast -crf 29 -maxrate 560k -bufsize 1120k \
-  -profile:v high -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart out.mp4
+ffmpeg -i master.mp4 -vf "scale=720:1280:force_original_aspect_ratio=decrease" \
+  -c:v libx264 -preset fast -b:v 750k -pass 1 -passlogfile pass -an -f mp4 NUL
+ffmpeg -i master.mp4 -vf "scale=720:1280:force_original_aspect_ratio=decrease" \
+  -c:v libx264 -preset fast -b:v 750k -pass 2 -passlogfile pass \
+  -profile:v high -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out.mp4
 ```
+
+Landscape work uses `scale=1280:720`; the 7-minute showreel uses 500k.
 
 ### Local file (MP4 / WebM / MOV)
 
