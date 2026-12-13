@@ -87,31 +87,44 @@ Vimeo does not expose thumbnails without an API key, so also add a still:
 poster: "images/my-project.jpg"
 ```
 
-### Google Drive (used by this site)
+### Self-hosted web copies (used by this site)
 
-Videos can stay in Google Drive — share each file as **Anyone with the link**, then use its
-file URL in both fields:
+Each project plays a compressed 540p copy from `videos/web/` with the browser's own
+player — small controls, autoplay, fullscreen and picture-in-picture all work, and no
+third-party branding appears over the video.
 
 ```js
-video: "https://drive.google.com/file/d/FILE_ID/view",
-driveUrl: "https://drive.google.com/file/d/FILE_ID/view"
+poster: "images/night-market.jpg",
+web: "videos/web/night-market-run.mp4",
+driveUrl: "https://drive.google.com/file/d/FILE_ID/view" // fallback + original
 ```
 
-The modal embeds Drive's own player (`/preview`), so playback works without downloading the
-file or hosting it with the site. The **Open in Google Drive** button opens the original.
+- `web` is what the visitor plays. If it fails to load, the modal falls back to the
+  Drive preview automatically.
+- `driveUrl` keeps the untouched master and is the fallback player.
+- Masters stay in `videos/` locally and are **not** uploaded (see `.gitignore`); only
+  `videos/web/*.mp4` is committed.
+
+Encoding recipe used for the web copies:
+
+```
+ffmpeg -i master.mp4 -vf "scale=540:960:force_original_aspect_ratio=decrease" \
+  -c:v libx264 -preset veryfast -crf 29 -maxrate 560k -bufsize 1120k \
+  -profile:v high -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart out.mp4
+```
 
 ### Local file (MP4 / WebM / MOV)
 
-1. Drop the file into the `videos/` folder, e.g. `videos/night-market.mp4`.
+1. Drop the file into `videos/web/`, e.g. `videos/web/night-market.mp4`.
 2. Point the project at it:
 
 ```js
-video: "videos/night-market.mp4",
+web: "videos/web/night-market.mp4",
 poster: "images/night-market.jpg"
 ```
 
-Tip: keep local files under ~30 MB and export at 1080p H.264 for smooth playback.
-Large files are better hosted on YouTube/Vimeo (unlisted works fine).
+Tip: keep each file under ~25 MB and export H.264 with `+faststart` so playback starts
+instantly.
 
 ### Add more projects
 
@@ -120,8 +133,8 @@ number of projects. Use `tone: "t1"` … `"t6"` to rotate the poster colours.
 
 ### Showreel
 
-Set `showreel: "https://youtu.be/..."` and the hero card gets its thumbnail, the play
-button, and the pop-up player automatically.
+Set `showreelWeb: "videos/web/showreel.mp4"` and the hero card gets the play button and
+the pop-up player. `showreel` keeps the Drive link used as the fallback.
 
 ---
 

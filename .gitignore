@@ -1,9 +1,13 @@
-# Video masters stay local — the live site streams them from Google Drive.
-videos/
+# Video masters stay local — the site serves compressed web copies.
+videos/*
+!videos/web/
+videos/web/*
+!videos/web/*.mp4
 *.mp4
 *.mov
 *.webm
 *.mkv
+!videos/web/*.mp4
 
 # Local tooling / OS files
 .vercel
