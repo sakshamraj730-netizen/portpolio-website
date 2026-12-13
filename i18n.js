@@ -229,7 +229,9 @@
     "115": "Copied",
     "116": "@title",
     "117": "@description",
-    "118": "Same day"
+    "118": "Same day",
+    "119": "Full screen",
+    "120": "Exit full screen"
   };
 
   var DICT = {
@@ -352,7 +354,9 @@
       "115": "已複製",
       "116": "Plix Media — 為印度創作者而生的隔夜影片剪輯",
       "117": "Plix Media 是為印度創作者、品牌與代理商提供隔夜後製的合作夥伴。短影音、長片與動態圖像——在你隔天喝咖啡前完成交付。",
-      "118": "當天"
+      "118": "當天",
+      "119": "全螢幕",
+      "120": "結束全螢幕"
     },
     "zh-Hans": {
       "000": "跳至作品",
@@ -473,7 +477,9 @@
       "115": "已复制",
       "116": "Plix Media — 为印度创作者而生的隔夜视频剪辑",
       "117": "Plix Media 是为印度创作者、品牌与代理商提供隔夜后期的合作伙伴。短视频、长视频与动态图像——在你第二天喝咖啡前完成交付。",
-      "118": "当天"
+      "118": "当天",
+      "119": "全屏",
+      "120": "退出全屏"
     },
     "hi": {
       "000": "काम पर जाएँ",
@@ -594,7 +600,9 @@
       "115": "कॉपी हो गया",
       "116": "Plix Media — भारत के क्रिएटर्स के लिए रातों-रात वीडियो एडिटिंग",
       "117": "Plix Media भारत के क्रिएटर्स, ब्रांड्स और एजेंसियों के लिए रातों-रात पोस्ट-प्रोडक्शन पार्टनर है। शॉर्ट-फॉर्म, लॉन्ग-फॉर्म और मोशन ग्राफिक्स — आपकी सुबह की कॉफी से पहले डिलीवर।",
-      "118": "उसी दिन"
+      "118": "उसी दिन",
+      "119": "फ़ुल स्क्रीन",
+      "120": "फ़ुल स्क्रीन बंद करें"
     },
     "es": {
       "000": "Saltar al trabajo",
@@ -715,7 +723,9 @@
       "115": "Copiado",
       "116": "Plix Media — Edición de vídeo nocturna para creadores de India",
       "117": "Plix Media es un socio de postproducción nocturno para creadores, marcas y agencias en India. Short-form, long-form y motion graphics, entregados antes de tu café de la mañana.",
-      "118": "El mismo día"
+      "118": "El mismo día",
+      "119": "Pantalla completa",
+      "120": "Salir de pantalla completa"
     },
     "ar": {
       "000": "انتقل إلى الأعمال",
@@ -836,7 +846,9 @@
       "115": "تم النسخ",
       "116": "Plix Media — تحرير فيديو ليلي لمبدعي الهند",
       "117": "Plix Media شريك ما بعد إنتاج ليلي للمبدعين والعلامات التجارية والوكالات في الهند. مقاطع قصيرة وطويلة وموشن غرافيكس، تُسلّم قبل قهوة الصباح.",
-      "118": "في اليوم نفسه"
+      "118": "في اليوم نفسه",
+      "119": "ملء الشاشة",
+      "120": "إنهاء ملء الشاشة"
     },
     "fr": {
       "000": "Aller aux projets",
@@ -957,7 +969,9 @@
       "115": "Copié",
       "116": "Plix Media — Montage vidéo nocturne pour les créateurs en Inde",
       "117": "Plix Media est un partenaire de post-production nocturne pour créateurs, marques et agences en Inde. Short-form, long-form et motion design, livrés avant votre café du matin.",
-      "118": "Le jour même"
+      "118": "Le jour même",
+      "119": "Plein écran",
+      "120": "Quitter le plein écran"
     },
     "de": {
       "000": "Zu den Arbeiten",
@@ -1078,7 +1092,9 @@
       "115": "Kopiert",
       "116": "Plix Media — Nächtlicher Videoschnitt für Creator in Indien",
       "117": "Plix Media ist ein nächtlicher Postproduktions-Partner für Creator, Marken und Agenturen in Indien. Short-form, Long-form und Motion Graphics – geliefert vor dem Morgenkaffee.",
-      "118": "Am selben Tag"
+      "118": "Am selben Tag",
+      "119": "Vollbild",
+      "120": "Vollbild beenden"
     },
     "pt": {
       "000": "Ir para os trabalhos",
@@ -1199,7 +1215,9 @@
       "115": "Copiado",
       "116": "Plix Media — Edição de vídeo noturna para criadores na Índia",
       "117": "A Plix Media é um parceiro de pós-produção noturno para criadores, marcas e agências na Índia. Short-form, long-form e motion graphics, entregues antes do seu café da manhã.",
-      "118": "No mesmo dia"
+      "118": "No mesmo dia",
+      "119": "Tela cheia",
+      "120": "Sair da tela cheia"
     },
     "ja": {
       "000": "作品へスキップ",
@@ -1320,7 +1338,9 @@
       "115": "コピーしました",
       "116": "Plix Media — インドのクリエイター向け夜間動画編集",
       "117": "Plix Mediaは、インドのクリエイター、ブランド、代理店のための夜間ポストプロダクション・パートナーです。ショートフォーム、ロングフォーム、モーショングラフィックスを翌朝のコーヒー前に納品します。",
-      "118": "当日"
+      "118": "当日",
+      "119": "全画面",
+      "120": "全画面を終了"
     },
     "ko": {
       "000": "작업으로 건너뛰기",
@@ -1441,7 +1461,9 @@
       "115": "복사됨",
       "116": "Plix Media — 인도 크리에이터를 위한 야간 영상 편집",
       "117": "Plix Media는 인도 크리에이터, 브랜드, 에이전시를 위한 야간 포스트프로덕션 파트너입니다. 숏폼, 롱폼, 모션 그래픽을 아침 커피 전에 납품합니다.",
-      "118": "당일"
+      "118": "당일",
+      "119": "전체 화면",
+      "120": "전체 화면 종료"
     },
     "id": {
       "000": "Lewati ke karya",
@@ -1562,7 +1584,9 @@
       "115": "Tersalin",
       "116": "Plix Media — Editing video semalam untuk kreator India",
       "117": "Plix Media adalah mitra pascaproduksi semalam untuk kreator, merek, dan agensi di India. Short-form, long-form, dan motion graphics, dikirim sebelum kopi pagi Anda.",
-      "118": "Hari yang sama"
+      "118": "Hari yang sama",
+      "119": "Layar penuh",
+      "120": "Keluar dari layar penuh"
     },
     "ru": {
       "000": "Перейти к работам",
@@ -1683,7 +1707,9 @@
       "115": "Скопировано",
       "116": "Plix Media — ночной видеомонтаж для авторов из Индии",
       "117": "Plix Media — партнёр по ночному постпродакшену для авторов, брендов и агентств в Индии. Short-form, long-form и motion graphics — сдача до вашего утреннего кофе.",
-      "118": "В тот же день"
+      "118": "В тот же день",
+      "119": "Во весь экран",
+      "120": "Выйти из полноэкранного режима"
     },
     "tr": {
       "000": "Çalışmalara geç",
@@ -1804,7 +1830,9 @@
       "115": "Kopyalandı",
       "116": "Plix Media — Hindistanlı üreticiler için gece video kurgusu",
       "117": "Plix Media, Hindistan'daki içerik üreticileri, markalar ve ajanslar için gece boyunca çalışan bir post prodüksiyon ortağıdır. Short-form, long-form ve motion graphics, sabah kahvenizden önce teslim.",
-      "118": "Aynı gün"
+      "118": "Aynı gün",
+      "119": "Tam ekran",
+      "120": "Tam ekrandan çık"
     },
     "vi": {
       "000": "Chuyển đến tác phẩm",
@@ -1925,7 +1953,9 @@
       "115": "Đã sao chép",
       "116": "Plix Media — Dựng video qua đêm cho nhà sáng tạo Ấn Độ",
       "117": "Plix Media là đối tác hậu kỳ qua đêm cho nhà sáng tạo, thương hiệu và agency tại Ấn Độ. Short-form, long-form và motion graphics, giao trước ly cà phê sáng.",
-      "118": "Trong ngày"
+      "118": "Trong ngày",
+      "119": "Toàn màn hình",
+      "120": "Thoát toàn màn hình"
     }
   };
 

@@ -521,6 +521,19 @@
   }
   .modal__close:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
   .modal__close svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.8;fill:none}
+  .modal__fs{
+    display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line-2);background:rgba(10,10,12,.62);color:var(--paper);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:.2s;
+  }
+  .modal__fs[hidden]{display:none}
+  .modal__fs:hover,.modal__fs:focus-visible{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+  .modal__fs svg{width:15px;height:15px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none}
+  .modal__fs .modal__fs-ico--out{display:none}
+  .modal--full .modal__fs .modal__fs-ico--in{display:none}
+  .modal--full .modal__fs .modal__fs-ico--out{display:block}
+  .modal__fs-label{white-space:nowrap}
   .modal__side{
     position:absolute;top:0;bottom:0;inset-inline-end:0;width:336px;z-index:3;
     display:flex;flex-direction:column;min-height:0;overflow:hidden;
@@ -569,6 +582,25 @@
     .suggest{grid-template-columns:1fr;gap:7px;align-content:start;scroll-snap-align:start}
     .suggest:hover{transform:none}
   }
+
+  /* ---------- full screen player ---------- */
+  .modal.modal--full{padding:0;background:#000}
+  .modal--full .modal__backdrop{opacity:0;pointer-events:none}
+  .modal--full .modal__panel{
+    position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;
+    border:0;border-radius:0;background:#000;box-shadow:none;animation:none;overflow:hidden;
+  }
+  .modal__panel:fullscreen{max-width:none;max-height:none;border:0;border-radius:0;background:#000}
+  .modal--full .modal__watch{display:flex;flex:1 1 auto;min-height:0}
+  .modal--full .modal__main{flex:1 1 auto;margin-inline-end:0;min-width:0;min-height:0}
+  .modal--full .modal__media,.modal--full .modal__media--portrait{
+    width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto;flex:1 1 auto;min-height:0;
+  }
+  .modal--full .modal__body{padding:10px 16px;gap:10px;background:#05060a}
+  .modal--full .modal__body h3{font-size:16px}
+  .modal--full .modal__side{display:none}
+  .modal--full .modal__close,.modal--full .modal__fs{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.18)}
+  .modal--full .modal__fs:hover,.modal--full .modal__fs:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--paper)}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 
@@ -1345,6 +1377,11 @@
             <h3 id="modalTitle">Showreel</h3>
             <p id="modalMeta"></p>
           </div>
+          <button class="modal__fs" type="button" id="modalFs">
+            <svg class="modal__fs-ico--in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+            <svg class="modal__fs-ico--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 20v-5h5M15 4v5h5M9 20v-5H4"/></svg>
+            <span class="modal__fs-label" id="modalFsLabel">Full screen</span>
+          </button>
         </div>
       </div>
       <aside class="modal__side" aria-labelledby="modalSideTitle">
@@ -1881,6 +1918,67 @@ function renderModal(item) {
     side.scrollTop = 0;
     side.scrollLeft = 0;
   }
+  syncFullscreenUi();
+}
+
+/* ---------- full screen player ---------- */
+let fullMode = null; // "native" | "css" | null
+
+function fsElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+}
+
+function syncFullscreenUi() {
+  const on = !!fullMode;
+  const modal = $("#modal");
+  if (modal) modal.classList.toggle("modal--full", on);
+  const btn = $("#modalFs");
+  if (btn) btn.hidden = !on && !document.querySelector("#modalMedia iframe, #modalMedia video");
+  const label = $("#modalFsLabel");
+  if (label) label.textContent = tr(on ? "Exit full screen" : "Full screen");
+}
+
+function exitFullscreen() {
+  if (fullMode === "native") {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (exit) {
+      try {
+        const p = exit.call(document);
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+  }
+  fullMode = null;
+  syncFullscreenUi();
+}
+
+function enterFullscreen() {
+  const panel = $(".modal__panel");
+  if (!panel) return;
+  // Always fill the viewport first: works everywhere, including iPhone Safari
+  // where Element.requestFullscreen is unavailable.
+  fullMode = "css";
+  syncFullscreenUi();
+  const req = panel.requestFullscreen || panel.webkitRequestFullscreen || panel.msRequestFullscreen;
+  if (!req) return;
+  try {
+    const p = req.call(panel, { navigationUI: "hide" });
+    if (p && p.then) {
+      p.then(() => {
+        if (fullscreenElement() === panel || fsElement() === panel) {
+          fullMode = "native";
+          syncFullscreenUi();
+        }
+      }).catch(() => {});
+    } else if (fsElement() === panel) {
+      fullMode = "native";
+    }
+  } catch (e) {}
+}
+
+function toggleFullscreen() {
+  if (fullMode) exitFullscreen();
+  else enterFullscreen();
 }
 
 function openModal(item) {
@@ -1890,6 +1988,7 @@ function openModal(item) {
   modal.hidden = false;
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
+  syncFullscreenUi();
   $(".modal__close").focus();
 }
 
@@ -1902,6 +2001,7 @@ function playModalItem(item) {
 function closeModal() {
   const modal = $("#modal");
   if (modal.hidden) return;
+  if (fullMode) exitFullscreen();
   modal.hidden = true;
   $("#modalMedia").innerHTML = "";
   $("#modalSuggest").innerHTML = "";
@@ -1912,6 +2012,10 @@ function closeModal() {
 
 function initModal() {
   document.addEventListener("click", e => {
+    if (e.target.closest("#modalFs")) {
+      toggleFullscreen();
+      return;
+    }
     const sug = e.target.closest("[data-suggest-index]");
     if (sug) {
       playModalItem(workItem(Number(sug.dataset.suggestIndex)));
@@ -1936,7 +2040,12 @@ function initModal() {
   document.addEventListener("keydown", e => {
     const modal = $("#modal");
     if (modal.hidden) return;
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (fullMode) exitFullscreen();
+      else closeModal();
+      return;
+    }
     if (e.key === "Tab") {
       const focusables = $$("button, a[href], iframe, video, [tabindex]:not([tabindex='-1'])", modal)
         .filter(el => el.offsetParent !== null);
@@ -1946,6 +2055,15 @@ function initModal() {
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
+  });
+
+  ["fullscreenchange", "webkitfullscreenchange", "MSFullscreenChange"].forEach(ev => {
+    document.addEventListener(ev, () => {
+      if (fullMode === "native" && !fsElement()) {
+        fullMode = null;
+        syncFullscreenUi();
+      }
+    });
   });
 }
 
