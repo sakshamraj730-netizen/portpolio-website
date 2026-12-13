@@ -550,8 +550,8 @@
     .modal{padding:8px}
     .modal__panel{width:100%;max-height:96vh;max-height:96dvh;overflow:auto;border-radius:14px}
     .modal__main{margin-inline-end:0}
-    .modal__media{aspect-ratio:16/9;max-height:none}
-    .modal__media--portrait{width:min(100%,calc(56dvh * .5625));max-height:56dvh;aspect-ratio:9/16;margin-inline:auto}
+    .modal__media{aspect-ratio:auto;height:clamp(230px,31dvh,280px);max-height:none}
+    .modal__media--portrait{width:100%;height:auto;aspect-ratio:1/1;max-height:none;margin-inline:0}
     .modal__body{padding:14px 16px 16px;gap:10px}
     .modal__side{position:static;width:auto;height:auto;border-inline-start:0;border-top:1px solid var(--line);background:rgba(7,11,22,.6)}
     .modal__side-head{padding:12px 14px 8px}
