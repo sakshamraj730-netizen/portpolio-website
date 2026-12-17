@@ -939,6 +939,122 @@
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<style>
+  /* ============ language pills (always visible) ============ */
+  .lang.lang--pills{
+    display:inline-flex;align-items:center;gap:3px;padding:3px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(10,14,26,.55);
+  }
+  .lang__btn{
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;
+    color:var(--muted);transition:background .2s,color .2s;white-space:nowrap;line-height:1.2;
+  }
+  .lang__btn:hover{color:var(--paper)}
+  .lang__btn[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:600}
+  @media (max-width:420px){ .lang__btn{padding:5px 8px;font-size:10.5px} }
+
+  /* zh-only links */
+  .zh-only{display:none}
+  body[data-lang="zh-Hant"] .zh-only{display:inline}
+  body[data-lang="zh-Hant"] .mobile-menu a.zh-only{display:block}
+
+  /* ============ video editing packages (zh-Hant only) ============ */
+  #packages{display:none}
+  body[data-lang="zh-Hant"] #packages{display:block}
+
+  .pkg{
+    position:relative;isolation:isolate;overflow:hidden;
+    padding:clamp(60px,8vw,108px) 0;
+    color:#0b1220;
+    background:
+      radial-gradient(85% 110% at 8% 0%,#dfe9ff 0%,transparent 58%),
+      radial-gradient(70% 90% at 100% 8%,#fff1dc 0%,transparent 52%),
+      linear-gradient(180deg,#f8faff 0%,#edf2ff 100%);
+  }
+  .pkg::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(15,35,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,35,90,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 72%);
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 72%);
+  }
+  .pkg__head{max-width:780px;margin-bottom:clamp(30px,4vw,46px)}
+  .pkg__eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.18em;text-transform:uppercase;color:#3355b8;
+  }
+  .pkg__eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .pkg__title{
+    margin:14px 0 12px;font-size:clamp(2rem,5vw,3.3rem);line-height:1.06;letter-spacing:-.03em;
+    font-weight:600;color:#070b16;
+  }
+  .pkg__title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
+  .pkg__sub{margin:0;color:#3c4a68;font-size:15px;line-height:1.7;max-width:56ch}
+
+  .pkg__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .pkg__card{
+    background:#fff;border:1px solid #dbe4f7;border-radius:22px;padding:26px 26px 14px;
+    box-shadow:0 30px 60px -42px rgba(20,40,100,.45);
+  }
+  .pkg__card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .pkg__card-head h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em;color:#070b16}
+  .pkg__en{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a8cb0}
+  .pkg__list{list-style:none;margin:0;padding:0}
+  .pkg__list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #e8eefb}
+  .pkg__list li span{font-size:14.5px;color:#25324d}
+  .pkg__list li strong{font-size:17px;font-weight:600;color:#0a1b46;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pkg__list li strong small{font-size:11px;font-weight:500;color:#7a8cb0;margin-inline-start:2px}
+
+  .pkg__monthly{margin-top:clamp(34px,5vw,54px)}
+  .pkg__section-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .pkg__section-title h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:600;letter-spacing:-.02em;color:#070b16}
+  .pkg__section-title span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a8cb0}
+  .pkg__plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plan{
+    position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #dbe4f7;
+    border-radius:22px;padding:26px;box-shadow:0 30px 60px -44px rgba(20,40,100,.45);
+  }
+  .plan--featured{
+    border-color:var(--accent);
+    background:linear-gradient(180deg,#fff 0%,#f3f7ff 100%);
+    box-shadow:0 36px 70px -34px rgba(47,107,255,.5);
+  }
+  .plan__badge{
+    position:absolute;top:18px;inset-inline-end:18px;padding:5px 10px;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:11px;font-weight:600;letter-spacing:.03em;white-space:nowrap;
+  }
+  .plan__name{margin:0;font-size:15px;font-weight:600;color:#33435f}
+  .plan__price{margin-top:6px;font-size:clamp(1.6rem,2.6vw,2rem);font-weight:700;letter-spacing:-.02em;color:#070b16;line-height:1.1;font-variant-numeric:tabular-nums}
+  .plan__price small{font-size:12px;font-weight:500;color:#7a8cb0;margin-inline-start:4px}
+  .plan__per{margin:0;font-size:13.5px;color:#3c4a68}
+  .plan__list{list-style:none;margin:14px 0 20px;padding:14px 0 0;border-top:1px solid #e8eefb;display:flex;flex-direction:column;gap:8px}
+  .plan__list li{position:relative;padding-inline-start:20px;font-size:13.5px;color:#33435f}
+  .plan__list li::before{content:"";position:absolute;inset-inline-start:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .plan__cta{
+    margin-top:auto;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;
+    font-size:13.5px;font-weight:600;background:#0b1220;color:#fff;transition:transform .2s,background .2s;
+  }
+  .plan--featured .plan__cta{background:var(--accent)}
+  .plan__cta:hover{transform:translateY(-2px)}
+
+  .pkg__agency{
+    margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    padding:clamp(22px,3vw,34px);border-radius:24px;color:#fff;
+    background:linear-gradient(100deg,#0b1220 0%,#132a6b 100%);
+  }
+  .pkg__agency-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9db6ff}
+  .pkg__agency h3{margin:6px 0 4px;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+  .pkg__agency p{margin:0;font-size:14px;color:#c3cff0}
+  .pkg__agency-cta{
+    display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;background:#fff;color:#0b1220;transition:transform .2s;white-space:nowrap;
+  }
+  .pkg__agency-cta:hover{transform:translateY(-2px)}
+
+  @media (max-width:960px){ .pkg__plans{grid-template-columns:1fr} }
+  @media (max-width:820px){ .pkg__grid{grid-template-columns:1fr} }
+
+</style>
 </head>
 <body data-lang="en">
 <a class="skip" href="#work" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
@@ -958,6 +1074,7 @@
       <a href="#services" data-en="Services" data-zh="服務">Services</a>
       <a href="#about" data-en="About" data-zh="關於">About</a>
       <a href="#process" data-en="Process" data-zh="流程">Process</a>
+      <a href="#packages" class="zh-only">方案</a>
       <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
     </nav>
 
@@ -965,13 +1082,9 @@
       <span class="clock clock--nav" title="India time">
         <span class="clock__dot" aria-hidden="true"></span>IST <span id="clockNav">--:--</span>
       </span>
-      <div class="lang" id="langMenu">
-        <button class="lang__toggle" type="button" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel" aria-label="Language: EN">
-          <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.4 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.4-3.6-8.5S9.6 5.9 12 3.5z"/></svg>
-          <span id="langChip">EN</span>
-          <svg class="lang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="lang__panel" id="langPanel" role="menu" aria-label="Language" hidden></div>
+      <div class="lang lang--pills" id="langMenu" role="group" aria-label="Language">
+        <button class="lang__btn" type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button class="lang__btn" type="button" data-set-lang="zh-Hant" aria-pressed="false" lang="zh-Hant">繁中</button>
       </div>
       <a class="btn btn--accent btn--sm nav__cta" href="#contact" data-en="Free test edit" data-zh="免費試剪">Free test edit</a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -986,7 +1099,8 @@
   <a href="#services" data-en="Services" data-zh="服務">Services</a>
   <a href="#about" data-en="About" data-zh="關於">About</a>
   <a href="#process" data-en="Process" data-zh="流程">Process</a>
-  <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
+  <a href="#packages" class="zh-only">方案</a>
+      <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
   <a class="btn btn--accent" href="#contact" data-en="Get a free test edit" data-zh="免費試剪一支">Get a free test edit</a>
 </div>
 
@@ -1377,6 +1491,95 @@
     </div>
   </section>
 
+  <!-- ================= PACKAGES (Traditional Chinese only) ================= -->
+  <section id="packages" class="pkg" aria-labelledby="pkgTitle">
+    <div class="wrap">
+      <header class="pkg__head">
+        <span class="pkg__eyebrow">PLIX MEDIA · 價目方案</span>
+        <h2 id="pkgTitle" class="pkg__title">Video Editing <em>Packages</em></h2>
+        <p class="pkg__sub">專業影片剪輯方案，從單支委託到長期月包，彈性配合你的內容節奏。</p>
+      </header>
+
+      <div class="pkg__grid">
+        <article class="pkg__card">
+          <div class="pkg__card-head">
+            <h3>短影音剪輯</h3>
+            <span class="pkg__en">Short-Form Editing</span>
+          </div>
+          <ul class="pkg__list">
+            <li><span>基礎剪輯</span><strong>NT$1,200 <small>起</small></strong></li>
+            <li><span>進階剪輯</span><strong>NT$1,800 <small>起</small></strong></li>
+            <li><span>高階動態剪輯</span><strong>NT$2,800 <small>起</small></strong></li>
+          </ul>
+        </article>
+
+        <article class="pkg__card">
+          <div class="pkg__card-head">
+            <h3>長影音剪輯</h3>
+            <span class="pkg__en">Long-Form Editing</span>
+          </div>
+          <ul class="pkg__list">
+            <li><span>10 分鐘以內</span><strong>NT$4,000 <small>起</small></strong></li>
+            <li><span>15 分鐘以內</span><strong>NT$6,500 <small>起</small></strong></li>
+            <li><span>20 分鐘以內</span><strong>NT$10,000 <small>起</small></strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pkg__monthly">
+        <div class="pkg__section-title">
+          <h3>短影音月包方案</h3>
+          <span>Monthly Packages</span>
+        </div>
+
+        <div class="pkg__plans">
+          <article class="plan">
+            <h4 class="plan__name">基礎方案</h4>
+            <div class="plan__price">NT$15,300<small>／月</small></div>
+            <p class="plan__per">每月 10 支短影音</p>
+            <ul class="plan__list">
+              <li>原價 NT$18,000</li>
+              <li>享 85 折優惠</li>
+            </ul>
+            <a class="plan__cta" href="#contact">立即諮詢</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__badge">⭐ 推薦</span>
+            <h4 class="plan__name">進階方案</h4>
+            <div class="plan__price">NT$29,520<small>／月</small></div>
+            <p class="plan__per">每月 20 支短影音</p>
+            <ul class="plan__list">
+              <li>原價 NT$36,000</li>
+              <li>享 82 折優惠</li>
+            </ul>
+            <a class="plan__cta" href="#contact">立即諮詢</a>
+          </article>
+
+          <article class="plan">
+            <h4 class="plan__name">企業方案</h4>
+            <div class="plan__price">NT$43,200<small>／月</small></div>
+            <p class="plan__per">每月 30 支短影音</p>
+            <ul class="plan__list">
+              <li>原價 NT$54,000</li>
+              <li>享 8 折優惠</li>
+            </ul>
+            <a class="plan__cta" href="#contact">立即諮詢</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="pkg__agency">
+        <div>
+          <span class="pkg__agency-tag">Agency Partnership</span>
+          <h3>代理商合作</h3>
+          <p>大量剪輯・長期合作・客製化報價</p>
+        </div>
+        <a class="pkg__agency-cta" href="#contact">洽談合作方案</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact" aria-labelledby="contactTitle">
     <div class="wrap">
@@ -1742,12 +1945,8 @@ function langMeta(code) {
 }
 
 function syncLangMenu() {
-  const chip = $("#langChip");
-  if (chip) chip.textContent = langMeta(state.lang).short;
-  const toggle = $("#langToggle");
-  if (toggle) toggle.setAttribute("aria-label", "Language: " + langMeta(state.lang).short);
-  $$("#langPanel [data-set-lang]").forEach(item => {
-    item.setAttribute("aria-checked", String(item.dataset.setLang === state.lang));
+  $$("#langMenu [data-set-lang]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === state.lang));
   });
 }
 
@@ -1762,64 +1961,11 @@ function applyLang(code, persist) {
 
 function initLangMenu() {
   const wrap = $("#langMenu");
-  const toggle = $("#langToggle");
-  const panel = $("#langPanel");
-  if (!wrap || !toggle || !panel) return;
-
-  panel.innerHTML = LANGS.map(l => `
-    <button class="lang__item" type="button" role="menuitemradio" aria-checked="false"
-            data-set-lang="${l.code}" lang="${l.code}" dir="${l.dir}">
-      <span>
-        <span class="lang__native">${l.native}</span>
-        <span class="lang__en">${l.en}</span>
-      </span>
-      <span class="lang__tick" aria-hidden="true">✓</span>
-    </button>`).join("");
-
-  const close = () => {
-    panel.hidden = true;
-    toggle.setAttribute("aria-expanded", "false");
-  };
-  const open = () => {
-    panel.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
-    const active = panel.querySelector('[aria-checked="true"]');
-    if (active) {
-      active.scrollIntoView({ block: "nearest" });
-      active.focus();
-    }
-  };
-
-  toggle.addEventListener("click", () => (panel.hidden ? open() : close()));
-  panel.addEventListener("click", e => {
-    const item = e.target.closest("[data-set-lang]");
-    if (!item) return;
-    applyLang(item.dataset.setLang, true);
-    close();
-    toggle.focus();
-  });
-  document.addEventListener("click", e => {
-    if (!panel.hidden && !wrap.contains(e.target)) close();
-  });
-  document.addEventListener("focusin", e => {
-    if (!panel.hidden && !wrap.contains(e.target)) close();
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !panel.hidden) {
-      close();
-      toggle.focus();
-    }
-  });
-  panel.addEventListener("keydown", e => {
-    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
-    const items = $$(".lang__item", panel);
-    if (!items.length) return;
-    e.preventDefault();
-    const i = items.indexOf(document.activeElement);
-    if (e.key === "Home") items[0].focus();
-    else if (e.key === "End") items[items.length - 1].focus();
-    else if (e.key === "ArrowDown") items[(i + 1) % items.length].focus();
-    else items[(i - 1 + items.length) % items.length].focus();
+  if (!wrap) return;
+  wrap.addEventListener("click", e => {
+    const btn = e.target.closest("[data-set-lang]");
+    if (!btn) return;
+    applyLang(btn.dataset.setLang, true);
   });
   syncLangMenu();
 }
