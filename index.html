@@ -2682,6 +2682,11 @@ function initPkgPick() {
   const clearBtn = $("#pkgPickedClear");
   if (!box || !nameEl || !detailEl) return;
 
+  const typeField = (() => {
+    const sel = $("#fType");
+    return sel ? sel.closest(".field") : null;
+  })();
+
   document.addEventListener("click", e => {
     const btn = e.target.closest("[data-pkg]");
     if (!btn) return;
@@ -2692,12 +2697,14 @@ function initPkgPick() {
     detailEl.textContent = detail;
     detailEl.hidden = !detail;
     box.hidden = !name;
+    if (typeField) typeField.hidden = !!name;
   });
 
   if (clearBtn) clearBtn.addEventListener("click", () => {
     box.hidden = true;
     nameEl.textContent = "";
     detailEl.textContent = "";
+    if (typeField) typeField.hidden = false;
   });
 }
 
@@ -2722,8 +2729,7 @@ function initForm() {
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
-      `Project type: ${type}`,
-      ...(pkg ? [`Package: ${pkg}`] : []),
+      ...(pkg ? [`Package: ${pkg}`] : [`Project type: ${type}`]),
       `Footage / reference: ${data.get("link") || "—"}`,
       "",
       "Brief:",
