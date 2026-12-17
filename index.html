@@ -930,7 +930,24 @@
     .rise{opacity:1;transform:none;animation:none}
     .marquee__track{animation:none}
   }
-</style>
+
+  /* ============ selected package in contact form ============ */
+  .pkg-picked{
+    grid-column:1/-1;display:flex;align-items:flex-start;gap:14px;
+    padding:14px 16px;border-radius:14px;
+    border:1px solid rgba(47,107,255,.5);background:rgba(47,107,255,.12);
+  }
+  .pkg-picked[hidden]{display:none}
+  .pkg-picked__body{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .pkg-picked__label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .pkg-picked__name{color:var(--paper);font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+  .pkg-picked__detail{color:var(--muted);font-size:12.5px;line-height:1.5}
+  .pkg-picked__clear{
+    margin-inline-start:auto;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--line-2);color:var(--muted);font-size:16px;line-height:1;transition:background .2s,color .2s;
+  }
+  .pkg-picked__clear:hover{background:rgba(238,242,251,.1);color:var(--paper)}
+  </style>
 <noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}.section-head.reveal .eyebrow,.section-head.reveal h2,.section-head.reveal .section-head__note,.about__grid > .reveal h2,.contact__panel.reveal h2{opacity:1;transform:none;filter:none}</style></noscript>
 <!-- Vercel Web Analytics + Speed Insights -->
 <script>
@@ -1544,7 +1561,7 @@
             <li>Full HD（1080p）輸出</li>
             <li><strong>1 次免費修改</strong>・48 小時內快速交付</li>
           </ul>
-          <a class="tier__cta" href="#contact">立即諮詢</a>
+          <a class="tier__cta" href="#contact" data-pkg="BASIC 基礎方案" data-pkg-price="NT$800／支" data-pkg-detail="60 秒內 · 1 次免費修改 · 48 小時內快速交付">立即諮詢</a>
         </article>
 
         <article class="tier tier--featured">
@@ -1560,7 +1577,7 @@
             <li>Full HD（1080p）／ 4K 超高畫質輸出</li>
             <li><strong>2 次免費修改</strong>・24–48 小時內快速交付</li>
           </ul>
-          <a class="tier__cta" href="#contact">立即諮詢</a>
+          <a class="tier__cta" href="#contact" data-pkg="PROFESSIONAL 專業方案" data-pkg-price="NT$1,500／支" data-pkg-detail="90 秒內 · 2 次免費修改 · 24–48 小時內快速交付">立即諮詢</a>
         </article>
 
         <article class="tier">
@@ -1576,7 +1593,7 @@
             <li>Full HD（1080p）／ 4K 超高畫質輸出</li>
             <li><strong>3 次免費修改</strong>・48–72 小時內精細交付</li>
           </ul>
-          <a class="tier__cta" href="#contact">立即諮詢</a>
+          <a class="tier__cta" href="#contact" data-pkg="PREMIUM 旗艦方案" data-pkg-price="NT$3,000／支" data-pkg-detail="120 秒內 · 3 次免費修改 · 48–72 小時內精細交付">立即諮詢</a>
         </article>
       </div>
 
@@ -1655,7 +1672,7 @@
             <strong>免費試剪體驗 ｜ Complimentary Trial Edit</strong>
             <span>凡符合資格之代理商合作夥伴，皆可享有免費 30 秒樣片試剪。</span>
           </div>
-          <a class="pkg__agency-cta" href="#contact">預約免費試剪</a>
+          <a class="pkg__agency-cta" href="#contact" data-pkg="免費試剪體驗" data-pkg-price="免費 30 秒樣片" data-pkg-detail="限符合資格之代理商合作夥伴">預約免費試剪</a>
         </div>
       </div>
 
@@ -1707,6 +1724,14 @@
         </div>
 
         <form class="contact__form" id="contactForm" novalidate>
+          <div class="pkg-picked" id="pkgPicked" hidden>
+            <div class="pkg-picked__body">
+              <span class="pkg-picked__label">已選方案 · Selected package</span>
+              <strong class="pkg-picked__name" id="pkgPickedName"></strong>
+              <span class="pkg-picked__detail" id="pkgPickedDetail"></span>
+            </div>
+            <button class="pkg-picked__clear" type="button" id="pkgPickedClear" aria-label="清除已選方案">&times;</button>
+          </div>
           <div class="field">
             <label for="fName" data-en="Name" data-zh="姓名">Name</label>
             <input id="fName" name="name" type="text" required autocomplete="name" data-ph-en="Your name" data-ph-zh="你的名字" placeholder="Your name">
@@ -2649,6 +2674,33 @@ function initCursorGlow() {
 }
 
 /* ---------- contact form ---------- */
+/* ---------- package → contact prefill ---------- */
+function initPkgPick() {
+  const box = $("#pkgPicked");
+  const nameEl = $("#pkgPickedName");
+  const detailEl = $("#pkgPickedDetail");
+  const clearBtn = $("#pkgPickedClear");
+  if (!box || !nameEl || !detailEl) return;
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-pkg]");
+    if (!btn) return;
+    const name = btn.dataset.pkg || "";
+    const price = btn.dataset.pkgPrice || "";
+    const detail = btn.dataset.pkgDetail || "";
+    nameEl.textContent = (name + (price ? " \u2014 " + price : "")).trim();
+    detailEl.textContent = detail;
+    detailEl.hidden = !detail;
+    box.hidden = !name;
+  });
+
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    box.hidden = true;
+    nameEl.textContent = "";
+    detailEl.textContent = "";
+  });
+}
+
 function initForm() {
   const form = $("#contactForm");
   if (!form) return;
@@ -2663,11 +2715,15 @@ function initForm() {
     }
     const typeSel = $("#fType");
     const type = typeSel.options[typeSel.selectedIndex].textContent;
-    const subject = `New project — ${name} (${type})`;
+    const pkgBox = $("#pkgPicked");
+    const pkgEl = $("#pkgPickedName");
+    const pkg = pkgBox && !pkgBox.hidden && pkgEl ? pkgEl.textContent.trim() : "";
+    const subject = `New project — ${name} (${pkg || type})`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
       `Project type: ${type}`,
+      ...(pkg ? [`Package: ${pkg}`] : []),
       `Footage / reference: ${data.get("link") || "—"}`,
       "",
       "Brief:",
@@ -2787,6 +2843,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initFilters();
   initModal();
+  initPkgPick();
   initForm();
   initCursorGlow();
   initCounters();
