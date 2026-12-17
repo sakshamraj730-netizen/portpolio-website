@@ -1102,6 +1102,103 @@
   @media (max-width:960px){ .pkg__tiers{grid-template-columns:1fr} }
   @media (max-width:720px){ .pkg__agency-list{grid-template-columns:1fr} }
   </style>
+<style id="gm-glow">
+  /* ============ glow & motion layer ============ */
+  @keyframes gmPulse{
+    0%,100%{box-shadow:0 0 0 1px rgba(47,107,255,.35),0 0 26px -8px rgba(47,107,255,.32)}
+    50%{box-shadow:0 0 0 1px rgba(47,107,255,.65),0 0 46px -6px rgba(47,107,255,.55)}
+  }
+  @keyframes gmSweep{
+    0%{transform:translateX(-130%)}
+    100%{transform:translateX(130%)}
+  }
+  @keyframes gmFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+
+  /* --- buttons --- */
+  .btn,.tier__cta,.pkg__agency-cta,.pkg__link{position:relative;overflow:hidden;isolation:isolate}
+  .btn::after,.tier__cta::after,.pkg__agency-cta::after,.pkg__link::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(110deg,transparent 34%,rgba(255,255,255,.28) 50%,transparent 66%);
+    transform:translateX(-130%);transition:transform .75s var(--ease);
+  }
+  .btn:hover::after,.tier__cta:hover::after,.pkg__agency-cta:hover::after,.pkg__link:hover::after{transform:translateX(130%)}
+  .btn--accent{box-shadow:0 12px 34px -14px rgba(47,107,255,.6)}
+  .btn--accent:hover{box-shadow:0 16px 46px -12px rgba(47,107,255,.85)}
+  .tier__cta:hover{box-shadow:0 0 28px -8px rgba(47,107,255,.65);border-color:rgba(47,107,255,.6)}
+  .tier--featured .tier__cta:hover{box-shadow:0 0 32px -6px rgba(47,107,255,.85)}
+
+  /* --- nav --- */
+  .nav__links a::after{box-shadow:0 0 12px var(--accent)}
+  .lang__btn[aria-pressed="true"]{box-shadow:0 0 16px -2px rgba(238,242,251,.4)}
+  .brand__logo{transition:filter .35s var(--ease),transform .35s var(--ease)}
+  .brand:hover .brand__logo{filter:drop-shadow(0 0 14px rgba(47,107,255,.65));transform:translateY(-1px)}
+
+  /* --- cards, panels, reel --- */
+  .card,.service,.quote,.tier,.id-card,.contact__panel,.pkg__agency,.pkg__closing,.table-wrap,.reel,.stat{
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+  }
+  .card:hover,.service:hover,.quote:hover,.tier:hover,.id-card:hover{
+    border-color:rgba(47,107,255,.5);
+    box-shadow:0 0 0 1px rgba(47,107,255,.25),0 26px 60px -26px rgba(47,107,255,.45),inset 0 0 34px -22px rgba(47,107,255,.5);
+    transform:translateY(-5px);
+  }
+  .reel{box-shadow:0 30px 80px -40px rgba(47,107,255,.5)}
+  .reel:hover{box-shadow:0 0 0 1px rgba(47,107,255,.4),0 36px 90px -34px rgba(47,107,255,.6)}
+  .contact__panel{box-shadow:0 40px 100px -50px rgba(47,107,255,.5)}
+  .contact__panel:hover{box-shadow:0 0 0 1px rgba(47,107,255,.25),0 44px 110px -44px rgba(47,107,255,.6)}
+  .pkg__agency:hover,.pkg__closing:hover{border-color:rgba(47,107,255,.55);box-shadow:0 0 0 1px rgba(47,107,255,.2),0 26px 70px -36px rgba(47,107,255,.5)}
+
+  /* --- chips, badges, small accents --- */
+  .chip{transition:background .2s,color .2s,border-color .2s,box-shadow .25s}
+  .chip:hover,.chip[aria-pressed="true"]{box-shadow:0 0 18px -6px rgba(47,107,255,.6)}
+  .hero__badge{box-shadow:0 0 0 1px rgba(47,107,255,.22),0 0 28px -10px rgba(47,107,255,.5)}
+  .eyebrow::before,.pkg__eyebrow::before{box-shadow:0 0 10px var(--accent)}
+  .card__arrow{transition:color .25s,transform .25s,filter .25s}
+  .card:hover .card__arrow{filter:drop-shadow(0 0 8px rgba(47,107,255,.8))}
+
+  /* --- featured tier pulse --- */
+  .tier--featured{animation:gmPulse 3.4s ease-in-out infinite}
+  .tier:hover .tier__list li::before{box-shadow:0 0 10px var(--accent)}
+  .tier__list li::before{transition:box-shadow .3s}
+
+  /* --- tables --- */
+  .table-wrap:hover{border-color:rgba(47,107,255,.4);box-shadow:0 0 0 1px rgba(47,107,255,.18),0 24px 60px -34px rgba(47,107,255,.4)}
+  table.spec tbody tr{transition:background .25s}
+  table.spec tbody tr:hover td,table.spec tbody tr:hover th{background:rgba(47,107,255,.08)}
+
+  /* --- selected package box in contact --- */
+  .pkg-picked{position:relative;overflow:hidden;animation:gmPulse 2.8s ease-in-out infinite}
+  .pkg-picked::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:linear-gradient(110deg,transparent 36%,rgba(47,107,255,.22) 50%,transparent 64%);
+    transform:translateX(-130%);animation:gmSweep 3.8s var(--ease) infinite;
+  }
+  .pkg-picked > *{position:relative;z-index:1}
+
+  /* --- form fields --- */
+  .field input,.field select,.field textarea{transition:border-color .2s,background .2s,box-shadow .25s}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    box-shadow:0 0 0 3px rgba(47,107,255,.18),0 0 24px -8px rgba(47,107,255,.5);
+  }
+
+  /* --- focus ring glow --- */
+  :focus-visible{box-shadow:0 0 0 3px rgba(47,107,255,.35)}
+
+  /* --- staggered reveals for packages blocks (classes added by script) --- */
+  .pkg .reveal{transition-duration:.9s}
+
+  /* --- progress bar glow --- */
+  #progressBar{box-shadow:0 0 12px rgba(47,107,255,.8)}
+
+  @media (prefers-reduced-motion:reduce){
+    .tier--featured,.pkg-picked{animation:none}
+    .pkg-picked::after{display:none}
+    .btn::after,.tier__cta::after,.pkg__agency-cta::after,.pkg__link::after{display:none}
+  }
+</style>
 </head>
 <body data-lang="en">
 <a class="skip" href="#work" data-en="Skip to work" data-zh="跳至作品">Skip to work</a>
@@ -2860,6 +2957,30 @@ document.addEventListener("DOMContentLoaded", () => {
   tickClock();
   setInterval(tickClock, 15000);
 });
+</script>
+<script>
+(function () {
+  function mark() {
+    var targets = document.querySelectorAll("#packages .tier, #packages .pkg__block, #packages .pkg__agency, #packages .pkg__closing");
+    if (!targets.length) return;
+    targets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (Math.min(i, 6) * 70) + "ms";
+    });
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mark);
+  else mark();
+})();
 </script>
 </body>
 </html>
