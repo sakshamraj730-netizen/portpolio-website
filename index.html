@@ -2333,7 +2333,7 @@ function suggestMarkup(w, i) {
   return `
     <button class="suggest" type="button" data-suggest-index="${i}">
       <span class="suggest__thumb">
-        ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
+        ${w.poster ? `<img data-src="${esc(w.poster)}" alt="" loading="lazy" fetchpriority="low" decoding="async" onerror="this.style.display='none'">` : ""}
         <span class="suggest__spec">${esc(w.spec || "")}</span>
       </span>
       <span>
@@ -2347,7 +2347,7 @@ function reelSuggestMarkup() {
   return `
     <button class="suggest suggest--reel" type="button" data-suggest-reel>
       <span class="suggest__thumb">
-        <img src="images/showreel-poster.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <img data-src="images/showreel-poster.jpg" alt="" loading="lazy" fetchpriority="low" decoding="async" onerror="this.style.display='none'">
         <span class="suggest__spec">0:45</span>
       </span>
       <span>
@@ -2358,18 +2358,51 @@ function reelSuggestMarkup() {
 }
 
 let videoFallbackTimer = null;
+let preparedVideo = null;
+let hoverTimer;
+let thumbObserver;
+
+function discardPrepared() {
+  clearTimeout(hoverTimer);
+  if (!preparedVideo) return;
+  preparedVideo.removeAttribute("src");
+  preparedVideo.load();
+  preparedVideo = null;
+}
+
+function prepareVideo(e) {
+  const net = navigator.connection;
+  if (net && (net.saveData || /2g/.test(net.effectiveType))) return;
+  const btn = e.target.closest("[data-open-reel],[data-suggest-reel],[data-index],[data-suggest-index]");
+  if (!btn || (e.type === "focusin" && !btn.matches(":focus-visible"))) return;
+  const index = btn.dataset.index ?? btn.dataset.suggestIndex;
+  const src = index == null ? CONFIG.showreelWeb : CONFIG.works[index]?.web;
+  if (!src || preparedVideo?.getAttribute("src") === src) return;
+  discardPrepared();
+  preparedVideo = document.createElement("video");
+  preparedVideo.playsInline = true;
+  preparedVideo.preload = "metadata";
+  preparedVideo.src = src;
+}
 
 function renderWebVideo(item, parsed) {
   const media = $("#modalMedia");
   if (!media) return;
-  const poster = item.poster ? ` poster="${esc(item.poster)}"` : "";
-  media.innerHTML = `<video id="modalVideo" class="modal__video" controls playsinline webkit-playsinline preload="metadata"${poster} src="${esc(item.web)}"></video>`;
-  const v = media.querySelector("video");
-  if (!v) return;
+  if (preparedVideo?.error || preparedVideo?.getAttribute("src") !== item.web) discardPrepared();
+  const v = preparedVideo || document.createElement("video");
+  preparedVideo = null;
+  v.id = "modalVideo";
+  v.className = "modal__video";
+  v.controls = v.playsInline = true;
+  v.setAttribute("webkit-playsinline", "");
+  v.preload = "auto";
+  if (item.poster) v.poster = item.poster;
+  if (!v.hasAttribute("src")) v.src = item.web;
+  media.replaceChildren(v);
 
   let swapped = false;
   const useDrive = () => {
-    if (swapped) return;
+    if (swapped || !media.contains(v)) return;
     swapped = true;
     if (videoFallbackTimer) { clearTimeout(videoFallbackTimer); videoFallbackTimer = null; }
     if (parsed && parsed.html) {
@@ -2380,10 +2413,11 @@ function renderWebVideo(item, parsed) {
 
   v.addEventListener("error", useDrive, { once: true });
   v.addEventListener("loadedmetadata", () => {
+    if (!media.contains(v)) return;
     if (videoFallbackTimer) { clearTimeout(videoFallbackTimer); videoFallbackTimer = null; }
   }, { once: true });
 
-  videoFallbackTimer = setTimeout(() => {
+  if (!v.readyState) videoFallbackTimer = setTimeout(() => {
     if (!v.readyState) useDrive();
   }, 9000);
 
@@ -2396,6 +2430,7 @@ function renderWebVideo(item, parsed) {
 function renderModal(item) {
   const media = $("#modalMedia");
   if (!media) return;
+  stopModalVideo();
   if (videoFallbackTimer) { clearTimeout(videoFallbackTimer); videoFallbackTimer = null; }
   media.classList.toggle("modal__media--portrait", /9\s*:\s*16/.test(item.spec || item.meta || ""));
 
@@ -2433,6 +2468,32 @@ function renderModal(item) {
       if (i !== item.index) cards.push(suggestMarkup(w, i));
     });
     side.innerHTML = cards.join("");
+    // Give the stream priority over the recommendation thumbnails.
+    const thumbs = side.querySelectorAll("img[data-src]");
+    const loadThumbs = () => {
+      if (!thumbs[0]?.isConnected) return;
+      if (!window.IntersectionObserver) {
+        thumbs.forEach(img => img.src = img.dataset.src);
+        return;
+      }
+      thumbObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target;
+          img.src = img.dataset.src;
+          observer.unobserve(img);
+        }
+      }, { root: side });
+      thumbs.forEach(img => thumbObserver.observe(img));
+    };
+    const player = media.querySelector("video");
+    if (player && player.readyState < 3) {
+      const timer = setTimeout(loadThumbs, 3000);
+      player.addEventListener("canplay", () => {
+        clearTimeout(timer);
+        if (!thumbs[0]?.hasAttribute("src") && !thumbObserver) loadThumbs();
+      }, { once: true });
+    } else loadThumbs();
     side.scrollTop = 0;
     side.scrollLeft = 0;
   }
@@ -2516,12 +2577,24 @@ function playModalItem(item) {
   if (first) first.focus({ preventScroll: true });
 }
 
+function stopModalVideo() {
+  thumbObserver?.disconnect();
+  thumbObserver = null;
+  const v = $("#modalVideo");
+  if (!v) return;
+  v.remove();
+  v.removeAttribute("src");
+  v.load();
+}
+
 function closeModal() {
   const modal = $("#modal");
   if (modal.hidden) return;
   if (fullMode) exitFullscreen();
   if (videoFallbackTimer) { clearTimeout(videoFallbackTimer); videoFallbackTimer = null; }
   modal.hidden = true;
+  stopModalVideo();
+  discardPrepared();
   $("#modalMedia").innerHTML = "";
   $("#modalSuggest").innerHTML = "";
   document.documentElement.style.overflow = "";
@@ -2530,6 +2603,24 @@ function closeModal() {
 }
 
 function initModal() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/video-stream.js").catch(() => {
+      // Browsers without worker support still play the original MP4 directly.
+    });
+  }
+  document.addEventListener("pointerover", e => {
+    const btn = e.target.closest("[data-open-reel],[data-suggest-reel],[data-index],[data-suggest-index]");
+    if (e.pointerType !== "mouse" || !btn) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => {
+      if (btn.matches(":hover")) prepareVideo(e);
+    }, 120);
+  }, { passive: true });
+  for (const event of ["pointerdown", "focusin"]) {
+    document.addEventListener(event, () => clearTimeout(hoverTimer));
+    document.addEventListener(event, prepareVideo, { passive: true });
+  }
+  window.addEventListener("pagehide", discardPrepared);
   document.addEventListener("click", e => {
     if (e.target.closest("#modalFs")) {
       toggleFullscreen();
