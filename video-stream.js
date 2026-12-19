@@ -10,13 +10,12 @@ self.addEventListener("fetch", event => {
 });
 
 async function streamVideo(request, start) {
-  const controller = new AbortController();
+  let canceled = false;
   const size = 128 * 1024;
   let offset = start;
   const chunk = end => fetch(request.url, {
     headers: { Range: `bytes=${offset}-${end}` },
-    cache: "no-store",
-    signal: controller.signal
+    cache: "no-store"
   });
   let first;
   try {
@@ -37,12 +36,14 @@ async function streamVideo(request, start) {
       if (part.status !== 206 || part.headers.get("Content-Range") !== `bytes ${offset}-${end}/${total}` ||
           part.headers.get("ETag") !== headers.get("ETag")) throw new Error("Video range changed");
       const bytes = new Uint8Array(await part.arrayBuffer());
+      if (canceled) return;
       if (bytes.length !== end - offset + 1) throw new Error("Incomplete video range");
       offset += bytes.length;
       out.enqueue(bytes);
       if (offset === total) out.close();
     },
-    cancel() { controller.abort(); }
+    // Finish the one bounded read already in flight when pausing or seeking.
+    cancel() { canceled = true; }
   });
   return new Response(body, { status: 206, headers });
 }
