@@ -773,7 +773,7 @@
     font-size:clamp(3.6rem,8vw,5.4rem);color:rgba(238,242,251,.94);letter-spacing:-.04em;line-height:1;
     text-shadow:0 10px 40px rgba(0,0,0,.45);
   }
-  .id-card__portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+  .id-card__portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:3}
   .id-card__stamp{
     position:absolute;left:12px;bottom:10px;z-index:4;font-family:var(--mono);font-size:9px;
     letter-spacing:.2em;color:rgba(238,242,251,.7);border:1px solid rgba(238,242,251,.22);
@@ -1483,7 +1483,7 @@
         <aside class="id-card reveal reveal--right" aria-label="Studio profile">
           <div class="id-card__portrait" id="portraitWrap">
             <span class="id-card__monogram" id="monogram" aria-hidden="true">CS</span>
-            <img id="portrait" alt="" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <img id="portrait" alt="" width="1344" height="1396" loading="lazy" decoding="async" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
             <span class="id-card__stamp" data-en="POST / PROD" data-zh="後期製作">POST / PROD</span>
           </div>
 
@@ -1916,7 +1916,7 @@
 const CONFIG = {
   agency: "Plix Media",
   founder: "Saksham Raj",       // shown on the About card
-  portrait: "",                  // optional photo: "images/portrait.jpg"
+  portrait: "images/portrait.jpg", // photo on the About profile card
   email: "sakshamraj@plixmedia.online",
   line: "Saksham Raj",              // LINE ID
   lineUrl: "https://line.me/ti/p/qbdxYzNVYS", // LINE chat link
@@ -2816,9 +2816,11 @@ function initProfile() {
   if (CONFIG.portrait) {
     const img = $("#portrait");
     if (img) {
+      img.alt = CONFIG.founder + " in the editing studio";
+      img.onload = () => { if (mono) mono.hidden = true; };
       img.src = CONFIG.portrait;
       img.hidden = false;
-      img.onerror = () => { img.hidden = true; };
+      img.onerror = () => { img.hidden = true; if (mono) mono.hidden = false; };
     }
   }
 }
