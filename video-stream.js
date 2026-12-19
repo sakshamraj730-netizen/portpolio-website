@@ -11,14 +11,16 @@ self.addEventListener("fetch", event => {
 
 async function streamVideo(request, start) {
   const controller = new AbortController();
+  const size = 128 * 1024;
   let offset = start;
   const chunk = end => fetch(request.url, {
     headers: { Range: `bytes=${offset}-${end}` },
+    cache: "no-store",
     signal: controller.signal
   });
   let first;
   try {
-    first = await chunk(start + 524287);
+    first = await chunk(start + size - 1);
   } catch {
     return fetch(request);
   }
@@ -30,7 +32,7 @@ async function streamVideo(request, start) {
   headers.set("Content-Length", String(total - start));
   const body = new ReadableStream({
     async pull(out) {
-      const end = Math.min(total - 1, offset + (offset === start ? 524288 : 1048576) - 1);
+      const end = Math.min(total - 1, offset + size - 1);
       const part = offset === start ? first : await chunk(end);
       if (part.status !== 206 || part.headers.get("Content-Range") !== `bytes ${offset}-${end}/${total}` ||
           part.headers.get("ETag") !== headers.get("ETag")) throw new Error("Video range changed");
