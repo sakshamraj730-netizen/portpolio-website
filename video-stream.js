@@ -1,10 +1,11 @@
-// Stream large MP4s in bounded byte ranges so a stalled request can recover
-// quickly over a fresh connection without dropping the player or its position.
+// Stream large MP4s in bounded byte ranges. Reads go to the project's bare
+// Vercel host by default so media traffic has its own connection and can
+// switch to the main origin if that connection stalls.
 const CHUNK = 128 * 1024;
 const TIMEOUT = 3000;
 const ALT_ORIGIN = "https://plix-deploy3.vercel.app";
 const sizes = new Map();
-let preferred = "primary";
+let preferred = "alt";
 
 self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
