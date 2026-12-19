@@ -758,11 +758,13 @@
   }
   .id-card__portrait{
     position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;display:grid;place-items:center;
+    width:100%;padding:0;border:0;font:inherit;color:inherit;text-align:inherit;cursor:zoom-in;
     background:
       radial-gradient(120% 120% at 20% 10%,rgba(47,107,255,.38),transparent 55%),
       radial-gradient(100% 100% at 90% 90%,rgba(109,139,255,.38),transparent 60%),
       #141419;
   }
+  .id-card__portrait:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.55)}
   .id-card__portrait::after{
     content:"";position:absolute;inset:0;z-index:1;
     background-image:linear-gradient(rgba(238,242,251,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,242,251,.05) 1px,transparent 1px);
@@ -773,7 +775,17 @@
     font-size:clamp(3.6rem,8vw,5.4rem);color:rgba(238,242,251,.94);letter-spacing:-.04em;line-height:1;
     text-shadow:0 10px 40px rgba(0,0,0,.45);
   }
-  .id-card__portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:3}
+  .id-card__portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:3;transition:transform .7s var(--ease)}
+  .id-card__portrait:hover img,.id-card__portrait:focus-visible img{transform:scale(1.04)}
+  .id-card__zoom{
+    position:absolute;right:10px;bottom:10px;z-index:5;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;color:var(--paper);
+    background:rgba(10,10,12,.55);border:1px solid rgba(238,242,251,.24);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:background .25s,color .25s,border-color .25s,transform .25s;
+  }
+  .id-card__zoom svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+  .id-card__portrait:hover .id-card__zoom,.id-card__portrait:focus-visible .id-card__zoom{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.06)}
   .id-card__stamp{
     position:absolute;left:12px;bottom:10px;z-index:4;font-family:var(--mono);font-size:9px;
     letter-spacing:.2em;color:rgba(238,242,251,.7);border:1px solid rgba(238,242,251,.22);
@@ -793,6 +805,56 @@
   .id-card__facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);flex:none}
   .id-card__facts dd{margin:0;font-size:12.5px;text-align:right;color:rgba(238,242,251,.84)}
   .id-card__cta{margin:16px 6px 6px;width:calc(100% - 12px);justify-content:center}
+
+  /* ============ profile modal ============ */
+  .profile-modal{position:fixed;inset:0;z-index:155;display:grid;place-items:center;padding:clamp(10px,2.2vw,28px)}
+  .profile-modal[hidden]{display:none}
+  .profile-modal__backdrop{position:absolute;inset:0;background:rgba(5,5,7,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s ease}
+  .profile-modal__panel{
+    position:relative;z-index:2;width:min(1060px,100%);max-height:92vh;max-height:92dvh;
+    display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(160deg,rgba(47,107,255,.13),rgba(13,16,24,.98) 42%,rgba(7,10,20,.99));
+    border:1px solid rgba(47,107,255,.32);border-radius:22px;
+    box-shadow:0 50px 140px -48px rgba(0,0,0,.95),0 0 0 1px rgba(47,107,255,.1),0 0 90px -38px rgba(47,107,255,.55);
+    animation:pop .4s var(--ease);
+  }
+  .profile-modal__scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .profile-modal__grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .profile-modal__photo{position:relative;margin:0;min-height:420px;overflow:hidden;background:#0c0f17}
+  .profile-modal__photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,14,0) 55%,rgba(6,8,14,.72))}
+  .profile-modal__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .profile-modal__stamp{
+    position:absolute;left:14px;bottom:14px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.2em;
+    color:rgba(238,242,251,.82);border:1px solid rgba(238,242,251,.24);padding:5px 8px;border-radius:5px;
+    background:rgba(10,10,12,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .profile-modal__info{padding:clamp(24px,3.2vw,40px);display:flex;flex-direction:column;min-width:0}
+  .profile-modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}
+  .profile-modal__head h2{margin:0;font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+  .profile-modal__role{margin:7px 0 0;font-size:13px;color:var(--muted)}
+  .profile-modal__lead{margin:20px 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.01em;color:rgba(238,242,251,.92);max-width:52ch}
+  .profile-modal__body{margin:0 0 10px;font-size:13.5px;line-height:1.68;color:var(--muted);max-width:58ch}
+  .profile-modal__tags{margin-top:16px}
+  .profile-modal__facts{margin:18px 0 0;padding:0;display:flex;flex-direction:column}
+  .profile-modal__facts > div{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--line)}
+  .profile-modal__facts dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);flex:none}
+  .profile-modal__facts dd{margin:0;font-size:12.5px;text-align:right;color:rgba(238,242,251,.86);min-width:0;overflow-wrap:anywhere}
+  .profile-modal__facts a{color:var(--paper);text-decoration:underline;text-decoration-color:rgba(47,107,255,.55);text-underline-offset:3px;transition:color .2s}
+  .profile-modal__facts a:hover{color:var(--accent)}
+  .profile-modal__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .profile-modal__actions .btn{justify-content:center}
+  .profile-modal__panel .modal__close{top:14px;right:14px}
+  .profile-modal--no-photo .profile-modal__panel{width:min(720px,100%)}
+  .profile-modal--no-photo .profile-modal__grid{grid-template-columns:minmax(0,1fr)}
+  .profile-modal--no-photo .profile-modal__photo{display:none}
+  @media (max-width:860px){
+    .profile-modal{padding:8px}
+    .profile-modal__panel{max-height:96vh;max-height:96dvh;border-radius:18px}
+    .profile-modal__grid{grid-template-columns:1fr}
+    .profile-modal__photo{aspect-ratio:4/3;min-height:0;max-height:42vh}
+    .profile-modal__info{padding:20px 18px 24px}
+    .profile-modal__head{flex-wrap:wrap}
+  }
 
   /* ============ poster detail ============ */
   .poster__ghost{
@@ -1481,11 +1543,12 @@
         </div>
 
         <aside class="id-card reveal reveal--right" aria-label="Studio profile">
-          <div class="id-card__portrait" id="portraitWrap">
+          <button class="id-card__portrait" id="portraitWrap" type="button" aria-label="View Saksham Raj's profile" aria-haspopup="dialog" aria-controls="profileModal">
             <span class="id-card__monogram" id="monogram" aria-hidden="true">CS</span>
             <img id="portrait" alt="" width="1344" height="1396" loading="lazy" decoding="async" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
             <span class="id-card__stamp" data-en="POST / PROD" data-zh="後期製作">POST / PROD</span>
-          </div>
+            <span class="id-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8.4v5.2M8.4 11h5.2"/></svg></span>
+          </button>
 
           <div class="id-card__head">
             <div>
@@ -1905,6 +1968,60 @@
         </div>
         <div class="modal__suggest" id="modalSuggest"></div>
       </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFILE MODAL ================= -->
+<div class="profile-modal" id="profileModal" hidden>
+  <div class="profile-modal__backdrop" data-profile-close></div>
+  <div class="profile-modal__panel" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <button class="modal__close profile-modal__close" type="button" data-profile-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="profile-modal__scroll">
+      <div class="profile-modal__grid">
+        <figure class="profile-modal__photo">
+          <img id="profilePhoto" alt="" width="1344" height="1396" loading="lazy" decoding="async">
+          <figcaption class="profile-modal__stamp" data-en="POST / PROD" data-zh="後期製作">POST / PROD</figcaption>
+        </figure>
+        <div class="profile-modal__info">
+          <span class="eyebrow" data-en="About" data-zh="關於">About</span>
+          <div class="profile-modal__head">
+            <div>
+              <h2 id="profileModalTitle" data-config="founder">Saksham Raj</h2>
+              <p class="profile-modal__role" data-en="Founder &amp; lead editor" data-zh="創辦人與首席剪輯">Founder &amp; lead editor</p>
+            </div>
+            <span class="id-card__badge"><span class="dot" aria-hidden="true"></span><span data-en="Open for work" data-zh="開放接案">Open for work</span></span>
+          </div>
+          <p class="profile-modal__lead" data-en="We're not a marketplace of freelancers. You get one senior editor, one consistent style, and a producer who answers at 2 AM if that's what the deadline needs." data-zh="我們不是自由接案者的媒合平台。你會有一位資深剪輯師、一致的風格，以及一位就算凌晨兩點也會回覆的製作人。">
+            We're not a marketplace of freelancers. You get one senior editor, one consistent style, and a producer who answers at 2 AM if that's what the deadline needs.
+          </p>
+          <p class="profile-modal__body" data-en="The studio started after years of cutting for creators who needed more than a timeline jockey — someone who understands hooks, retention and brand voice. Today we run post-production for channels, brands and agencies across India and beyond, entirely white-label when you need us to be." data-zh="這間工作室，來自多年為創作者剪片的經驗——他們需要的不是只會排時間軸的人，而是懂鉤子、留存率與品牌語調的夥伴。現在我們為印度與世界各地的頻道、品牌與代理商處理後期，需要時全程白牌合作。">
+            The studio started after years of cutting for creators who needed more than a timeline jockey — someone who understands hooks, retention and brand voice. Today we run post-production for channels, brands and agencies across India and beyond, entirely white-label when you need us to be.
+          </p>
+          <p class="profile-modal__body" data-en="No account managers, no hand-offs, no six-email threads. One folder in, one review link out." data-zh="沒有業務窗口、沒有轉手、沒有六封信的來回。進一個資料夾，出一個審片連結。">
+            No account managers, no hand-offs, no six-email threads. One folder in, one review link out.
+          </p>
+          <div class="about__facts profile-modal__tags">
+            <span class="tag" data-en="White-label" data-zh="白牌合作">White-label</span>
+            <span class="tag" data-en="NDA-friendly" data-zh="可簽保密">NDA-friendly</span>
+            <span class="tag" data-en="Overnight" data-zh="隔夜交件">Overnight</span>
+            <span class="tag" data-en="15 languages" data-zh="15 種語言">15 languages</span>
+          </div>
+          <dl class="profile-modal__facts">
+            <div><dt data-en="Based" data-zh="所在地">Based</dt><dd data-en="India · Remote worldwide" data-zh="印度 · 全球遠端">India · Remote worldwide</dd></div>
+            <div><dt data-en="Languages" data-zh="語言">Languages</dt><dd data-en="15 languages" data-zh="15 種語言">15 languages</dd></div>
+            <div><dt data-en="Toolkit" data-zh="工具">Toolkit</dt><dd>Premiere Pro · After Effects · DaVinci Resolve</dd></div>
+            <div><dt data-en="Reply time" data-zh="回覆時間">Reply time</dt><dd data-en="Within 1 business hour" data-zh="1 個工作小時內">Within 1 business hour</dd></div>
+            <div><dt data-en="Email" data-zh="電子郵件">Email</dt><dd><a href="mailto:sakshamraj@plixmedia.online" data-config-mail="sakshamraj@plixmedia.online">sakshamraj@plixmedia.online</a></dd></div>
+            <div><dt>LINE</dt><dd><a href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-line-link="Saksham Raj" aria-label="Message Saksham Raj on LINE">Saksham Raj</a></dd></div>
+          </dl>
+          <div class="profile-modal__actions">
+            <a class="btn btn--accent" href="#contact" data-profile-close data-en="Work with us" data-zh="與我們合作">Work with us</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2785,8 +2902,7 @@ function initConfig() {
       setTimeout(() => { btn.textContent = old; }, 1400);
     });
   });
-  const lineEl = $("[data-line-link]");
-  if (lineEl) {
+  $$("[data-line-link]").forEach(lineEl => {
     lineEl.textContent = CONFIG.line;
     if (CONFIG.lineUrl) {
       lineEl.href = CONFIG.lineUrl;
@@ -2796,7 +2912,7 @@ function initConfig() {
     } else {
       lineEl.removeAttribute("href");
     }
-  }
+  });
 }
 
 /* ---------- profile card ---------- */
@@ -2823,6 +2939,67 @@ function initProfile() {
       img.onerror = () => { img.hidden = true; if (mono) mono.hidden = false; };
     }
   }
+
+  const profileModal = $("#profileModal");
+  const profilePhoto = $("#profilePhoto");
+  const dropProfilePhoto = () => {
+    const figure = profilePhoto ? profilePhoto.closest(".profile-modal__photo") : null;
+    if (figure) figure.hidden = true;
+    if (profileModal) profileModal.classList.add("profile-modal--no-photo");
+  };
+  if (profilePhoto && CONFIG.portrait) {
+    profilePhoto.alt = CONFIG.founder + " in the editing studio";
+    profilePhoto.onerror = dropProfilePhoto;
+    profilePhoto.src = CONFIG.portrait;
+  } else {
+    dropProfilePhoto();
+  }
+}
+
+/* ---------- profile modal ---------- */
+function initProfileModal() {
+  const modal = $("#profileModal");
+  const opener = $("#portraitWrap");
+  if (!modal || !opener) return;
+  const closeBtn = $(".profile-modal__close", modal);
+  let returnFocus = null;
+
+  const open = () => {
+    returnFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  };
+  const close = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+  };
+
+  opener.addEventListener("click", open);
+  modal.addEventListener("click", e => {
+    if (e.target.closest("[data-profile-close]")) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = $$("button, a[href], [tabindex]:not([tabindex='-1'])", modal)
+        .filter(el => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 }
 
 /* ---------- showreel thumbnail ---------- */
@@ -3057,6 +3234,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initConfig();
   initProfile();
+  initProfileModal();
   initShowreel();
   initNav();
   initFilters();
