@@ -2411,40 +2411,40 @@ function renderWebVideo(item, parsed) {
     }
   };
 
-  // Retry once over the project's separate Vercel connection if this one stalls.
-  let retried = false;
+  let retriedHost = false;
   const clearWait = () => {
-    if (!media.contains(v)) return;
     clearTimeout(videoFallbackTimer);
     videoFallbackTimer = null;
   };
-  const retry = () => {
+  const armWait = ms => {
+    clearWait();
+    videoFallbackTimer = setTimeout(() => {
+      videoFallbackTimer = null;
+      if (media.contains(v) && !v.paused && v.readyState < 3) retryHost();
+    }, ms);
+  };
+  // Keep the native player if this connection stalls; the service worker
+  // retries individual chunks. As a last resort, use the project's other host.
+  const retryHost = () => {
     if (!media.contains(v) || swapped) return;
     clearWait();
-    if (retried || location.hostname !== "plixmedia.online") return useDrive();
-    retried = true;
+    if (retriedHost || location.hostname !== "plixmedia.online") return useDrive();
+    retriedHost = true;
     const time = v.currentTime;
     v.src = new URL(item.web, "https://plix-deploy3.vercel.app/").href;
     if (time > 0) v.currentTime = time;
-    v.play().catch(() => {});
-    watchWait();
+    try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    armWait(8000);
   };
-  function watchWait() {
-    if (!media.contains(v) || videoFallbackTimer || v.paused) return;
-    videoFallbackTimer = setTimeout(() => {
-      clearWait();
-      if (!v.paused && v.readyState < 3) retry();
-    }, retried ? 7000 : 2200);
-  }
-  v.addEventListener("error", retry);
-  v.addEventListener("waiting", watchWait);
+  v.addEventListener("error", retryHost);
+  v.addEventListener("waiting", () => armWait(6500));
   v.addEventListener("playing", clearWait);
   v.addEventListener("pause", clearWait);
 
   try {
     const p = v.play();
     if (p && p.catch) p.catch(() => {});
-    watchWait();
+    armWait(6500);
   } catch (e) {}
 }
 
