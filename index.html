@@ -1355,6 +1355,20 @@
   @media (prefers-reduced-motion:reduce){ .intro{display:none !important} }
   @media print{ .intro{display:none !important} }
 </style>
+<style id="brand-float">
+  /* ============ nav logo float ============ */
+  @keyframes brandFloat{
+    0%,100%{transform:translate3d(0,-3px,0)}
+    50%{transform:translate3d(0,3px,0)}
+  }
+  .nav .brand{
+    animation:brandFloat 4s ease-in-out infinite;
+    will-change:transform;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nav .brand{animation:none;transform:none}
+  }
+</style>
 </head>
 <body data-lang="en">
 <div class="intro" id="intro" aria-hidden="true">
