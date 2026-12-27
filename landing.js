@@ -412,6 +412,9 @@
       langBtns[i].addEventListener("click", function () {
         var code = norm(this.getAttribute("data-set-lang")) || "en";
         applyLang(code);
+        var current = new URL(window.location.href);
+        current.searchParams.set("lang", code);
+        window.history.replaceState(window.history.state, "", current);
         save(code);
       });
     }

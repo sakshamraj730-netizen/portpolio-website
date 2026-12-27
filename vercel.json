@@ -56,13 +56,18 @@
       "permanent": true
     },
     {
+      "source": "/agencies",
+      "destination": "/#agencies",
+      "permanent": true
+    },
+    {
       "source": "/agency",
-      "destination": "/agencies",
+      "destination": "/#agencies",
       "permanent": true
     },
     {
       "source": "/for-agencies",
-      "destination": "/agencies",
+      "destination": "/#agencies",
       "permanent": true
     }
   ],
