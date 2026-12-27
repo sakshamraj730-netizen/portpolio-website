@@ -49,6 +49,21 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/taiwan",
+      "destination": "/tw",
+      "permanent": true
+    },
+    {
+      "source": "/agency",
+      "destination": "/agencies",
+      "permanent": true
+    },
+    {
+      "source": "/for-agencies",
+      "destination": "/agencies",
+      "permanent": true
     }
   ],
   "headers": [
@@ -71,5 +86,6 @@
       ]
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "cleanUrls": true
 }

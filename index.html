@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plix Media — Overnight video editing for Taiwan creators</title>
+<title>Plix Media — Overnight Video Editing for Taiwan Agencies & Brands</title>
 <link rel="canonical" href="https://plixmedia.online/">
-<meta name="description" content="Plix Media is an overnight post-production partner for creators, brands and agencies in Taiwan. Short-form, long-form and motion graphics — delivered before your morning coffee.">
+<meta name="description" content="Plix Media is an overnight post-production partner for Taiwan agencies, brands and creators. 24–48h final delivery, white-label under NDA, Traditional Chinese + English captions.">
 <meta name="theme-color" content="#05070d">
-<meta property="og:title" content="Plix Media — Overnight video editing">
-<meta property="og:description" content="Short-form, long-form and motion graphics for Taiwan creators and brands. Brief at 6 PM, first cut by 9 AM.">
+<meta property="og:title" content="Plix Media — Overnight Video Editing for Taiwan Agencies & Brands">
+<meta property="og:description" content="Plix Media is an overnight post-production partner for Taiwan agencies, brands and creators. 24–48h final delivery, white-label under NDA, Traditional Chinese + English captions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plixmedia.online/">
-<meta name="twitter:title" content="Plix Media — Overnight video editing">
-<meta name="twitter:description" content="Short-form, long-form and motion graphics for Taiwan creators and brands. Brief at 6 PM, first cut by 9 AM.">
+<meta name="twitter:title" content="Plix Media — Overnight Video Editing for Taiwan Agencies & Brands">
+<meta name="twitter:description" content="Plix Media is an overnight post-production partner for Taiwan agencies, brands and creators. 24–48h final delivery, white-label under NDA, Traditional Chinese + English captions.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
@@ -23,7 +23,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://plixmedia.online/images/plix-logo-square.jpg">
 <meta property="og:site_name" content="Plix Media">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script type="application/ld+json">
 {
@@ -59,8 +60,8 @@
         }
       },
       "areaServed": [
-        "IN",
         "TW",
+        "IN",
         "US",
         "GB",
         "AE",
@@ -115,7 +116,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://plix-deploy3.vercel.app" crossorigin>
 <link rel="preload" as="image" href="images/plix-logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="i18n.js" defer></script>
 <style>
   /* ============ tokens ============ */
@@ -135,8 +136,8 @@
     --ease:cubic-bezier(.2,.7,.2,1);
     --container:1240px;
     --nav-h:70px;
-    --font:"Space Grotesk","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --serif:"Instrument Serif","Noto Sans TC",Georgia,serif;
+    --font:"Space Grotesk","Noto Sans TC","PingFang TC","GenJyuu Gothic","Taipei Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Instrument Serif","Noto Sans TC","PingFang TC",Georgia,serif;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   }
 
@@ -245,6 +246,10 @@
   .btn--sm{padding:9px 16px;font-size:12.5px}
   .btn svg{width:13px;height:13px;flex:none}
   .nav__cta{display:inline-flex}
+  .nav__line{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:#06c755;color:#03170c;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;transition:transform .2s var(--ease),box-shadow .2s}
+  .nav__line:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px rgba(6,199,85,.7)}
+  .nav__line svg{width:14px;height:14px;fill:currentColor;flex:none}
+  .btn--line{background:#06c755;border-color:#06c755;color:#03170c;font-weight:700}
   .burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;place-items:center}
   .burger span{display:block;width:16px;height:1.5px;background:var(--paper);position:relative}
   .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--paper)}
@@ -392,6 +397,7 @@
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:clamp(32px,5vw,52px);border-bottom:1px solid var(--line)}
   .stat__num{font-size:clamp(1.9rem,4vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:2px}
   .stat__num sup{font-size:.42em;color:var(--accent);top:-.7em;position:relative}
+  .stat__num--text{font-size:clamp(1.35rem,2.6vw,2.15rem);letter-spacing:-.02em;align-items:center;line-height:1.15}
   .stat__label{margin-top:10px;font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
 
   /* ============ sections ============ */
@@ -466,6 +472,10 @@
   .card__title{margin:0;font-size:16.5px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
   .card__meta{margin:5px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
   .card__meta .sep{color:var(--muted-2)}
+  .card__note,.modal__note{margin:9px 0 0;color:#b7c9ed;font-size:13px;line-height:1.5}
+  .card__note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .nav__line{position:relative}
+  .nav__line:is(:hover,:focus-visible)::after{content:"";position:absolute;top:100%;right:0;width:152px;height:152px;background:white url("/images/line-qr.svg") center/contain no-repeat;border-radius:10px}
   .card__arrow{flex:none;color:var(--muted-2);transition:color .25s,transform .25s}
   .card__arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
   .card:hover .card__arrow{color:var(--accent);transform:translate(2px,-2px)}
@@ -567,7 +577,7 @@
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(47,107,255,.65);background:rgba(10,10,12,.75)}
   .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
   .field select option{background:var(--ink-2);color:var(--paper)}
-  .contact__form .btn{grid-column:1/-1;margin-top:4px;justify-content:center;padding-block:14px}
+  .contact__form .btn{grid-column:1/-1;margin-top:4px;justify-content:center;padding-block:14px;white-space:normal;text-align:center;line-height:1.25;min-height:46px}
   .form-note{grid-column:1/-1;margin:0;font-size:11px;color:var(--muted-2);text-align:center}
 
   /* ============ footer ============ */
@@ -920,7 +930,6 @@
 
   /* ============ script fit & rtl ============ */
   html[lang="zh-Hant"]{--font:"Space Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-  html[lang="zh-Hans"]{--font:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
   html[lang="ja"]{--font:"Space Grotesk","Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
   html[lang="ko"]{--font:"Space Grotesk","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
   html[lang="ar"]{--font:"Space Grotesk","Segoe UI","Tahoma","Geeza Pro",system-ui,sans-serif}
@@ -954,6 +963,7 @@
     .nav__links{display:none}
     .burger{display:grid}
     .nav__cta{display:none}
+    .nav__line{display:none}
     .work-grid{grid-template-columns:repeat(2,1fr)}
     .services-grid{grid-template-columns:1fr}
     .about__grid{grid-template-columns:1fr;gap:40px}
@@ -1213,8 +1223,47 @@
   .pkg__link--accent{background:var(--accent);border-color:var(--accent);color:#fff}
   .pkg__link--accent:hover{background:#3f79ff}
 
-  @media (max-width:960px){ .pkg__tiers{grid-template-columns:1fr} }
-  @media (max-width:720px){ .pkg__agency-list{grid-template-columns:1fr} }
+  /* retainer tier */
+  .tier--retainer{
+    grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px 36px;align-items:center;
+    border-color:rgba(47,107,255,.45);
+    background:linear-gradient(110deg,rgba(47,107,255,.14) 0%,rgba(238,242,251,.03) 55%);
+  }
+  .tier--retainer .tier__list{margin:0;padding:0 0 0 26px;border-top:0;border-inline-start:1px solid var(--line)}
+  .tier--retainer .tier__cta{align-self:flex-start;margin-top:18px;padding:11px 22px}
+
+  /* LINE QR cards */
+  .line-card{
+    display:flex;align-items:center;gap:18px;padding:18px;border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(120deg,rgba(6,199,85,.10),rgba(238,242,251,.025) 60%);
+  }
+  .line-card img{width:120px;height:120px;border-radius:12px;background:#fff;padding:6px;flex:none}
+  .line-card__body{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+  .line-card__eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8ee6b0}
+  .line-card__title{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--paper)}
+  .line-card__hint{font-size:12px;color:var(--muted-2)}
+  .line-card__btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;margin-top:6px;border-radius:999px;
+    background:#06c755;border:1px solid #06c755;color:#03170c;font-size:13px;font-weight:700;letter-spacing:.01em;
+    transition:transform .2s var(--ease),box-shadow .2s;
+  }
+  .line-card__btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(6,199,85,.7)}
+  .pkg__line{margin-top:22px;justify-content:flex-start;padding:22px 26px}
+  .pkg__line img{width:132px;height:132px}
+  .line-card--footer{flex:1 1 100%;margin-top:4px;padding:16px 18px}
+  .line-card--footer img{width:96px;height:96px}
+  .line-card--footer .line-card__body{flex-direction:row;align-items:center;justify-content:space-between;flex:1;gap:14px;flex-wrap:wrap}
+  .line-card--footer .line-card__btn{margin-top:0}
+
+  @media (max-width:960px){
+    .pkg__tiers{grid-template-columns:1fr}
+    .tier--retainer{grid-template-columns:1fr}
+    .tier--retainer .tier__list{padding:16px 0 0;border-inline-start:0;border-top:1px solid var(--line)}
+  }
+  @media (max-width:720px){
+    .pkg__agency-list{grid-template-columns:1fr}
+    .pkg__line{flex-direction:column;align-items:flex-start}
+  }
   </style>
 <style id="gm-glow">
   /* ============ glow & motion layer ============ */
@@ -1465,6 +1514,10 @@
         <button class="lang__btn" type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
         <button class="lang__btn" type="button" data-set-lang="zh-Hant" aria-pressed="false" lang="zh-Hant">繁中</button>
       </div>
+      <a class="nav__line" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" aria-label="Add Plix Media on LINE">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.3 2.8 10.4c0 2.3 1.3 4.4 3.4 5.8-.2.9-.7 2.3-.8 2.6-.1.4.2.4.4.3.2-.1 2.3-1.6 3.3-2.2.9.2 1.9.4 2.9.4 5.1 0 9.2-3.3 9.2-7.4S17.1 3 12 3zm-3.3 9.9H7.2V8.4h1.5v4.5zm2.1 0H9.3V8.4h1.5v4.5zm3.6 0h-1.2l-1.6-2.6v2.6h-1.5V8.4h1.2l1.6 2.6V8.4h1.5v4.5zm3.3-3h-1.9v.9h1.9v1h-1.9v.9h1.9v1.2h-3.4V8.4h3.4V9.9z"/></svg>
+        <span>LINE</span>
+      </a>
       <a class="btn btn--accent btn--sm nav__cta" href="#contact" data-en="Free test edit" data-zh="免費試剪">Free test edit</a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span>
@@ -1480,6 +1533,7 @@
   <a href="#process" data-en="Process" data-zh="流程">Process</a>
   <a href="#packages" class="zh-only">方案</a>
       <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
+  <a class="btn btn--line" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-en="Add on LINE" data-zh="加入 LINE">Add on LINE</a>
   <a class="btn btn--accent" href="#contact" data-en="Get a free test edit" data-zh="免費試剪一支">Get a free test edit</a>
 </div>
 
@@ -1571,22 +1625,22 @@
         </div>
       </div>
 
-      <div class="stats reveal">
-        <div class="stat">
-          <div class="stat__num">240<sup>+</sup></div>
-          <div class="stat__label" data-en="Edits delivered" data-zh="完成剪輯">Edits delivered</div>
-        </div>
-        <div class="stat">
-          <div class="stat__num">12<sup>h</sup></div>
-          <div class="stat__label" data-en="Average turnaround" data-zh="平均交件時間">Average turnaround</div>
-        </div>
-        <div class="stat">
-          <div class="stat__num">38<sup>M+</sup></div>
-          <div class="stat__label" data-en="Views generated" data-zh="累積觀看次數">Views generated</div>
-        </div>
+      <div class="stats reveal" id="trustStats">
         <div class="stat">
           <div class="stat__num">100<sup>%</sup></div>
-          <div class="stat__label" data-en="White-label work" data-zh="白牌合作">White-label work</div>
+          <div class="stat__label" data-en="White-label &amp; NDA" data-zh="貼牌代工與 NDA 保密">White-label &amp; NDA</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">24–48<sup>h</sup></div>
+          <div class="stat__label" data-en="Final delivery · overnight Taipei time" data-zh="完稿交付・台北時間隔夜初剪">Final delivery · overnight Taipei time</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num stat__num--text">繁中 + EN</div>
+          <div class="stat__label" data-en="Native-grade bilingual" data-zh="道地台灣繁中與英文">Native-grade bilingual</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">30<sup>s</sup></div>
+          <div class="stat__label" data-en="Free test edit" data-zh="免費試剪">Free test edit</div>
         </div>
       </div>
     </div>
@@ -1928,6 +1982,23 @@
           </ul>
           <a class="tier__cta" href="#contact" data-pkg="PREMIUM 旗艦方案" data-pkg-price="NT$3,000／支" data-pkg-detail="120 秒內 · 3 次免費修改 · 48–72 小時內精細交付">立即諮詢</a>
         </article>
+
+        <article class="tier tier--retainer" id="tierRetainer">
+          <div>
+            <span class="tier__code">RETAINER</span>
+            <h3 class="tier__name">月度合作方案</h3>
+            <div class="tier__price">NT$18,000–32,500<small>／月</small></div>
+            <p class="tier__meta">每月 20–25 支短影音・依方案與片長彈性調配</p>
+            <a class="tier__cta" href="#contact" data-pkg="RETAINER 月度合作方案" data-pkg-price="NT$18,000–32,500／月" data-pkg-detail="每月 20–25 支短影音 · 專屬 Google Drive 與 Frame.io · 旺季優先排程">立即諮詢</a>
+          </div>
+          <ul class="tier__list">
+            <li>每月 20–25 支短影音，可混搭 BASIC–PROFESSIONAL 方案</li>
+            <li>專屬 Google Drive 工作區（01_Raw / 02_Brand_Kit / 03_Drafts / 04_Finals）與 Frame.io 審片連結</li>
+            <li>每支含 <strong>2 回合修改</strong>，12–24 小時內回覆</li>
+            <li>旺季（雙11、母親節、年終、農曆新年）優先排程</li>
+            <li>隨時可暫停或調整產能，零招聘與勞健保成本</li>
+          </ul>
+        </article>
       </div>
 
       <div class="pkg__block">
@@ -1939,7 +2010,7 @@
           <table class="spec">
             <thead>
               <tr>
-                <th scope="col">規格項目</th>
+                <th scope="col">規格內容</th>
                 <th scope="col">BASIC 基礎方案</th>
                 <th scope="col">PROFESSIONAL 專業方案</th>
                 <th scope="col">PREMIUM 旗艦方案</th>
@@ -2019,6 +2090,16 @@
           <a class="pkg__link pkg__link--accent" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener">LINE 聯繫我們</a>
         </div>
       </div>
+
+      <div class="line-card pkg__line" id="pkgLine">
+        <img src="images/line-qr.svg" width="132" height="132" loading="lazy" alt="LINE QR code — add Plix Media on LINE">
+        <div class="line-card__body">
+          <span class="line-card__eyebrow">LINE · PLIX MEDIA</span>
+          <strong class="line-card__title" data-en="Scan to add us on LINE" data-zh="掃碼加入 LINE">掃碼加入 LINE</strong>
+          <span class="line-card__hint" data-en="Within 1 business hour" data-zh="1 個工作小時內">1 個工作小時內</span>
+          <a class="line-card__btn" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-en="Add Us on LINE" data-zh="加入 LINE 快速洽談">加入 LINE 快速洽談</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2029,8 +2110,8 @@
         <div>
           <span class="eyebrow" data-en="06 — Contact" data-zh="06 — 聯絡">06 — Contact</span>
           <h2 id="contactTitle" data-en="Free sample edit.<br>Decide after you <em>see&nbsp;it</em>." data-zh="免費試剪。<br>看過<em>再決定</em>。">Free sample edit.<br>Decide after you <em>see&nbsp;it</em>.</h2>
-          <p class="contact__lead" data-en="Tell us what you're cutting. We'll reply within one Taiwan business hour with a plan, a price and a delivery time." data-zh="告訴我們你要剪什麼。我們會在一個台灣工作小時內回覆，附上方案、報價與交件時間。">
-            Tell us what you're cutting. We'll reply within one Taiwan business hour with a plan, a price and a delivery time.
+          <p class="contact__lead" data-en="Send one raw clip or existing video. We'll reply within one Taiwan business hour with your free 30-second test edit plan, price and delivery time." data-zh="傳一支原始素材或現有影片。我們會在一個台灣工作小時內回覆，附上免費 30 秒試剪規劃、報價與交件時間。">
+            Send one raw clip or existing video. We'll reply within one Taiwan business hour with your free 30-second test edit plan, price and delivery time.
           </p>
 
           <div class="contact__lines">
@@ -2066,32 +2147,18 @@
             <button class="pkg-picked__clear" type="button" id="pkgPickedClear" aria-label="清除已選方案">&times;</button>
           </div>
           <div class="field">
-            <label for="fName" data-en="Name" data-zh="姓名">Name</label>
-            <input id="fName" name="name" type="text" required autocomplete="name" data-ph-en="Your name" data-ph-zh="你的名字" placeholder="Your name">
+            <label for="fName" data-en="Your name &amp; company / agency" data-zh="你的姓名與公司／代理商">Your name &amp; company / agency</label>
+            <input id="fName" name="name" type="text" required autocomplete="organization" data-ph-en="Your name &amp; company / agency" data-ph-zh="你的姓名與公司／代理商" placeholder="Your name &amp; company / agency">
           </div>
           <div class="field">
-            <label for="fEmail" data-en="Email" data-zh="Email">Email</label>
-            <input id="fEmail" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+            <label for="fContact" data-en="LINE ID or work email" data-zh="LINE ID 或工作信箱">LINE ID or work email</label>
+            <input id="fContact" name="contact" type="text" required autocomplete="email" data-ph-en="LINE ID or you@company.com" data-ph-zh="LINE ID 或 you@company.com" placeholder="LINE ID or you@company.com">
           </div>
           <div class="field field--full">
-            <label for="fType" data-en="Project type" data-zh="專案類型">Project type</label>
-            <select id="fType" name="type">
-              <option value="short-form" data-en="Short-form / Reels" data-zh="短影音 / Reels">Short-form / Reels</option>
-              <option value="youtube" data-en="Long-form YouTube" data-zh="長篇 YouTube">Long-form YouTube</option>
-              <option value="motion" data-en="Motion graphics" data-zh="動態圖像">Motion graphics</option>
-              <option value="ads" data-en="Ad campaign" data-zh="廣告專案">Ad campaign</option>
-              <option value="retainer" data-en="Monthly retainer" data-zh="月度合作">Monthly retainer</option>
-            </select>
+            <label for="fLink" data-en="Link to 1 raw clip or existing video" data-zh="1 支原始素材或現有影片連結">Link to 1 raw clip or existing video</label>
+            <input id="fLink" name="link" type="url" data-ph-en="Google Drive / IG / YouTube URL" data-ph-zh="Google Drive／IG／YouTube 連結" placeholder="Google Drive / IG / YouTube URL">
           </div>
-          <div class="field field--full">
-            <label for="fLink" data-en="Footage or reference link" data-zh="素材或參考連結">Footage or reference link</label>
-            <input id="fLink" name="link" type="url" placeholder="https://drive.google.com/…">
-          </div>
-          <div class="field field--full">
-            <label for="fMsg" data-en="What are we cutting?" data-zh="我們要剪什麼？">What are we cutting?</label>
-            <textarea id="fMsg" name="message" data-ph-en="Project, deadline, runtime, references…" data-ph-zh="專案內容、截止日、片長、參考…" placeholder="Project, deadline, runtime, references…"></textarea>
-          </div>
-          <button class="btn btn--accent" type="submit" data-en="Start the project" data-zh="開始專案">Start the project</button>
+          <button class="btn btn--accent" type="submit" data-en="Send My Free 30-Sec Re-Edit Within 24h" data-zh="免費送出 30 秒試剪（24 小時內回覆）">Send My Free 30-Sec Re-Edit Within 24h</button>
           <p class="form-note" data-en="Opens your email app with everything filled in." data-zh="將開啟你的郵件軟體並自動填入內容。">Opens your email app with everything filled in.</p>
         </form>
       </div>
@@ -2105,9 +2172,22 @@
     <a class="brand" href="#top" aria-label="Plix Media — back to top">
       <img class="brand__logo" src="images/plix-logo.png" alt="Plix Media" width="359" height="248">
     </a>
+    <nav class="footer__links" aria-label="More">
+      <a href="#work" data-en="Work" data-zh="作品">Work</a>
+      <a href="#packages" class="zh-only">方案</a>
+      <a href="/tw" data-en="For Taiwan brands" data-zh="台灣品牌專頁">For Taiwan brands</a>
+      <a href="/agencies" data-en="For agencies" data-zh="代理商合作">For agencies</a>
+    </nav>
     <div class="footer__meta">
       <span>&copy; <span id="year">2026</span> <span data-config="agency">Plix Media</span></span>
       <span class="clock"><span class="clock__dot" aria-hidden="true"></span>IST <span id="clockFoot">--:--</span></span>
+    </div>
+    <div class="line-card line-card--footer" id="footerLine">
+      <img src="images/line-qr.svg" width="96" height="96" loading="lazy" alt="LINE QR code — add Plix Media on LINE">
+      <div class="line-card__body">
+        <strong class="line-card__title" data-en="Scan to add us on LINE" data-zh="掃碼加入 LINE">Scan to add us on LINE</strong>
+        <a class="line-card__btn" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-en="Add Us on LINE" data-zh="加入 LINE 快速洽談">Add Us on LINE</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -2136,6 +2216,7 @@
       </div>
       <aside class="modal__side" aria-labelledby="modalSideTitle">
         <div class="modal__side-head">
+          <p class="modal__note" id="modalNote" hidden></p>
           <span class="eyebrow" id="modalSideTitle" data-en="Selected work" data-zh="精選作品">Selected work</span>
         </div>
         <div class="modal__suggest" id="modalSuggest"></div>
@@ -2266,6 +2347,8 @@ const CONFIG = {
     },
     {
       title: "Color Grade",
+      featured: true,
+      note: { en: "Hook: Distant runner. Pacing: 31s sprint. Goal: Draw the eye to motion.", zh: "開場：遠處的跑者。節奏：31 秒快剪。目標：讓視線跟著人物移動。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "reels",
       year: "2026",
@@ -2326,6 +2409,8 @@ const CONFIG = {
     },
     {
       title: "Done",
+      featured: true,
+      note: { en: "Hook: Outdoor selfie. Pacing: Direct address. Goal: Build rapport.", zh: "開場：戶外自拍。節奏：對著鏡頭說話。目標：拉近觀眾距離。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "reels",
       year: "2026",
@@ -2350,6 +2435,8 @@ const CONFIG = {
     },
     {
       title: "Podcast Trailer",
+      featured: true,
+      note: { en: "Hook: Guest close-up. Pacing: 19s teaser. Goal: Spark interest in the episode.", zh: "開場：來賓特寫。節奏：19 秒預告。目標：引起觀眾對正片的興趣。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "youtube",
       year: "2026",
@@ -2458,6 +2545,8 @@ const CONFIG = {
     },
     {
       title: "Delhi AQI Explainer",
+      featured: true,
+      note: { en: "Hook: Delhi air quality. Pacing: 30s brief. Goal: Explain AQI at a glance.", zh: "開場：德里空氣品質。節奏：30 秒短講。目標：一眼看懂空氣品質指標。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "youtube",
       year: "2026",
@@ -2470,6 +2559,8 @@ const CONFIG = {
     },
     {
       title: "Taiwan Convenience Store",
+      featured: true,
+      note: { en: "Hook: A question. Pacing: Quick store stops. Goal: Reveal local services.", zh: "開場：從提問切入。節奏：快速切換超商場景。目標：介紹在地服務。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "reels",
       year: "2026",
@@ -2482,6 +2573,8 @@ const CONFIG = {
     },
     {
       title: "The Present Moment",
+      featured: true,
+      note: { en: "Hook: Bold text. Pacing: Cut on key words. Goal: Make one idea stick.", zh: "開場：醒目大字。節奏：跟著關鍵詞切鏡。目標：讓觀眾記住一個觀點。" },
       client: { en: "Client work", zh: "客戶作品" },
       cat: "reels",
       year: "2026",
@@ -2607,6 +2700,7 @@ function renderWorks() {
           <div>
             <h3 class="card__title">${esc(w.title)}</h3>
             <p class="card__meta">${meta}</p>
+            ${w.note ? `<p class="card__note">${esc(tr(w.note.en))}</p>` : ""}
           </div>
           <span class="card__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -2674,6 +2768,7 @@ function workItem(index) {
     spec: w.spec,
     title: w.title,
     meta: `${tr(w.client.en)} · ${w.year} · ${w.spec}`,
+    note: w.note ? tr(w.note.en) : "",
     video: w.video,
     driveUrl: w.driveUrl,
     web: w.web,
@@ -2821,6 +2916,8 @@ function renderModal(item) {
 
   $("#modalTitle").textContent = item.title;
   $("#modalMeta").textContent = item.meta || "";
+  $("#modalNote").textContent = item.note || "";
+  $("#modalNote").hidden = !item.note;
 
   const parsed = parseVideo(item.video, item.driveUrl);
   if (item.web) {
@@ -3357,11 +3454,6 @@ function initPkgPick() {
   const clearBtn = $("#pkgPickedClear");
   if (!box || !nameEl || !detailEl) return;
 
-  const typeField = (() => {
-    const sel = $("#fType");
-    return sel ? sel.closest(".field") : null;
-  })();
-
   document.addEventListener("click", e => {
     const btn = e.target.closest("[data-pkg]");
     if (!btn) return;
@@ -3372,14 +3464,12 @@ function initPkgPick() {
     detailEl.textContent = detail;
     detailEl.hidden = !detail;
     box.hidden = !name;
-    if (typeField) typeField.hidden = !!name;
   });
 
   if (clearBtn) clearBtn.addEventListener("click", () => {
     box.hidden = true;
     nameEl.textContent = "";
     detailEl.textContent = "";
-    if (typeField) typeField.hidden = false;
   });
 }
 
@@ -3412,7 +3502,7 @@ function initForm() {
     document.body.style.overflow = on ? "hidden" : "";
   };
   const restoreSubmit = () => {
-    if (submitBtn) submitBtn.textContent = tr("Start the project");
+    if (submitBtn) submitBtn.textContent = tr("Send My Free 30-Sec Re-Edit Within 24h");
   };
   const closeModal = () => {
     if (modal.hidden) return;
@@ -3500,21 +3590,17 @@ function initForm() {
     }
     const data = new FormData(form);
     const name = (data.get("name") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
-    const typeSel = $("#fType");
-    const type = typeSel.options[typeSel.selectedIndex].textContent;
+    const contact = (data.get("contact") || "").toString().trim();
+    const link = (data.get("link") || "").toString().trim();
     const pkgBox = $("#pkgPicked");
     const pkgEl = $("#pkgPickedName");
     const pkg = pkgBox && !pkgBox.hidden && pkgEl ? pkgEl.textContent.trim() : "";
-    const subject = `New project — ${name} (${pkg || type})`;
+    const subject = `Free 30-sec test edit — ${name}` + (pkg ? ` (${pkg})` : "");
     const body = [
       `Name: ${name}`,
-      `Email: ${email}`,
-      ...(pkg ? [`Package: ${pkg}`] : [`Project type: ${type}`]),
-      `Footage / reference: ${data.get("link") || "—"}`,
-      "",
-      "Brief:",
-      (data.get("message") || "—").toString()
+      `LINE / email: ${contact}`,
+      `Raw clip / video link: ${link || "—"}`,
+      `Package: ${pkg || "—"}`
     ].join("\n");
     const to = CONFIG.email;
     const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
@@ -3631,38 +3717,6 @@ function initScrollFX() {
   frame();
 }
 
-/* ---------- animated counters ---------- */
-function initCounters() {
-  const nums = $$(".stats .stat__num");
-  if (!nums.length) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        nums.forEach(el => {
-          const m = (el.textContent || "").match(/^(\d+)([^\d]*)$/);
-          if (!m) return;
-          const target = parseFloat(m[1]);
-          const suffix = m[2];
-          const t0 = performance.now();
-          const dur = 1500;
-          const step = (t) => {
-            const p = Math.min(1, (t - t0) / dur);
-            const e = 1 - Math.pow(1 - p, 3);
-            const v = Math.round(target * e);
-            if (el.firstChild) el.firstChild.nodeValue = String(v);
-            const sup = el.querySelector("sup");
-            if (sup) sup.textContent = suffix;
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-        io.disconnect();
-      }
-    });
-  }, { threshold: 0.4 });
-  io.observe($(".stats"));
-}
-
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   initIntro();
@@ -3682,7 +3736,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initPkgPick();
   initForm();
   initCursorGlow();
-  initCounters();
   initScrollFX();
   observeReveals();
 
