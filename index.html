@@ -1011,6 +1011,56 @@
     border:1px solid var(--line-2);color:var(--muted);font-size:16px;line-height:1;transition:background .2s,color .2s;
   }
   .pkg-picked__clear:hover{background:rgba(238,242,251,.1);color:var(--paper)}
+
+  /* ============ send-from-mail modal ============ */
+  .mail-modal{position:fixed;inset:0;z-index:156;display:grid;place-items:center;padding:clamp(12px,2.2vw,28px)}
+  .mail-modal[hidden]{display:none}
+  .mail-modal__backdrop{
+    position:absolute;inset:0;background:rgba(5,5,7,.86);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s ease;
+  }
+  .mail-modal__panel{
+    position:relative;z-index:2;width:min(540px,100%);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+    padding:clamp(22px,3vw,32px);
+    background:radial-gradient(120% 100% at 100% 0%,rgba(47,107,255,.16),transparent 55%),var(--ink-2);
+    border:1px solid var(--line-2);border-radius:20px;
+    box-shadow:0 40px 120px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(47,107,255,.08);
+    animation:pop .35s var(--ease);
+  }
+  .mail-modal__panel:focus{outline:none}
+  .mail-modal__panel .modal__close{top:14px;right:14px}
+  .mail-modal__panel h2{margin:10px 0 10px;padding-right:36px;font-size:clamp(1.5rem,3vw,1.95rem);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+  .mail-modal__lead{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:46ch}
+  .mail-modal__preview{
+    display:flex;flex-direction:column;gap:8px;margin:0 0 18px;padding:12px 14px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(10,10,12,.45);
+  }
+  .mail-modal__preview > div{display:flex;align-items:baseline;gap:12px;min-width:0}
+  .mail-modal__preview span{
+    flex:none;width:54px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted-2);
+  }
+  .mail-modal__preview strong{
+    min-width:0;font-size:12.5px;font-weight:500;color:rgba(238,242,251,.9);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .mail-modal__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mail-modal__actions .btn{width:100%;min-height:44px;padding-inline:14px}
+  .mail-modal__actions .mail-modal__wide{grid-column:1/-1}
+  .mail-modal__copy{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:9px 10px;color:var(--muted);font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;transition:color .2s;
+  }
+  .mail-modal__copy:hover,.mail-modal__copy:focus-visible{color:var(--paper)}
+  .mail-modal__copy svg{width:13px;height:13px;flex:none}
+  .mail-modal__hint{margin:12px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted-2);text-align:center}
+  @media (max-width:720px){
+    .mail-modal{padding:10px}
+    .mail-modal__panel{border-radius:16px;padding:22px 18px 20px}
+    .mail-modal__actions{grid-template-columns:1fr}
+    .mail-modal__actions .mail-modal__wide{grid-column:auto}
+  }
   </style>
 <noscript><style>.reveal,.rise{opacity:1;transform:none;animation:none}.section-head.reveal .eyebrow,.section-head.reveal h2,.section-head.reveal .section-head__note,.about__grid > .reveal h2,.contact__panel.reveal h2{opacity:1;transform:none;filter:none}</style></noscript>
 <!-- Vercel Web Analytics + Speed Insights -->
@@ -2145,6 +2195,44 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ================= MAIL MODAL ================= -->
+<div class="mail-modal" id="mailModal" hidden>
+  <div class="mail-modal__backdrop" data-mail-close></div>
+  <div class="mail-modal__panel" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle" tabindex="-1">
+    <button class="modal__close" type="button" data-mail-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="eyebrow" data-en="Last step" data-zh="最後一步">Last step</span>
+    <h2 id="mailModalTitle" data-en="Send it from your mail" data-zh="從你的郵件寄出">Send it from your mail</h2>
+    <p class="mail-modal__lead" data-en="Your brief is ready. Pick the mail you use — everything is already filled in, just hit send." data-zh="你的需求已準備好。選擇你使用的郵件服務——內容都已自動填好，直接寄出即可。">
+      Your brief is ready. Pick the mail you use — everything is already filled in, just hit send.
+    </p>
+    <div class="mail-modal__preview">
+      <div><span data-en="To" data-zh="收件人">To</span><strong id="mailPreviewTo">sakshamraj@plixmedia.online</strong></div>
+      <div><span data-en="Subject" data-zh="主旨">Subject</span><strong id="mailPreviewSubject">—</strong></div>
+    </div>
+    <div class="mail-modal__actions">
+      <a class="btn btn--accent" id="mailGmail" href="#" target="_blank" rel="noopener" data-mail-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <span data-en="Open Gmail" data-zh="開啟 Gmail">Open Gmail</span>
+      </a>
+      <a class="btn btn--ghost" id="mailOutlook" href="#" target="_blank" rel="noopener" data-mail-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <span data-en="Open Outlook" data-zh="開啟 Outlook">Open Outlook</span>
+      </a>
+      <a class="btn btn--ghost mail-modal__wide" id="mailDefault" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <span data-en="Open default mail app" data-zh="開啟預設郵件軟體">Open default mail app</span>
+      </a>
+      <button class="mail-modal__copy mail-modal__wide" id="mailCopy" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <span id="mailCopyLabel" data-en="Copy details" data-zh="複製內容">Copy details</span>
+      </button>
+    </div>
+    <p class="mail-modal__hint" data-en="If nothing opens, copy the details and paste them into your webmail." data-zh="如果沒有開啟，請複製內容並貼到你的網頁信箱。">If nothing opens, copy the details and paste them into your webmail.</p>
   </div>
 </div>
 
@@ -3298,15 +3386,121 @@ function initPkgPick() {
 function initForm() {
   const form = $("#contactForm");
   if (!form) return;
+  const submitBtn = $("button[type='submit']", form);
+  const modal = $("#mailModal");
+  if (!modal) return;
+  const panel = $(".mail-modal__panel", modal);
+  const gmailLink = $("#mailGmail");
+  const outlookLink = $("#mailOutlook");
+  const defaultLink = $("#mailDefault");
+  const copyBtn = $("#mailCopy");
+  const copyLabel = $("#mailCopyLabel");
+  const previewTo = $("#mailPreviewTo");
+  const previewSubject = $("#mailPreviewSubject");
+
+  let launchTimer = null;
+  let autoCloseTimer = null;
+  let copyTimer = null;
+  let abortLaunchWatch = null;
+  let disarmAutoClose = null;
+  let mailtoUrl = "";
+  let copyText = "";
+  let returnFocus = null;
+
+  const setScrollLock = on => {
+    document.documentElement.style.overflow = on ? "hidden" : "";
+    document.body.style.overflow = on ? "hidden" : "";
+  };
+  const restoreSubmit = () => {
+    if (submitBtn) submitBtn.textContent = tr("Start the project");
+  };
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    if (disarmAutoClose) { disarmAutoClose(); disarmAutoClose = null; }
+    setScrollLock(false);
+    if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+  };
+  const openModal = () => {
+    returnFocus = submitBtn || document.activeElement;
+    modal.hidden = false;
+    setScrollLock(true);
+    if (panel) panel.focus({ preventScroll: true });
+    // If the visitor switches to a mail app from inside the dialog, tidy it away.
+    const leave = () => { disarm(); closeModal(); };
+    const onVis = () => { if (document.hidden) leave(); };
+    const disarm = () => {
+      window.removeEventListener("blur", leave);
+      document.removeEventListener("visibilitychange", onVis);
+      clearTimeout(autoCloseTimer);
+      autoCloseTimer = null;
+    };
+    disarmAutoClose = disarm;
+    window.addEventListener("blur", leave);
+    document.addEventListener("visibilitychange", onVis);
+    autoCloseTimer = setTimeout(disarm, 15000);
+  };
+
+  if (defaultLink) defaultLink.href = "mailto:" + CONFIG.email;
+
+  modal.addEventListener("click", e => {
+    if (e.target.closest("[data-mail-close]")) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const items = $$("button, a[href], [tabindex]:not([tabindex='-1'])", modal)
+        .filter(el => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    if (!copyText) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(copyText);
+        ok = true;
+      }
+    } catch (err) { ok = false; }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = copyText;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      ta.remove();
+    }
+    if (copyLabel) {
+      copyLabel.textContent = tr("Copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyLabel.textContent = tr("Copy details"); }, 1600);
+    }
+  });
+
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const data = new FormData(form);
-    const name = (data.get("name") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
-    if (!name || !email) {
+    if (abortLaunchWatch) abortLaunchWatch();
+    if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
+    const data = new FormData(form);
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
     const typeSel = $("#fType");
     const type = typeSel.options[typeSel.selectedIndex].textContent;
     const pkgBox = $("#pkgPicked");
@@ -3322,7 +3516,54 @@ function initForm() {
       "Brief:",
       (data.get("message") || "—").toString()
     ].join("\n");
-    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const to = CONFIG.email;
+    const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+      "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const outlookUrl = "https://outlook.live.com/mail/0/deeplink/compose?to=" + encodeURIComponent(to) +
+      "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
+    mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    copyText = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+    if (gmailLink) gmailLink.href = gmailUrl;
+    if (outlookLink) outlookLink.href = outlookUrl;
+    if (defaultLink) defaultLink.href = mailtoUrl;
+    if (previewTo) previewTo.textContent = to;
+    if (previewSubject) previewSubject.textContent = subject;
+
+    // Try the visitor's default mail app first — instant on phones and desktops
+    // that have one. If the page loses focus, the mail app opened and we stop.
+    // If nothing happens (no mail handler), show the picker dialog as fallback.
+    if (submitBtn) submitBtn.textContent = tr("Opening your mail app…");
+    let settled = false;
+    const finish = () => {
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVis);
+      clearTimeout(launchTimer);
+      launchTimer = null;
+      abortLaunchWatch = null;
+    };
+    const onBlur = () => {
+      if (settled) return;
+      settled = true;
+      finish();
+      restoreSubmit();
+    };
+    const onVis = () => { if (document.hidden) onBlur(); };
+    abortLaunchWatch = () => {
+      if (settled) return;
+      settled = true;
+      finish();
+      restoreSubmit();
+    };
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVis);
+    launchTimer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      finish();
+      restoreSubmit();
+      openModal();
+    }, 1100);
+    try { window.location.href = mailtoUrl; } catch (err) { /* dialog covers it */ }
   });
 }
 
