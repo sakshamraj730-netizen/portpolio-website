@@ -1713,7 +1713,7 @@
       <a href="#services" data-en="Services" data-zh="服務">Services</a>
       <a href="#about" data-en="About" data-zh="關於">About</a>
       <a href="#agencies" data-en="For agencies" data-zh="代理商合作">For agencies</a>
-      <a href="#tw" data-copy-en="Pricing" data-copy-zh="方案">Pricing</a>
+      <a href="#tw" data-pricing-link data-copy-en="Pricing" data-copy-zh="方案">Pricing</a>
       <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
     </nav>
 
@@ -1742,7 +1742,7 @@
   <a href="#services" data-en="Services" data-zh="服務">Services</a>
   <a href="#about" data-en="About" data-zh="關於">About</a>
   <a href="#agencies" data-en="For agencies" data-zh="代理商合作">For agencies</a>
-  <a href="#tw" data-copy-en="Pricing" data-copy-zh="方案">Pricing</a>
+  <a href="#tw" data-pricing-link data-copy-en="Pricing" data-copy-zh="方案">Pricing</a>
       <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
   <a class="btn btn--line" href="https://line.me/ti/p/qbdxYzNVYS" target="_blank" rel="noopener" data-en="Add on LINE" data-zh="加入 LINE">Add on LINE</a>
   <a class="btn btn--accent" href="#contact" data-en="Get a free test edit" data-zh="免費試剪一支">Get a free test edit</a>
@@ -2500,30 +2500,6 @@
         </div>
       </div>
 
-      <div class="pkg__block">
-        <div class="pkg__section-title">
-          <h3>大量合作級距優惠</h3>
-          <span>Bulk Collaboration Discounts</span>
-        </div>
-        <p class="pkg__section-note">針對穩定產出、長期發包之代理商與內容創作團隊，我們提供彈性透明的批量折扣：</p>
-        <div class="table-wrap">
-          <table class="spec">
-            <thead>
-              <tr>
-                <th scope="col">每月交付影片數量</th>
-                <th scope="col">合作折扣</th>
-                <th scope="col">適用說明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">1 – 9 支</th><td><b>標準牌價</b></td><td>適合專案型發包或初期少量測試</td></tr>
-              <tr><th scope="row">10 – 29 支</th><td><b>85 折優惠（15% OFF）</b></td><td>適合常態性社群代操或中型品牌專案</td></tr>
-              <tr><th scope="row">30 支以上</th><td><b>8 折優惠（20% OFF）</b></td><td>享有最優批發報價、專案排程鎖定與優先產能保障</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <div class="pkg__agency">
         <span class="pkg__agency-tag">White-Label Agency Partnership</span>
         <h3>代理商白牌合作計畫</h3>
@@ -3120,6 +3096,10 @@ function applyLang(code, persist) {
   if (I18N && persist !== false) I18N.save(state.lang);
   document.querySelectorAll("[data-copy-en]").forEach(el => {
     el.innerHTML = state.lang === "zh-Hant" ? el.dataset.copyZh : el.dataset.copyEn;
+  });
+  $("#tw").hidden = state.lang === "zh-Hant";
+  $$("[data-pricing-link]").forEach(link => {
+    link.href = state.lang === "zh-Hant" ? "#packages" : "#tw";
   });
   refreshPickedPackage();
   syncLangMenu();
@@ -4252,7 +4232,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initCursorGlow();
   initScrollFX();
   if (["#tw", "#agencies", "#packages", "#faq"].includes(location.hash)) {
-    document.querySelector(location.hash).scrollIntoView({behavior:"instant"});
+    const target = location.hash === "#tw" && $("#tw").hidden ? "#packages" : location.hash;
+    document.querySelector(target).scrollIntoView({behavior:"instant"});
   }
   observeReveals();
 
