@@ -119,5 +119,16 @@
   "117": "@description",
   "118": "Same day",
   "119": "Full screen",
-  "120": "Exit full screen"
+  "120": "Exit full screen",
+  "121": "Opening your mail app…",
+  "122": "Last step",
+  "123": "Send it from your mail",
+  "124": "Your brief is ready. Pick the mail you use — everything is already filled in, just hit send.",
+  "125": "Open Gmail",
+  "126": "Open Outlook",
+  "127": "Open default mail app",
+  "128": "Copy details",
+  "129": "To",
+  "130": "Subject",
+  "131": "If nothing opens, copy the details and paste them into your webmail."
 }
