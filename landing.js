@@ -149,6 +149,7 @@
     var menu = document.getElementById("lpMenu");
     var burger = document.querySelector(".lp-burger");
     if (!menu || !burger) return;
+    window.matchMedia("(max-width:960px)").addEventListener("change", closeMenu);
     burger.addEventListener("click", function () {
       var open = menu.hidden;
       menu.hidden = !open;

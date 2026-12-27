@@ -109,6 +109,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
 }
 .lp-burger span{display:block;width:16px;height:1.5px;background:var(--paper);margin:3px 0;transition:transform .2s}
 .lp-menu{
+  max-height:calc(100vh - var(--nav-h) - 16px);max-height:calc(100dvh - var(--nav-h) - 16px);
+  overflow-y:auto;overscroll-behavior:contain;
   position:fixed;left:12px;right:12px;top:calc(var(--nav-h) + 8px);z-index:119;
   padding:16px;border:1px solid var(--line-2);border-radius:18px;
   background:rgba(10,15,30,.98);box-shadow:0 30px 80px -30px rgba(0,0,0,.9);
@@ -175,7 +177,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
   background:linear-gradient(160deg,rgba(47,107,255,.16) 0%,rgba(10,15,30,.9) 46%,rgba(238,242,251,.03) 100%);
   box-shadow:0 40px 90px -50px rgba(0,0,0,.95),inset 0 0 0 1px rgba(47,107,255,.08);
 }
-.lp-clockcard__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.lp-clockcard__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .lp-clockcard__top .lp-eyebrow{margin:0}
 .lp-clockchip{
   display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;
@@ -497,6 +499,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
 @keyframes lpPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
+@media (min-width:961px){
+  .lp-hero{padding-top:calc(var(--nav-h) + clamp(24px,5vh,72px))}
+  .lp-h1{font-size:clamp(2.2rem,min(4vw,7.2vh),3.6rem);text-wrap:balance}
+  .lp-actions{margin-top:20px;gap:10px}
+  .lp-actions .lp-btn{padding-inline:16px}
+}
 @media (max-width:1080px){
   .lp-links{gap:18px}
   .lp-brand__tag{display:none}
@@ -525,6 +533,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
   .lp-actions .lp-btn{flex:1 1 100%}
   .lp-step{grid-template-columns:96px minmax(0,1fr);gap:10px}
   .lp-form{grid-template-columns:1fr}
+  .lp-form input,.lp-form textarea{font-size:16px}
   .lp-grid-2{grid-template-columns:1fr}
   .lp-linecard{flex-direction:column;align-items:flex-start}
   .lp-footer .lp-linecard{flex-direction:row;align-items:center}

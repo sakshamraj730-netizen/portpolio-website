@@ -257,12 +257,14 @@
   .burger span::after{top:5px}
 
   .mobile-menu{
+    max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));
+    overflow-y:auto;overscroll-behavior:contain;
     position:fixed;inset:var(--nav-h) 0 auto 0;z-index:99;background:var(--ink);
     border-bottom:1px solid var(--line);padding:18px clamp(20px,4vw,32px) 28px;
     display:none;flex-direction:column;gap:4px;
   }
   .mobile-menu.is-open{display:flex}
-  .mobile-menu a{padding:12px 4px;font-size:17px;border-bottom:1px solid var(--line)}
+  .mobile-menu a{flex:none;padding:12px 4px;font-size:17px;border-bottom:1px solid var(--line)}
   .mobile-menu .btn{margin-top:16px;justify-content:center}
 
   /* ============ hero ============ */
@@ -294,7 +296,7 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   .hero__badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(93,220,138,.8)}
   .hero h1{
-    font-size:clamp(2.9rem,8.4vw,7.4rem);
+    font-size:clamp(2.9rem,min(7.4vw,13vh),6.5rem);
     line-height:.94;letter-spacing:-.045em;font-weight:600;
     margin:0;max-width:15ch;
   }
@@ -986,6 +988,20 @@
     .modal__close{top:8px;right:8px;width:34px;height:34px}
     .modal__body{padding:14px 16px 18px;gap:12px}
     .clock--nav{display:none}
+  }
+  @media (min-width:721px) and (max-height:850px){
+    .hero{padding-top:calc(var(--nav-h) + clamp(24px,6vh,50px))}
+    .hero__badge{margin-bottom:18px}
+    .hero__row{margin-top:clamp(20px,4vh,32px);row-gap:18px}
+    .reel{margin-top:clamp(24px,5vh,40px)}
+  }
+  @media (max-width:420px){
+    .contact__panel,.contact__form{grid-template-columns:minmax(0,1fr)}
+    .contact__line{flex-wrap:wrap;gap:6px 12px;overflow-wrap:anywhere}
+    .contact__line a{max-width:100%}
+  }
+  @media (max-width:720px){
+    .field input,.field select,.field textarea{font-size:16px}
   }
   @media (hover:none){
     .poster__play{opacity:1;transform:none}
@@ -3702,10 +3718,12 @@ function initNav() {
     const open = menu.classList.toggle("is-open");
     burger.setAttribute("aria-expanded", String(open));
   });
-  $$("#mobileMenu a").forEach(a => a.addEventListener("click", () => {
+  function closeMenu() {
     menu.classList.remove("is-open");
     burger.setAttribute("aria-expanded", "false");
-  }));
+  }
+  $$("#mobileMenu a").forEach(a => a.addEventListener("click", closeMenu));
+  window.matchMedia("(max-width:1080px)").addEventListener("change", closeMenu);
 }
 
 /* ---------- config injection ---------- */
