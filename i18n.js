@@ -140,7 +140,18 @@
     "117": "@description",
     "118": "Same day",
     "119": "Full screen",
-    "120": "Exit full screen"
+    "120": "Exit full screen",
+    "121": "Opening your mail app…",
+    "122": "Last step",
+    "123": "Send it from your mail",
+    "124": "Your brief is ready. Pick the mail you use — everything is already filled in, just hit send.",
+    "125": "Open Gmail",
+    "126": "Open Outlook",
+    "127": "Open default mail app",
+    "128": "Copy details",
+    "129": "To",
+    "130": "Subject",
+    "131": "If nothing opens, copy the details and paste them into your webmail."
   };
 
   var DICT = {
@@ -265,7 +276,18 @@
       "117": "Plix Media 是為台灣創作者、品牌與代理商提供隔夜後製的合作夥伴。短影音、長片與動態圖像——在你隔天喝咖啡前完成交付。",
       "118": "當天",
       "119": "全螢幕",
-      "120": "結束全螢幕"
+      "120": "結束全螢幕",
+      "121": "正在開啟你的郵件軟體…",
+      "122": "最後一步",
+      "123": "從你的郵件寄出",
+      "124": "你的需求已準備好。選擇你使用的郵件服務——內容都已自動填好，直接寄出即可。",
+      "125": "開啟 Gmail",
+      "126": "開啟 Outlook",
+      "127": "開啟預設郵件軟體",
+      "128": "複製內容",
+      "129": "收件人",
+      "130": "主旨",
+      "131": "如果沒有開啟，請複製內容並貼到你的網頁信箱。"
     }
   };
 
