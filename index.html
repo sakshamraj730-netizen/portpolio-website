@@ -1678,6 +1678,42 @@
 .retainer-more{border:1px solid var(--line);border-radius:999px;color:inherit;background:transparent;cursor:pointer}
 .retainer-more:is(:hover,:focus-visible){border-color:var(--accent);background:rgba(47,107,255,.14)}
 @media(max-width:480px){#packages .retainer-actions>*{padding:8px;font-size:12px}.retainer-actions{gap:6px}}
+
+/* Keep the full reel and primary controls in view on landscape laptops. */
+@media (min-width:900px) and (max-height:950px) and (orientation:landscape){
+  :root{--container:clamp(1080px,84vw,1220px);--nav-h:62px}
+  .nav__inner{max-width:1240px}
+  main>section:not(.hero){padding-block:clamp(42px,7vh,66px)}
+  .section-head h2,.lp-h2{font-size:clamp(2rem,3.2vw,2.75rem)}
+  .section-head{margin-bottom:26px}
+  .hero{padding-top:calc(var(--nav-h) + clamp(22px,6vh,56px));padding-bottom:24px}
+  .hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:3vw}
+  .hero__inner>*{grid-column:1;min-width:0}
+  .hero__badge{justify-self:start;margin-bottom:16px}
+  .hero h1{font-size:clamp(2.75rem,min(4.75vw,10vh),4.5rem)}
+  .hero__row{flex-direction:column;align-items:flex-start;gap:18px;margin-top:18px}
+  .hero__sub{font-size:1rem;line-height:1.5}
+  .hero__meta{margin-top:14px;gap:6px 14px;font-size:10px}
+  .hero__inner .reel{grid-column:2;grid-row:1/5;align-self:center;width:100%;aspect-ratio:16/10;margin:0}
+  .reel__play span{width:64px;height:64px}
+  .reel__type{padding:22px}
+  .reel__type .line{font-size:clamp(2.8rem,4vw,3.8rem)}
+  .hero__inner :is(.marquee,.stats){grid-column:1/-1}
+  .marquee{margin-top:clamp(22px,5vh,44px)}
+  .stats{padding-block:26px}
+  .stat__num:not(.stat__num--text){font-size:2.25rem}
+  .work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media (min-width:900px) and (max-height:700px){
+  .hero{padding-top:calc(var(--nav-h) + 22px)}
+  .hero__row{margin-top:14px;gap:14px}
+  .hero__badge{margin-bottom:12px}
+  .hero__meta{margin-top:12px}
+  .marquee{margin-top:18px}
+  .marquee__group{padding-block:9px}
+  .stats{padding-block:14px}
+  .stat__label{margin-top:6px;line-height:1.4}
+}
 </style>
 </head>
 <body data-lang="en">
