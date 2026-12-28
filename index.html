@@ -1086,16 +1086,9 @@
     .mail-modal__actions .mail-modal__wide{grid-column:auto}
   }
 
-  /* Keep the single-column homepage hero and trust badges compact on laptops. */
+  /* Keep the navigation and trust badges compact on laptops. */
   @media (min-width:900px) and (max-height:900px) and (orientation:landscape){
     :root{--nav-h:56px}
-    .hero{padding-top:calc(var(--nav-h) + clamp(4px,2vh,18px));padding-bottom:clamp(16px,4vh,40px)}
-    .hero__badge{margin-bottom:clamp(6px,1.6vh,14px);padding:5px 12px;font-size:11px}
-    .hero__row{margin-top:clamp(8px,2vh,18px);gap:18px}
-    .hero__sub{max-width:min(680px,62vw);font-size:clamp(12.5px,1.55vh,15px);line-height:1.45}
-    .hero__actions{gap:8px}
-    .hero__actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
-    .hero__meta{margin-top:clamp(6px,1.4vh,12px);gap:6px 16px;font-size:10px}
     .marquee{margin-top:clamp(8px,2vh,16px)}
     .marquee__group{padding:9px 0}
     .stats{padding-block:clamp(10px,2.2vh,22px);gap:14px}
@@ -2848,54 +2841,6 @@ const CONFIG = {
       web: "videos/web/color-grade.mp4?v=2",
     },
     {
-      title: "Kannada 2.1",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "reels",
-      year: "2026",
-      spec: "9:16 · 1:19",
-      video: "",
-      poster: "images/kannada-21.jpg",
-      tone: "t3",
-      driveUrl: "https://drive.google.com/file/d/1cYqXPooCGIF5PFwi2hVdIuc-jONLUf7M/view",
-      web: "videos/web/kannada-21.mp4?v=2",
-    },
-    {
-      title: "Axis Max",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "youtube",
-      year: "2026",
-      spec: "16:9 · 2:29",
-      video: "",
-      poster: "images/axis-max.jpg",
-      tone: "t4",
-      driveUrl: "https://drive.google.com/file/d/1O2bxhOBhminZraMhjlcdRd0N-o1PqyhP/view",
-      web: "videos/web/axis-max.mp4?v=2",
-    },
-    {
-      title: "Peakfinity Long Form",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "youtube",
-      year: "2026",
-      spec: "16:9 · 2:00",
-      video: "",
-      poster: "images/peakfinity-long.jpg",
-      tone: "t5",
-      driveUrl: "https://drive.google.com/file/d/1r5cNTiyYb-D3DeMXopryW1Gs29V7yUCz/view",
-      web: "videos/web/peakfinity-long.mp4?v=2",
-    },
-    {
-      title: "VRC 2 · Tushar",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "reels",
-      year: "2026",
-      spec: "9:16 · 0:59",
-      video: "",
-      poster: "images/vrc-2-tushar.jpg",
-      tone: "t6",
-      driveUrl: "https://drive.google.com/file/d/1PT9HsqomqIksNHnRhFgASz6fjIpcbjB2/view",
-      web: "videos/web/vrc-2-tushar.mp4?v=2",
-    },
-    {
       title: "Done",
       featured: true,
       note: { en: "Hook: Outdoor selfie. Pacing: Direct address. Goal: Build rapport.", zh: "開場：戶外自拍。節奏：對著鏡頭說話。目標：拉近觀眾距離。" },
@@ -2946,18 +2891,6 @@ const CONFIG = {
       tone: "t4",
       driveUrl: "https://drive.google.com/file/d/1ZwWP4dnhVN7OdT9zZBV779w01jXmlmUs/view",
       web: "videos/web/mike-m.mp4?v=2",
-    },
-    {
-      title: "Sequence 01 · 73",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "reels",
-      year: "2026",
-      spec: "9:16 · 0:57",
-      video: "",
-      poster: "images/sequence-01-73.jpg",
-      tone: "t5",
-      driveUrl: "https://drive.google.com/file/d/1iGzQmCXEv-d9r-hvGAwOzuWyCdPpvttq/view",
-      web: "videos/web/sequence-01-73.mp4?v=2",
     },
     {
       title: "Sequence 01 · 66",
@@ -3018,32 +2951,6 @@ const CONFIG = {
       tone: "t4",
       driveUrl: "https://drive.google.com/file/d/1Hb7I-ZJLwf7twuBXaIlzniy8IfONHAU7/view",
       web: "videos/web/script-6-reel-2.mp4?v=2",
-    },
-    {
-      title: "Chinese Car",
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "reels",
-      year: "2026",
-      spec: "9:16 · 1:03",
-      video: "",
-      poster: "images/chinese-car.jpg",
-      tone: "t5",
-      driveUrl: "https://drive.google.com/file/d/1ZxKIia2zFHRCTG-E0Eb8O1WWOrdZTIcO/view",
-      web: "videos/web/chinese-car.mp4?v=2",
-    },
-    {
-      title: "Delhi AQI Explainer",
-      featured: true,
-      note: { en: "Hook: Delhi air quality. Pacing: 30s brief. Goal: Explain AQI at a glance.", zh: "開場：德里空氣品質。節奏：30 秒短講。目標：一眼看懂空氣品質指標。" },
-      client: { en: "Client work", zh: "客戶作品" },
-      cat: "youtube",
-      year: "2026",
-      spec: "16:9 · 0:30",
-      video: "",
-      poster: "images/delhi-aqi.jpg",
-      tone: "t6",
-      driveUrl: "https://drive.google.com/file/d/1AKwTMc_JoBnnGXRXa7QimToOI678wL7y/view",
-      web: "videos/web/delhi-aqi.mp4?v=2",
     },
     {
       title: "Taiwan Convenience Store",
