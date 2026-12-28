@@ -1086,7 +1086,7 @@
     .mail-modal__actions .mail-modal__wide{grid-column:auto}
   }
 
-  /* Keep the single-column homepage hero, showreel and trust badges in view on laptops. */
+  /* Keep the single-column homepage hero and trust badges compact on laptops. */
   @media (min-width:900px) and (max-height:900px) and (orientation:landscape){
     :root{--nav-h:56px}
     .hero{padding-top:calc(var(--nav-h) + clamp(4px,2vh,18px));padding-bottom:clamp(16px,4vh,40px)}
@@ -1097,12 +1097,6 @@
     .hero__actions{gap:8px}
     .hero__actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
     .hero__meta{margin-top:clamp(6px,1.4vh,12px);gap:6px 16px;font-size:10px}
-    .reel{margin-top:clamp(8px,2vh,18px);aspect-ratio:auto;height:clamp(118px,calc(42vh - 74px),380px);min-height:0}
-    .reel__type{padding:clamp(8px,1.4vh,16px) clamp(12px,2vw,28px) clamp(38px,7vh,60px)}
-    .reel__type .line{font-size:clamp(1.6rem,min(3.4vw,5.6vh),3rem)}
-    .reel__play span{width:clamp(46px,7vh,64px);height:clamp(46px,7vh,64px)}
-    .reel__tag--bl{bottom:40px}
-    .reel__timeline{height:30px}
     .marquee{margin-top:clamp(8px,2vh,16px)}
     .marquee__group{padding:9px 0}
     .stats{padding-block:clamp(10px,2.2vh,22px);gap:14px}
