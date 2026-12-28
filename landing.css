@@ -72,13 +72,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
 .lp-brand{display:inline-flex;align-items:center;gap:10px;flex:none}
 .lp-brand img{height:30px;width:auto;border-radius:6px}
 .lp-brand__word{font-weight:600;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
-.lp-wordmark{display:inline-flex;align-items:baseline;gap:6px;color:white;font:900 22px/1 "Arial Black","Segoe UI",sans-serif;letter-spacing:-.025em}
-.lp-wordmark-i{display:inline-block;position:relative}
-.lp-wordmark-i::before{content:"";position:absolute;left:50%;bottom:calc(50% + .39em);transform:translateX(-50%);width:.24em;height:.24em;border-radius:50%;background:#007cb3}
-.lp-wordmark-media{font:700 16px/1 "Space Grotesk",sans-serif;letter-spacing:.09em}
+.lp-brand .lp-wordmark{display:block;height:30px;width:auto}
+.lp-nav .lp-wordmark--stacked{display:none}
 @media(max-width:420px){
-  .lp-wordmark{flex-direction:column;align-items:center;gap:1px;font-size:20px;line-height:.9}
-  .lp-wordmark-media{font-size:11px;letter-spacing:.18em;padding-left:.18em}
+  .lp-nav .lp-wordmark--wide{display:none}
+  .lp-nav .lp-wordmark--stacked{display:block}
 }
 .lp-brand__tag{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;

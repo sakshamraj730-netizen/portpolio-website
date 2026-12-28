@@ -38,9 +38,8 @@
 <link rel="stylesheet" href="/landing.css">
 <style>
   html[lang="zh-Hant"] :is(#why, a[href="#why"]){display:none}
-  html[lang="zh-Hant"] .lp-footer__brand :is(.lp-brand img,.lp-brand__word),
+  html[lang="zh-Hant"] .lp-footer__brand :is(.lp-brand > img:not(.lp-wordmark),.lp-brand__word),
   html[lang="en"] .lp-footer__brand .lp-wordmark{display:none}
-  .lp-footer__brand .lp-wordmark{padding-top:6px}
 </style>
 <noscript><style>.lp-reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
@@ -122,7 +121,8 @@
 <header class="lp-nav">
   <div class="lp-nav__inner">
     <a class="lp-brand" href="/" aria-label="Plix Media">
-      <span class="lp-wordmark" aria-hidden="true"><span>PL<span class="lp-wordmark-i">I</span>X</span> <span class="lp-wordmark-media">MEDIA</span></span>
+      <img class="lp-wordmark lp-wordmark--wide" src="/images/plix-wordmark.svg" alt="" aria-hidden="true" width="739" height="163">
+      <img class="lp-wordmark lp-wordmark--stacked" src="/images/plix-wordmark-stacked.svg" alt="" aria-hidden="true" width="359" height="248">
       <span class="lp-brand__tag">TW · EN</span>
     </a>
     <nav class="lp-links" aria-label="Primary">
@@ -495,7 +495,7 @@
         <a class="lp-brand" href="/" aria-label="Plix Media">
           <img src="/images/plix-logo.png" alt="Plix Media" width="359" height="248">
           <span class="lp-brand__word">Plix Media</span>
-          <span class="lp-wordmark" aria-hidden="true"><span>PL<span class="lp-wordmark-i">I</span>X</span> <span class="lp-wordmark-media">MEDIA</span></span>
+          <img class="lp-wordmark lp-wordmark--stacked" src="/images/plix-wordmark-stacked.svg" alt="" aria-hidden="true" width="359" height="248" loading="lazy">
         </a>
         <p data-en="Overnight white-label editing for Taiwan agencies and brands. Brief tonight, review by 9:00 AM Taipei time." data-zh="為台灣代理商與品牌而生的隔夜貼牌剪輯。今晚給素材，台北時間早上 9:00 看初剪。">Overnight white-label editing for Taiwan agencies and brands. Brief tonight, review by 9:00 AM Taipei time.</p>
       </div>
