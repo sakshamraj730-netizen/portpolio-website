@@ -599,8 +599,8 @@
     box-shadow:0 40px 120px -40px rgba(0,0,0,.9);
     animation:pop .35s var(--ease);
   }
-  .modal__watch{position:relative;min-height:0}
-  .modal__main{margin-inline-end:336px;display:flex;flex-direction:column;min-width:0;min-height:0}
+  .modal__watch{position:relative;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .modal__main{margin-inline-end:336px;display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .modal__media{
     position:relative;width:100%;aspect-ratio:16/9;max-height:calc(92vh - 96px);
     flex:none;background:#000;overflow:hidden;
@@ -636,6 +636,43 @@
   .modal--full .modal__fs .modal__fs-ico--in{display:none}
   .modal--full .modal__fs .modal__fs-ico--out{display:block}
   .modal__fs-label{white-space:nowrap}
+  .video-comments{flex:0 0 auto;padding:18px 22px 22px;border-top:1px solid var(--line);background:rgba(7,11,22,.35)}
+  .video-comments__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .video-comments__title{margin:0;font-size:16px;font-weight:500;letter-spacing:-.01em}
+  .video-comments__count{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+  .comment-form{display:grid;gap:8px}
+  .comment-form__row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .comment-form__name,.comment-form__body{
+    width:100%;background:rgba(10,10,12,.55);border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;color:var(--paper);font:inherit;font-size:13.5px;transition:border-color .2s,background .2s;
+  }
+  .comment-form__name{max-width:230px;flex:0 1 230px}
+  .comment-form__body{resize:vertical;min-height:64px;max-height:220px;line-height:1.55;display:block}
+  .comment-form__name:focus,.comment-form__body:focus{outline:none;border-color:rgba(47,107,255,.65);background:rgba(10,10,12,.78)}
+  .comment-form__name::placeholder,.comment-form__body::placeholder{color:var(--muted-2)}
+  .comment-form__hint{font-size:11px;color:var(--muted-2);line-height:1.4}
+  .comment-form__foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .comment-form__meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted-2)}
+  .comment-form__submit{min-height:36px;padding-block:8px}
+  .comment-form__submit[disabled]{opacity:.55;cursor:wait}
+  .comment-form__status{margin:0;min-height:16px;font-size:12px;line-height:1.4;color:var(--muted-2)}
+  .comment-form__status.is-error{color:#ff9b9b}
+  .comment-form__status.is-ok{color:#8fe3b0}
+  .comment-list{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+  .comment-list:empty{display:none}
+  .comment{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+  .comment__avatar{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:rgba(47,107,255,.14);border:1px solid rgba(47,107,255,.3);
+    font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;
+  }
+  .comment__main{min-width:0}
+  .comment__head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .comment__name{font-size:13px;font-weight:500;color:var(--paper);overflow-wrap:anywhere}
+  .comment__time{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted-2)}
+  .comment__body{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:rgba(238,242,251,.86);white-space:pre-wrap;overflow-wrap:anywhere}
+  .comment--state{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.5}
+  .comment--state.is-error{color:#ff9b9b}
   .modal__side{
     position:absolute;top:0;bottom:0;inset-inline-end:0;width:336px;z-index:3;
     display:flex;flex-direction:column;min-height:0;overflow:hidden;
@@ -669,7 +706,10 @@
   @media (max-width:1000px){
     .modal{padding:8px}
     .modal__panel{width:100%;max-height:96vh;max-height:96dvh;overflow:auto;border-radius:14px}
-    .modal__main{margin-inline-end:0}
+    .modal__watch{display:block;overflow:visible}
+    .modal__main{margin-inline-end:0;flex:none;height:auto;overflow:visible}
+    .video-comments{padding:16px 16px 18px}
+    .comment-form__name{max-width:none;flex:1 1 100%}
     .modal__media{aspect-ratio:auto;height:clamp(230px,31dvh,280px);max-height:none}
     .modal__media--portrait{width:100%;height:auto;aspect-ratio:9/16;max-height:none;margin-inline:0}
     .modal__body{padding:14px 16px 16px;gap:10px}
@@ -694,7 +734,8 @@
   }
   .modal__panel:fullscreen{max-width:none;max-height:none;border:0;border-radius:0;background:#000}
   .modal--full .modal__watch{display:flex;flex:1 1 auto;min-height:0}
-  .modal--full .modal__main{flex:1 1 auto;margin-inline-end:0;min-width:0;min-height:0}
+  .modal--full .modal__main{flex:1 1 auto;margin-inline-end:0;min-width:0;min-height:0;height:auto;overflow:hidden}
+  .modal--full .video-comments{display:none}
   .modal--full .modal__media,.modal--full .modal__media--portrait{
     width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto;flex:1 1 auto;min-height:0;
   }
@@ -2694,6 +2735,25 @@
             <span class="modal__fs-label" id="modalFsLabel">Full screen</span>
           </button>
         </div>
+        <section class="video-comments" id="videoComments" aria-labelledby="commentsTitle">
+          <div class="video-comments__head">
+            <h4 class="video-comments__title" id="commentsTitle">Comments</h4>
+            <span class="video-comments__count" id="commentsCount"></span>
+          </div>
+          <form class="comment-form" id="commentForm" novalidate>
+            <div class="comment-form__row">
+              <input class="comment-form__name" id="commentName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Name (optional)">
+              <span class="comment-form__hint" id="commentHint">Name is optional and shown publicly.</span>
+            </div>
+            <textarea class="comment-form__body" id="commentBody" name="body" rows="2" maxlength="600" placeholder="Write a comment..." required></textarea>
+            <div class="comment-form__foot">
+              <span class="comment-form__meta"><span id="commentChars">0</span>/600</span>
+              <button class="btn btn--accent btn--sm comment-form__submit" id="commentSubmit" type="submit">Post comment</button>
+            </div>
+            <p class="comment-form__status" id="commentStatus" role="status" aria-live="polite"></p>
+          </form>
+          <ol class="comment-list" id="commentList" aria-live="polite"></ol>
+        </section>
       </div>
       <aside class="modal__side" aria-labelledby="modalSideTitle">
         <div class="modal__side-head">
@@ -3179,10 +3239,18 @@ function parseVideo(url, driveUrl) {
   return { html: `<div class="modal__empty"><p>${esc(url)}</p></div>`, raw: true };
 }
 
+function commentIdForWork(w, index) {
+  if (w.web) {
+    return String(w.web).split("/").pop().split("?")[0].replace(/\.[a-z0-9]+$/i, "");
+  }
+  return "work-" + index;
+}
+
 function workItem(index) {
   const w = CONFIG.works[index];
   return {
     index,
+    commentId: commentIdForWork(w, index),
     spec: w.spec,
     title: w.title,
     meta: `${tr(w.client.en)} · ${w.year} · ${w.spec}`,
@@ -3197,6 +3265,7 @@ function workItem(index) {
 function reelItem() {
   return {
     index: -1,
+    commentId: "showreel",
     title: tr("Showreel 2026"),
     meta: tr("45 seconds · pacing & motion highlights"),
     video: CONFIG.showreel,
@@ -3397,7 +3466,205 @@ function renderModal(item) {
     side.scrollTop = 0;
     side.scrollLeft = 0;
   }
+  loadComments(item);
   syncFullscreenUi();
+}
+
+/* ---------- video comments ---------- */
+const VIDEO_COMMENTS = {
+  endpoint: "https://taueuuiplkwfhedsuvtz.supabase.co/rest/v1/plix_comments",
+  key: "sb_publishable_hQhJH3PgAz4yFtiRfCehbA_YAG8ODZQ",
+  visitorKey: "plix_visitor_id"
+};
+let activeCommentItem = null;
+let commentLoadSeq = 0;
+
+function commentLabel(en, zh) {
+  return state.lang === "zh-Hant" ? zh : en;
+}
+
+function commentHeaders(extra) {
+  return Object.assign({
+    apikey: VIDEO_COMMENTS.key,
+    Authorization: "Bearer " + VIDEO_COMMENTS.key
+  }, extra || {});
+}
+
+function commentVisitorId() {
+  try {
+    let id = localStorage.getItem(VIDEO_COMMENTS.visitorKey);
+    if (!id || id.length < 8) {
+      const random = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "anon-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      id = random.length >= 8 ? random : "anon-" + random;
+      localStorage.setItem(VIDEO_COMMENTS.visitorKey, id);
+    }
+    return id;
+  } catch (e) {
+    return "anon-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+}
+
+function commentTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(state.lang === "zh-Hant" ? "zh-TW" : "en-GB", {
+      year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+    }).format(d);
+  } catch (e) {
+    return d.toLocaleString();
+  }
+}
+
+function applyCommentCopy() {
+  const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  const setAttr = (sel, attr, text) => { const el = $(sel); if (el) el.setAttribute(attr, text); };
+  setText("#commentsTitle", commentLabel("Comments", "留言"));
+  setText("#commentHint", commentLabel("Name is optional and shown publicly.", "稱呼可留空，公開顯示。"));
+  setText("#commentSubmit", commentLabel("Post comment", "送出留言"));
+  const namePh = commentLabel("Name (optional)", "稱呼（選填）");
+  const bodyPh = commentLabel("Write a comment...", "寫下你的想法…");
+  setAttr("#commentName", "placeholder", namePh);
+  setAttr("#commentName", "aria-label", namePh);
+  setAttr("#commentBody", "placeholder", bodyPh);
+  setAttr("#commentBody", "aria-label", bodyPh);
+}
+
+function renderCommentState(text, isError) {
+  const list = $("#commentList");
+  if (!list) return;
+  list.innerHTML = `<li class="comment comment--state${isError ? " is-error" : ""}">${esc(text)}</li>`;
+}
+
+function renderCommentRows(rows) {
+  const list = $("#commentList");
+  if (!list) return;
+  list.innerHTML = rows.map(c => {
+    const rawName = (c.name || "").trim();
+    const name = rawName || commentLabel("Guest", "訪客");
+    const initial = Array.from(name)[0] || "?";
+    return `
+      <li class="comment">
+        <span class="comment__avatar" aria-hidden="true">${esc(initial)}</span>
+        <div class="comment__main">
+          <div class="comment__head">
+            <span class="comment__name">${esc(name)}</span>
+            <time class="comment__time" datetime="${esc(c.created_at || "")}">${esc(commentTime(c.created_at))}</time>
+          </div>
+          <p class="comment__body">${esc(c.body || "")}</p>
+        </div>
+      </li>`;
+  }).join("");
+}
+
+async function loadComments(item, opts) {
+  const seq = ++commentLoadSeq;
+  activeCommentItem = item || null;
+  applyCommentCopy();
+  const list = $("#commentList");
+  const count = $("#commentsCount");
+  const status = $("#commentStatus");
+  const bodyEl = $("#commentBody");
+  const chars = $("#commentChars");
+  if (!list || !count) return;
+  if (chars && bodyEl) chars.textContent = String(bodyEl.value.length);
+  if (status && !status.classList.contains("is-ok")) {
+    status.textContent = "";
+    status.className = "comment-form__status";
+  }
+  const videoId = item && item.commentId;
+  if (!videoId) {
+    count.textContent = "";
+    renderCommentState(commentLabel("Comments are unavailable for this video.", "此影片目前無法留言。"), true);
+    return;
+  }
+  if (!opts || !opts.quiet) {
+    count.textContent = "…";
+    renderCommentState(commentLabel("Loading comments…", "留言載入中…"), false);
+  }
+  try {
+    const url = `${VIDEO_COMMENTS.endpoint}?select=id,name,body,created_at&video_id=eq.${encodeURIComponent(videoId)}&is_hidden=eq.false&order=created_at.desc&limit=100`;
+    const res = await fetch(url, { headers: commentHeaders() });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const rows = await res.json();
+    if (seq !== commentLoadSeq) return;
+    count.textContent = commentLabel(rows.length === 1 ? "1 comment" : rows.length + " comments", rows.length + " 則留言");
+    if (!rows.length) {
+      renderCommentState(commentLabel("No comments yet. Be the first to share your thoughts.", "還沒有留言，歡迎留下第一則想法。"), false);
+      return;
+    }
+    renderCommentRows(rows);
+  } catch (err) {
+    if (seq !== commentLoadSeq) return;
+    count.textContent = "";
+    renderCommentState(commentLabel("Couldn't load comments. Please try again.", "留言載入失敗，請稍後再試。"), true);
+  }
+}
+
+function initComments() {
+  const form = $("#commentForm");
+  if (!form) return;
+  const nameEl = $("#commentName");
+  const bodyEl = $("#commentBody");
+  const submitBtn = $("#commentSubmit");
+  const status = $("#commentStatus");
+  const chars = $("#commentChars");
+
+  bodyEl.addEventListener("input", () => {
+    if (chars) chars.textContent = String(bodyEl.value.length);
+    if (status && status.classList.contains("is-error")) {
+      status.textContent = "";
+      status.className = "comment-form__status";
+    }
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const item = activeCommentItem;
+    if (!item || !item.commentId) return;
+    const body = bodyEl.value.trim();
+    const name = nameEl.value.trim();
+    if (!body) {
+      status.textContent = commentLabel("Please write a comment first.", "請先寫下留言內容。");
+      status.className = "comment-form__status is-error";
+      bodyEl.focus();
+      return;
+    }
+    const original = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = commentLabel("Posting…", "送出中…");
+    status.textContent = "";
+    status.className = "comment-form__status";
+    try {
+      const res = await fetch(VIDEO_COMMENTS.endpoint, {
+        method: "POST",
+        headers: commentHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
+        body: JSON.stringify({
+          video_id: item.commentId,
+          visitor_id: commentVisitorId(),
+          name: name || "Guest",
+          body: body
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (activeCommentItem !== item) return;
+      form.reset();
+      if (chars) chars.textContent = "0";
+      status.textContent = commentLabel("Comment posted.", "留言已送出。");
+      status.className = "comment-form__status is-ok";
+      await loadComments(item, { quiet: true });
+    } catch (err) {
+      if (activeCommentItem === item) {
+        status.textContent = commentLabel("Could not post your comment. Please try again.", "留言送出失敗，請稍後再試。");
+        status.className = "comment-form__status is-error";
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = original || commentLabel("Post comment", "送出留言");
+    }
+  });
 }
 
 /* ---------- full screen player ---------- */
@@ -3497,6 +3764,16 @@ function closeModal() {
   discardPrepared();
   $("#modalMedia").innerHTML = "";
   $("#modalSuggest").innerHTML = "";
+  activeCommentItem = null;
+  commentLoadSeq++;
+  const commentForm = $("#commentForm");
+  if (commentForm) commentForm.reset();
+  const commentList = $("#commentList");
+  if (commentList) commentList.innerHTML = "";
+  const commentStatus = $("#commentStatus");
+  if (commentStatus) { commentStatus.textContent = ""; commentStatus.className = "comment-form__status"; }
+  const commentChars = $("#commentChars");
+  if (commentChars) commentChars.textContent = "0";
   document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
   if (lastFocus) lastFocus.focus();
@@ -3557,7 +3834,7 @@ function initModal() {
       return;
     }
     if (e.key === "Tab") {
-      const focusables = $$("button, a[href], iframe, video, [tabindex]:not([tabindex='-1'])", modal)
+      const focusables = $$("button, a[href], input, textarea, select, iframe, video, [tabindex]:not([tabindex='-1'])", modal)
         .filter(el => el.offsetParent !== null);
       if (!focusables.length) return;
       const first = focusables[0];
@@ -4164,6 +4441,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initFilters();
   initModal();
+  initComments();
   initPkgPick();
   initForm();
   initCursorGlow();
