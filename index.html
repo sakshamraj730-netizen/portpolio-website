@@ -2875,6 +2875,20 @@ const CONFIG = {
   driveSourceUrl: "https://drive.google.com/drive/folders/1Wl1wYHHF8MkdElBF1xLWpzhxEqI-N0A-", // new uploads land here
   works: [
     {
+      title: "BB Amino B5 - Shadow Play",
+      featured: true,
+      note: { en: "Hook: Dramatic shadow and water splash. Pacing: Product beauty shots into benefits and a simple routine. Goal: Make a skincare serum feel effortless to use.", zh: "開場：戲劇化光影與水花。節奏：產品特寫、功效亮點到簡單保養步驟。目標：讓精華液成為輕鬆上手的日常保養。" },
+      client: { en: "Client work", zh: "客戶作品" },
+      cat: "reels",
+      year: "2026",
+      spec: "9:16 · 0:30",
+      video: "",
+      poster: "images/bb-amino-b5-shadow-play.jpg",
+      tone: "t2",
+      driveUrl: "https://drive.google.com/file/d/1AMvDJwpP4BjmSPduITZ4okjiq5zAVybE/view",
+      web: "videos/web/bb-amino-b5-shadow-play.mp4",
+    },
+    {
       title: "The Present Moment",
       featured: true,
       note: { en: "Hook: Bold text. Pacing: Cut on key words. Goal: Make one idea stick.", zh: "開場：醒目大字。節奏：跟著關鍵詞切鏡。目標：讓觀眾記住一個觀點。" },
@@ -3178,7 +3192,7 @@ function renderWorks() {
           <div>
             <h3 class="card__title">${esc(w.title)}</h3>
             <p class="card__meta">${meta}</p>
-            ${w.note ? `<p class="card__note">${esc(tr(w.note.en))}</p>` : ""}
+            ${w.note ? `<p class="card__note">${esc(workNote(w))}</p>` : ""}
           </div>
           <span class="card__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -3239,6 +3253,11 @@ function parseVideo(url, driveUrl) {
   return { html: `<div class="modal__empty"><p>${esc(url)}</p></div>`, raw: true };
 }
 
+function workNote(w) {
+  if (!w || !w.note) return "";
+  return state.lang === "zh-Hant" ? (w.note.zh || w.note.en || "") : (w.note.en || w.note.zh || "");
+}
+
 function commentIdForWork(w, index) {
   if (w.web) {
     return String(w.web).split("/").pop().split("?")[0].replace(/\.[a-z0-9]+$/i, "");
@@ -3254,7 +3273,7 @@ function workItem(index) {
     spec: w.spec,
     title: w.title,
     meta: `${tr(w.client.en)} · ${w.year} · ${w.spec}`,
-    note: w.note ? tr(w.note.en) : "",
+    note: workNote(w),
     video: w.video,
     driveUrl: w.driveUrl,
     web: w.web,
